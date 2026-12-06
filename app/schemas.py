@@ -46,6 +46,8 @@ class AlertCreate(BaseModel):
             raise ValueError("не больше 9 пассажиров (взрослые + дети)")
         if self.infants > self.adults:
             raise ValueError("младенцев не может быть больше, чем взрослых")
+        if self.cabin_class != CabinClass.economy:
+            raise ValueError("Пока поиск работает только для эконом-класса")
         return self
 
 
