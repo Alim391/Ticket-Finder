@@ -1,12 +1,14 @@
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import models
 from app.database import Base, engine, get_db
 from app.schemas import AlertCreate, AlertOut
+
+from fastapi import Depends, FastAPI, HTTPException
+from app.checker import check_alert
 
 
 @asynccontextmanager
@@ -39,3 +41,22 @@ def create_alert(data: AlertCreate, db: Session = Depends(get_db)):
 def list_alerts(db: Session = Depends(get_db)):
     # временный эндпоинт для отладки, позже уберём
     return db.scalars(select(models.Alert).order_by(models.Alert.id.desc())).all()
+
+@app.post("/alerts/{alert_id}/check")
+def check_alert_now(alert_id: int, db: Session = Depends(get_db)):
+    alert = db.get(models.Alert, alert_id)
+    if alert is None:
+        raise HTTPException(status_code=404, detail="Алерт не найден")
+
+    best, matched = check_alert(db, alert)
+    if best is None:
+        return {"found": False}
+    return {
+        "found": True,
+        "price_usd": best.price_usd,
+        "stops": best.stops,
+        "provider": best.provider,
+        "deeplink": best.deeplink,
+        "target_price_usd": float(alert.target_price_usd),
+        "target_reached": matched,
+    }

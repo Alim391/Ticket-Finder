@@ -1,7 +1,7 @@
 import secrets
 from datetime import date, datetime, timezone
 
-from sqlalchemy import Date, DateTime, Integer, Numeric, String
+from sqlalchemy import Date, DateTime, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -34,3 +34,15 @@ class Alert(Base):
         String(64), unique=True, default=lambda: secrets.token_urlsafe(32)
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class PriceCheck(Base):
+    __tablename__ = "price_checks"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    alert_id: Mapped[int] = mapped_column(ForeignKey("alerts.id"), index=True)
+    provider: Mapped[str] = mapped_column(String(50))
+    price_usd: Mapped[float] = mapped_column(Numeric(10, 2))
+    stops: Mapped[int] = mapped_column(Integer)
+    deeplink: Mapped[str] = mapped_column(String(1000))
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now) 
