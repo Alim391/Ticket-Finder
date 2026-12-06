@@ -1,0 +1,7 @@
+ticketfinder24.com {
+    reverse_proxy api:8000
+}
+
+www.ticketfinder24.com {
+    redir https://ticketfinder24.com{uri}
+}
