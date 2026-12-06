@@ -9,6 +9,7 @@ from app.schemas import AlertCreate, AlertOut
 
 from fastapi import Depends, FastAPI, HTTPException
 from app.checker import check_alert
+from fastapi.responses import HTMLResponse
 
 
 @asynccontextmanager
@@ -60,3 +61,17 @@ def check_alert_now(alert_id: int, db: Session = Depends(get_db)):
         "target_price_usd": float(alert.target_price_usd),
         "target_reached": matched,
     }
+
+@app.get("/unsubscribe/{token}", response_class=HTMLResponse)
+def unsubscribe(token: str, db: Session = Depends(get_db)):
+    alert = db.scalar(select(models.Alert).where(models.Alert.unsubscribe_token == token))
+    if alert is None:
+        raise HTTPException(status_code=404, detail="Ссылка недействительна")
+    alert.status = "stopped"
+    db.commit()
+    return f"""
+    <html><body style="font-family:sans-serif;text-align:center;margin-top:80px">
+    <h2>Поиск остановлен</h2>
+    <p>Мы больше не ищем билеты {alert.origin} → {alert.destination}.</p>
+    </body></html>
+    """

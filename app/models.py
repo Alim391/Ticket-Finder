@@ -30,6 +30,7 @@ class Alert(Base):
     target_price_usd: Mapped[float] = mapped_column(Numeric(10, 2))
 
     status: Mapped[str] = mapped_column(String(20), default="active")  # active / triggered / stopped / expired
+    last_notified_price: Mapped[float | None] = mapped_column(Numeric(10, 2), nullable=True)
     unsubscribe_token: Mapped[str] = mapped_column(
         String(64), unique=True, default=lambda: secrets.token_urlsafe(32)
     )
