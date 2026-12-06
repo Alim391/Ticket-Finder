@@ -23,7 +23,7 @@ def send_alert_email(alert: Alert, offer: Offer) -> None:
     <p>Цена: <b>${offer.price_usd:.2f}</b> (ваша цель: ${float(alert.target_price_usd):.2f})</p>
     <p><a href="{offer.deeplink}" style="background:#2563eb;color:#fff;padding:12px 20px;
        border-radius:8px;text-decoration:none;">Купить билет</a></p>
-    <p style="color:#666;font-size:13px">Цены меняются быстро, лучше не откладывать.</p>
+    <p style="color:#666;font-size:13px">Цена найдена в поисках Aviasales за последние 48 часов и могла измениться. Проверьте её на странице покупки.</p>
     <p><a href="{unsubscribe_url}">Остановить поиск по этому направлению</a></p>
     """
 

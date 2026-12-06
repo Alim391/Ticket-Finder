@@ -15,7 +15,11 @@ class Settings(BaseSettings):
     base_url: str = "http://127.0.0.1:8000"
     check_interval_seconds: int = 60
 
-    debug: bool = True  # на сервере в .env будет DEBUG=false
+    debug: bool = True
+    
+    travelpayouts_token: str = ""
+    travelpayouts_marker: str = ""
+    aviasales_market: str = ""   # пусто = Aviasales выберет сам
 
 
 settings = Settings()
