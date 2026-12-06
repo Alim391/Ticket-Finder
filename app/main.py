@@ -9,7 +9,8 @@ from app.schemas import AlertCreate, AlertOut
 
 from fastapi import Depends, FastAPI, HTTPException
 from app.checker import check_alert
-from fastapi.responses import HTMLResponse
+from pathlib import Path
+from fastapi.responses import FileResponse, HTMLResponse
 
 
 @asynccontextmanager
@@ -24,6 +25,10 @@ app = FastAPI(title="Ticket Finder", lifespan=lifespan)
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+@app.get("/", include_in_schema=False)
+def index():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
 @app.post("/alerts", response_model=AlertOut, status_code=201)

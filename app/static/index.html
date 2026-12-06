@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Finder</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Segoe UI, sans-serif; background: #f3f6fb; margin: 0; padding: 24px; color: #1a2233; }
+  .card { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: #667; margin: 0 0 24px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .field { flex: 1 1 180px; margin-bottom: 14px; }
+  label { display: block; font-size: 13px; color: #556; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid #cfd6e4; border-radius: 10px; font-size: 15px; background: #fff; }
+  input:focus, select:focus { outline: 2px solid #2563eb55; border-color: #2563eb; }
+  button { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .msg { margin-top: 16px; padding: 12px 14px; border-radius: 10px; display: none; font-size: 14px; }
+  .ok { background: #e7f7ec; color: #14532d; display: block; }
+  .err { background: #fdecec; color: #7f1d1d; display: block; }
+  .hint { font-size: 12px; color: #889; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>✈️ Ticket Finder</h1>
+  <p class="sub">Укажите маршрут и желаемую цену. Мы будем искать билет 24/7 и напишем, когда он найдётся.</p>
+
+  <form id="form">
+    <div class="row">
+      <div class="field">
+        <label>Откуда</label>
+        <input id="origin" list="airports" placeholder="KUL" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Куда</label>
+        <input id="destination" list="airports" placeholder="IST" required autocomplete="off">
+      </div>
+    </div>
+    <datalist id="airports"></datalist>
+
+    <div class="row">
+      <div class="field">
+        <label>Дата вылета</label>
+        <input id="depart_date" type="date" required>
+      </div>
+      <div class="field">
+        <label>Класс</label>
+        <select id="cabin_class">
+          <option value="economy">Эконом</option>
+          <option value="premium_economy">Комфорт</option>
+          <option value="business">Бизнес</option>
+          <option value="first">Первый</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Пересадки</label>
+        <select id="max_stops">
+          <option value="">Любое количество</option>
+          <option value="0">Без пересадок</option>
+          <option value="1">Не больше 1</option>
+          <option value="2">Не больше 2</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Взрослые (12+)</label>
+        <input id="adults" type="number" min="1" max="9" value="1" required>
+      </div>
+      <div class="field">
+        <label>Дети (2–11)</label>
+        <input id="children" type="number" min="0" max="8" value="0" required>
+      </div>
+      <div class="field">
+        <label>Младенцы (до 2)</label>
+        <input id="infants" type="number" min="0" max="4" value="0" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Желаемая цена, USD (за всех)</label>
+        <input id="target_price_usd" type="number" min="1" step="0.01" placeholder="350" required>
+      </div>
+      <div class="field">
+        <label>Email для уведомлений</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+      </div>
+    </div>
+
+    <button id="btn" type="submit">Начать поиск</button>
+    <div id="msg" class="msg"></div>
+  </form>
+</div>
+
+<script>
+  const AIRPORTS = {
+    KUL: "Куала-Лумпур", SIN: "Сингапур", BKK: "Бангкок", DMK: "Бангкок (Дон Мыанг)",
+    HKT: "Пхукет", DPS: "Бали", CGK: "Джакарта", MNL: "Манила", SGN: "Хошимин",
+    HAN: "Ханой", HKG: "Гонконг", PEK: "Пекин", PVG: "Шанхай", NRT: "Токио (Нарита)",
+    HND: "Токио (Ханеда)", ICN: "Сеул", DEL: "Дели", BOM: "Мумбаи", DXB: "Дубай",
+    DOH: "Доха", IST: "Стамбул", SAW: "Стамбул (Сабиха)", TAS: "Ташкент",
+    SKD: "Самарканд", ALA: "Алматы", NQZ: "Астана", FRU: "Бишкек", MOW: "Москва",
+    SVO: "Москва (Шереметьево)", LED: "Санкт-Петербург", LHR: "Лондон (Хитроу)",
+    LON: "Лондон", CDG: "Париж", FRA: "Франкфурт", MUC: "Мюнхен", AMS: "Амстердам",
+    MAD: "Мадрид", BCN: "Барселона", FCO: "Рим", JFK: "Нью-Йорк", LAX: "Лос-Анджелес",
+    SYD: "Сидней", MEL: "Мельбурн", CAI: "Каир", JED: "Джидда"
+  };
+
+  const dl = document.getElementById("airports");
+  for (const [code, name] of Object.entries(AIRPORTS)) {
+    const o = document.createElement("option");
+    o.value = `${code} — ${name}`;
+    dl.appendChild(o);
+  }
+
+  const dateEl = document.getElementById("depart_date");
+  dateEl.min = new Date().toISOString().slice(0, 10);
+
+  const $ = id => document.getElementById(id);
+  const msg = $("msg");
+
+  function show(text, ok) {
+    msg.className = "msg " + (ok ? "ok" : "err");
+    msg.textContent = text;
+  }
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const stops = $("max_stops").value;
+    const body = {
+      email: $("email").value.trim(),
+      origin: $("origin").value.trim().slice(0, 3),
+      destination: $("destination").value.trim().slice(0, 3),
+      depart_date: $("depart_date").value,
+      cabin_class: $("cabin_class").value,
+      max_stops: stops === "" ? null : Number(stops),
+      adults: Number($("adults").value),
+      children: Number($("children").value),
+      infants: Number($("infants").value),
+      target_price_usd: Number($("target_price_usd").value),
+    };
+
+    $("btn").disabled = true;
+    msg.className = "msg";
+    try {
+      const res = await fetch("/alerts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        show(`Готово! Ищем ${data.origin} → ${data.destination} на ${data.depart_date} дешевле $${data.target_price_usd}. Письмо придёт на ${data.email}.`, true);
+      } else if (Array.isArray(data.detail)) {
+        show(data.detail.map(d => d.msg.replace("Value error, ", "")).join("; "), false);
+      } else {
+        show("Ошибка: " + (data.detail || res.status), false);
+      }
+    } catch (err) {
+      show("Не удалось связаться с сервером.", false);
+    } finally {
+      $("btn").disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
