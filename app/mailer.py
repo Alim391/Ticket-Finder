@@ -1,36 +1,152 @@
 import smtplib
+from datetime import date
 from email.message import EmailMessage
+from html import escape
 
 from app.config import settings
+from app.i18n import RTL_LANGS, t
 from app.models import Alert
 from app.providers.base import Offer
 
+DATE_FORMATS = {"en": "%b %d, %Y", "zh": "%Y-%m-%d"}
+
+
+def _d(value: date | None, lang: str) -> str:
+    return value.strftime(DATE_FORMATS.get(lang, "%d.%m.%Y")) if value else ""
+
+
+def unsubscribe_url(alert: Alert) -> str:
+    return f"{settings.base_url}/unsubscribe/{alert.unsubscribe_token}"
+
+
+def _rows(alert: Alert, offer: Offer, lang: str) -> list[tuple[str, str]]:
+    dep = offer.depart_date or alert.depart_date
+    stops = t(lang, "mail.direct") if offer.stops == 0 else str(offer.stops)
+    rows = [(t(lang, "mail.depart"), _d(dep, lang))]
+    if offer.return_date or alert.return_date:
+        rows.append((t(lang, "mail.ret"), _d(offer.return_date or alert.return_date, lang)))
+    rows += [
+        (t(lang, "mail.stops"), stops),
+        (t(lang, "mail.class"), t(lang, f"cls.{alert.cabin_class}")),
+        (t(lang, "mail.pax"), str(alert.adults + alert.children + alert.infants)),
+    ]
+    return rows
+
+
+def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
+    """Возвращает (тема, text, html)."""
+    lang = alert.lang
+    route = f"{alert.origin} → {alert.destination}"
+    price = f"{offer.price_usd:,.0f}"
+    target = f"{float(alert.target_price_usd):,.0f}"
+    rows = _rows(alert, offer, lang)
+    manage_url = unsubscribe_url(alert)
+    bag_note = ""
+    if alert.baggage != "any" and offer.baggage is None:
+        bag_note = t(lang, "mail.bag_note", bag=t(lang, f"ui.b_{alert.baggage}"))
+
+    subject = t(lang, "mail.subject", route=route, price=price)
+    pre = t(lang, "mail.pre", price=price, target=target)
+
+    # ---- plain text ----
+    text = "\n".join(
+        [t(lang, "mail.found"), "", route]
+        + [f"{k}: {v}" for k, v in rows]
+        + ["", f"${price}  ({t(lang, 'mail.price_total')})", t(lang, "mail.target", target=target)]
+        + ([bag_note] if bag_note else [])
+        + ["", f"{t(lang, 'mail.cta')}: {offer.deeplink}", "", t(lang, "mail.disc"), "", t(lang, "mail.why"),
+           f"{t(lang, 'mail.manage')}: {manage_url}"]
+    )
+
+    # ---- HTML ----
+    direction = "rtl" if lang in RTL_LANGS else "ltr"
+    align = "right" if direction == "rtl" else "left"
+    rows_html = "".join(
+        f'<tr><td class="mu" style="padding:9px 0;color:#64748b;font-size:14px;border-bottom:1px solid #e5eaf3;text-align:{align};">{escape(k)}</td>'
+        f'<td class="tx" style="padding:9px 0;color:#0f172a;font-size:14px;font-weight:600;border-bottom:1px solid #e5eaf3;text-align:{"left" if direction == "rtl" else "right"};">{escape(v)}</td></tr>'
+        for k, v in rows
+    )
+    bag_html = (
+        f'<p class="mu" style="margin:14px 0 0;padding:10px 12px;background:#fff7e6;color:#7a4b00;border-radius:10px;font-size:13px;line-height:1.5;">{escape(bag_note)}</p>'
+        if bag_note else ""
+    )
+    logo = f"{settings.base_url}/static/logo.png"
+    html = f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{direction}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{escape(subject)}</title>
+<style>
+@media (prefers-color-scheme: dark) {{
+  .bg {{ background:#0b1020 !important; }}
+  .card {{ background:#141a2e !important; }}
+  .tx {{ color:#e8ecf5 !important; }}
+  .mu {{ color:#9aa6bf !important; }}
+  .box {{ background:#1c2440 !important; }}
+}}
+@media (max-width:520px) {{
+  .px {{ padding-left:20px !important; padding-right:20px !important; }}
+  .route {{ font-size:26px !important; }}
+  .price {{ font-size:42px !important; }}
+}}
+</style>
+</head>
+<body class="bg" style="margin:0;padding:0;background:#f4f6fb;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">{escape(pre)}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="bg" style="background:#f4f6fb;">
+<tr><td align="center" style="padding:24px 12px;">
+  <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;">
+    <tr><td bgcolor="#2563eb" style="background:#2563eb;background-image:linear-gradient(135deg,#1d4ed8,#6d28d9);border-radius:20px 20px 0 0;padding:22px 28px;" class="px">
+      <table role="presentation" cellspacing="0" cellpadding="0"><tr>
+        <td style="padding-{"left" if direction == "rtl" else "right"}:12px;"><img src="{logo}" width="44" height="44" alt="" style="display:block;background:#ffffff;border-radius:12px;padding:4px;"></td>
+        <td style="font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#ffffff;font-size:20px;font-weight:700;">Ticket Finder <span style="color:#f59e0b;">24</span></td>
+      </tr></table>
+    </td></tr>
+    <tr><td class="card px" style="background:#ffffff;padding:30px 28px 26px;border-radius:0 0 20px 20px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-align:{align};">
+      <p class="mu" style="margin:0 0 6px;color:#16a34a;font-size:14px;font-weight:700;">&#10003; {escape(t(lang, 'mail.found'))}</p>
+      <h1 class="tx route" style="margin:0 0 18px;color:#0f172a;font-size:30px;line-height:1.2;font-weight:800;">{escape(route)}</h1>
+
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="box" style="background:#eef3ff;border-radius:16px;">
+        <tr><td align="center" style="padding:22px 16px;">
+          <div class="price" style="color:#2563eb;font-size:48px;line-height:1.1;font-weight:800;">${price}</div>
+          <div class="mu" style="margin-top:6px;color:#64748b;font-size:13px;">{escape(t(lang, 'mail.price_total'))} &middot; {escape(t(lang, 'mail.target', target=target))}</div>
+        </td></tr>
+      </table>
+
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:18px;">{rows_html}</table>
+      {bag_html}
+
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:26px;"><tr><td align="center">
+        <a href="{escape(offer.deeplink, quote=True)}" style="display:inline-block;background:#2563eb;background-image:linear-gradient(135deg,#2563eb,#7c3aed);color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 34px;border-radius:14px;">{escape(t(lang, 'mail.cta'))}</a>
+      </td></tr></table>
+
+      <p class="mu" style="margin:22px 0 0;color:#64748b;font-size:12px;line-height:1.55;">{escape(t(lang, 'mail.disc'))}</p>
+    </td></tr>
+    <tr><td align="center" style="padding:18px 16px 4px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+      <p class="mu" style="margin:0 0 6px;color:#64748b;font-size:12px;line-height:1.55;">{escape(t(lang, 'mail.why'))}</p>
+      <p style="margin:0;font-size:12px;"><a href="{escape(manage_url, quote=True)}" style="color:#64748b;">{escape(t(lang, 'mail.manage'))}</a></p>
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>"""
+    return subject, text, html
+
 
 def send_alert_email(alert: Alert, offer: Offer) -> None:
-    unsubscribe_url = f"{settings.base_url}/unsubscribe/{alert.unsubscribe_token}"
-    route = f"{alert.origin} → {alert.destination}"
-    stops = "без пересадок" if offer.stops == 0 else f"пересадок: {offer.stops}"
-
-    text = (
-        f"Нашёлся билет {route} на {alert.depart_date}\n"
-        f"Цена: ${offer.price_usd:.2f} (ваша цель: ${float(alert.target_price_usd):.2f}), {stops}\n\n"
-        f"Купить: {offer.deeplink}\n\n"
-        f"Остановить поиск по этому направлению: {unsubscribe_url}\n"
-    )
-    html = f"""
-    <h2>Нашёлся билет {route}</h2>
-    <p>Дата вылета: <b>{alert.depart_date}</b>, {stops}</p>
-    <p>Цена: <b>${offer.price_usd:.2f}</b> (ваша цель: ${float(alert.target_price_usd):.2f})</p>
-    <p><a href="{offer.deeplink}" style="background:#2563eb;color:#fff;padding:12px 20px;
-       border-radius:8px;text-decoration:none;">Купить билет</a></p>
-    <p style="color:#666;font-size:13px">Цена найдена в поисках Aviasales за последние 48 часов и могла измениться. Проверьте её на странице покупки.</p>
-    <p><a href="{unsubscribe_url}">Остановить поиск по этому направлению</a></p>
-    """
+    subject, text, html = render_email(alert, offer)
 
     msg = EmailMessage()
-    msg["Subject"] = f"Билет {route} за ${offer.price_usd:.0f}"
+    msg["Subject"] = subject
     msg["From"] = settings.mail_from
     msg["To"] = alert.email
+    # Кнопка «Отписаться» в Gmail/Apple Mail: отписка от всех писем одним нажатием (RFC 8058)
+    msg["List-Unsubscribe"] = f"<{unsubscribe_url(alert)}?scope=all>"
+    msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
 

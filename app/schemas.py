@@ -1,53 +1,75 @@
 from datetime import date, datetime
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+
+Lang = Literal["en", "ru", "es", "de", "fr", "pt", "tr", "ar", "zh", "ms"]
+Baggage = Literal["any", "with", "without"]
 
 
 class CabinClass(str, Enum):
     economy = "economy"
-    premium_economy = "premium_economy"
+    premium_economy = "premium_economy"  # «Комфорт»
     business = "business"
     first = "first"
 
 
+# Тексты ошибок валидации — это КОДЫ (err.<код> в переводах), сайт показывает их на нужном языке.
 class AlertCreate(BaseModel):
     email: EmailStr
     origin: str = Field(min_length=3, max_length=3, description="IATA-код, например KUL")
     destination: str = Field(min_length=3, max_length=3, description="например IST")
     depart_date: date
+    return_date: date | None = Field(default=None, description="None = в одну сторону")
+    flex_days: int = Field(default=0, ge=0, le=30, description="искать ±N дней вокруг дат")
     cabin_class: CabinClass = CabinClass.economy
     max_stops: int | None = Field(default=None, ge=0, le=2, description="None = любое, 0 = без пересадок")
+    baggage: Baggage = "any"
     adults: int = Field(default=1, ge=1, le=9)
     children: int = Field(default=0, ge=0, le=8)
     infants: int = Field(default=0, ge=0, le=4)
     target_price_usd: float = Field(gt=0, le=50000)
+    lang: Lang = "en"
+    consent: bool = False           # согласие с условиями и политикой
+    email_confirmed: bool = False   # «подтверждаю, что email указан верно»
+
+    @field_validator("email")
+    @classmethod
+    def lower_email(cls, v: str) -> str:
+        return v.strip().lower()
 
     @field_validator("origin", "destination")
     @classmethod
     def upper_letters(cls, v: str) -> str:
         v = v.upper()
-        if not v.isalpha():
-            raise ValueError("код аэропорта должен состоять из 3 букв")
+        if not (v.isascii() and v.isalpha()):
+            raise ValueError("bad_iata")
         return v
 
     @field_validator("depart_date")
     @classmethod
     def not_in_past(cls, v: date) -> date:
         if v < date.today():
-            raise ValueError("дата вылета уже прошла")
+            raise ValueError("past_date")
         return v
 
     @model_validator(mode="after")
-    def check_passengers(self):
+    def check_all(self):
         if self.origin == self.destination:
-            raise ValueError("аэропорты вылета и прилёта совпадают")
+            raise ValueError("same_airports")
+        if self.return_date is not None and self.return_date < self.depart_date:
+            raise ValueError("return_before_depart")
         if self.adults + self.children > 9:
-            raise ValueError("не больше 9 пассажиров (взрослые + дети)")
+            raise ValueError("too_many_pax")
         if self.infants > self.adults:
-            raise ValueError("младенцев не может быть больше, чем взрослых")
-        if self.cabin_class != CabinClass.economy:
-            raise ValueError("Пока поиск работает только для эконом-класса")
+            raise ValueError("infants_gt_adults")
+        if self.cabin_class == CabinClass.premium_economy:
+            raise ValueError("comfort_unavailable")
+        if not self.consent:
+            raise ValueError("need_consent")
+        if not self.email_confirmed:
+            raise ValueError("need_email_confirm")
         return self
 
 
@@ -59,11 +81,15 @@ class AlertOut(BaseModel):
     origin: str
     destination: str
     depart_date: date
+    return_date: date | None
+    flex_days: int
     cabin_class: str
     max_stops: int | None
+    baggage: str
     adults: int
     children: int
     infants: int
     target_price_usd: float
+    lang: str
     status: str
     created_at: datetime

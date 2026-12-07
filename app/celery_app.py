@@ -1,4 +1,6 @@
 from celery import Celery
+from celery.schedules import crontab
+from celery.signals import worker_init
 
 from app.config import settings
 
@@ -13,6 +15,18 @@ celery_app.conf.timezone = "UTC"
 celery_app.conf.beat_schedule = {
     "check-all-alerts": {
         "task": "app.tasks.check_all_alerts",
-        "schedule": settings.check_interval_seconds,
-    }
+        "schedule": settings.check_interval_seconds,  # по умолчанию 300 с = 5 минут
+    },
+    "cleanup-old-data": {
+        "task": "app.tasks.cleanup_old_data",
+        "schedule": crontab(hour=3, minute=15),
+    },
 }
+
+
+@worker_init.connect
+def _prepare_db(**_kwargs):
+    # worker может стартовать раньше api: гарантируем актуальную схему БД
+    from app.migrate import ensure_schema
+
+    ensure_schema()

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ticket Finder 24: следим за ценами на авиабилеты</title>
-<meta name="description" content="Укажите маршрут и желаемую цену. Мы будем проверять цены на авиабилеты и напишем на почту, когда билет подешевеет.">
-<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<title>Ticket Finder 24: flight price alerts</title>
+<meta name="description" content="Set a route and your target price. We track flight prices and email you when a ticket drops to it.">
+<link rel="icon" type="image/png" href="/static/logo.png">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#dbe2ee;--brand:#2563eb;--brand2:#7c3aed;--accent:#f59e0b;--ok-bg:#e8f7ee;--ok:#14532d;--err-bg:#fdecec;--err:#7f1d1d;--warn-bg:#fff7e6;--warn:#7a4b00;--hover:#eef3ff}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141a2e;--text:#e8ecf5;--muted:#9aa6bf;--line:#26304a;--ok-bg:#12301f;--ok:#bdf0cf;--err-bg:#3a1618;--err:#ffd0d3;--warn-bg:#33270f;--warn:#ffd896;--hover:#1c2440}}
@@ -17,8 +17,10 @@ a{color:var(--brand)}
 .bar{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:20px;font-weight:600}
 .brand b{font-weight:800}
+
 .brand i{font-style:normal;color:var(--accent);font-weight:800}
-.bar nav a{color:#e6ecff;text-decoration:none;margin-left:18px;font-size:14px}
+.bar nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.bar nav a{color:#e6ecff;text-decoration:none;font-size:14px}
 .bar nav a:hover{color:#fff;text-decoration:underline}
 .hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;padding:110px 0 120px}
 .hero h1{margin:0 0 12px;font-size:clamp(28px,5vw,42px);line-height:1.15}
@@ -66,121 +68,145 @@ input:focus,select:focus{outline:3px solid #2563eb44;border-color:var(--brand)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
 footer a{color:var(--muted)}
 footer p{margin:6px 0}
+
+body.loading{opacity:0}
+.lang{width:auto;padding:7px 10px;font-size:14px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);cursor:pointer}
+.lang option{color:#0f172a;background:#fff}
+.lang:focus{outline:3px solid #ffffff55}
+label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--muted);margin:9px 0 0;cursor:pointer}
+label.check input{margin-top:2px;width:17px;height:17px;flex:none}
+input:disabled{opacity:.45;cursor:not-allowed}
+.hint[hidden]{display:none}
+html[dir=rtl] .list li{direction:rtl}
 </style>
 </head>
-<body>
+<body class="loading">
+<noscript><style>body.loading{opacity:1}</style></noscript>
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="36" height="36"><span>Ticket<b>Finder</b><i>24</i></span></a>
-    <nav><a href="#how">Как это работает</a><a href="/privacy">Конфиденциальность</a></nav>
+    <a class="brand" href="/"><img src="/static/logo.png" alt="" width="36" height="36"><span>Ticket<b>Finder</b><i>24</i></span></a>
+    <nav>
+      <a href="#how" data-i="ui.nav_how">How it works</a>
+      <a href="/privacy" data-i="ui.nav_privacy">Privacy</a>
+      <select id="lang" class="lang" aria-label="Language" data-ia="ui.lang"></select>
+    </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <h1>Следим за ценами на авиабилеты за вас</h1>
-    <p>Выберите маршрут и цену, которая вас устроит. Как только билет подешевеет до неё, мы напишем вам на почту.</p>
+    <h1 data-i="ui.h1">We watch flight prices for you</h1>
+    <p data-i="ui.hero">Choose a route and the price you're happy with. As soon as a ticket drops to it, we'll email you.</p>
   </div>
 </section>
 
 <main class="wrap">
   <form class="card" id="form" novalidate>
-    <h2>Создать оповещение</h2>
-    <p class="sub">Бесплатно. Остановить поиск можно ссылкой в любом письме.</p>
-    <div class="notice">Сейчас поиск работает для эконом-класса, билеты в одну сторону. Цены берутся из недавних поисков пользователей Aviasales и могут измениться: проверяйте их на странице покупки.</div>
+    <h2 data-i="ui.h2">Create an alert</h2>
+    <p class="sub" data-i="ui.sub">Free. You can stop the search with a link in any email.</p>
+    <div class="notice" data-i="ui.notice">Prices come from recent searches by Aviasales users and may change, so always check them on the booking page.</div>
 
     <div class="route">
       <div class="field">
-        <label for="origin">Откуда</label>
-        <input id="origin" type="text" placeholder="Город или аэропорт" autocomplete="off">
+        <label for="origin" data-i="ui.from">From</label>
+        <input id="origin" type="text" placeholder="City or airport" data-ip="ui.place" autocomplete="off">
         <ul class="list" id="origin-list" hidden></ul>
       </div>
-      <button type="button" class="swap" id="swap" title="Поменять местами" aria-label="Поменять местами">⇄</button>
+      <button type="button" class="swap" id="swap" title="Swap" aria-label="Swap" data-ia="ui.swap">⇄</button>
       <div class="field">
-        <label for="destination">Куда</label>
-        <input id="destination" type="text" placeholder="Город или аэропорт" autocomplete="off">
+        <label for="destination" data-i="ui.to">To</label>
+        <input id="destination" type="text" placeholder="City or airport" data-ip="ui.place" autocomplete="off">
         <ul class="list" id="destination-list" hidden></ul>
       </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <label for="depart_date">Дата вылета</label>
+        <label for="depart_date" data-i="ui.depart">Departure date</label>
         <input id="depart_date" type="date">
       </div>
       <div class="field">
-        <label for="cabin_class">Класс</label>
-        <select id="cabin_class">
-          <option value="economy">Эконом</option>
-          <option disabled>Комфорт (скоро)</option>
-          <option disabled>Бизнес (скоро)</option>
-          <option disabled>Первый (скоро)</option>
-        </select>
+        <label for="return_date" data-i="ui.ret">Return date</label>
+        <input id="return_date" type="date" disabled>
+        <label class="check"><input type="checkbox" id="oneway" checked><span data-i="ui.oneway">One way (no return date)</span></label>
       </div>
       <div class="field">
-        <label for="max_stops">Пересадки</label>
-        <select id="max_stops">
-          <option value="">Любое количество</option>
-          <option value="0">Только без пересадок</option>
-          <option value="1">Не больше 1</option>
-          <option value="2">Не больше 2</option>
-        </select>
+        <label for="flex_days" data-i="ui.flex">Date flexibility</label>
+        <select id="flex_days"></select>
+        <div class="hint" id="flex-hint" data-i="ui.flexhint" hidden>We search the whole range around your date(s).</div>
       </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <label>Взрослые <small>от 12 лет</small></label>
-        <div class="step" data-min="1" data-max="9"><button type="button" data-d="-1" aria-label="Меньше">−</button><output id="adults">1</output><button type="button" data-d="1" aria-label="Больше">+</button></div>
+        <label for="cabin_class" data-i="ui.cabin">Class</label>
+        <select id="cabin_class"></select>
       </div>
       <div class="field">
-        <label>Дети <small>2–11 лет</small></label>
-        <div class="step" data-min="0" data-max="8"><button type="button" data-d="-1" aria-label="Меньше">−</button><output id="children">0</output><button type="button" data-d="1" aria-label="Больше">+</button></div>
+        <label for="max_stops" data-i="ui.stops">Stops</label>
+        <select id="max_stops"></select>
       </div>
       <div class="field">
-        <label>Младенцы <small>до 2 лет</small></label>
-        <div class="step" data-min="0" data-max="4"><button type="button" data-d="-1" aria-label="Меньше">−</button><output id="infants">0</output><button type="button" data-d="1" aria-label="Больше">+</button></div>
+        <label for="baggage" data-i="ui.bag">Baggage</label>
+        <select id="baggage"></select>
+        <div class="hint" id="bag-hint" data-i="ui.bag_hint" hidden>Our price source has no baggage details yet, so please check the baggage rules on the booking page.</div>
       </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <label for="target_price_usd">Желаемая цена за всех пассажиров, USD</label>
-        <input id="target_price_usd" type="number" min="1" step="0.01" placeholder="например, 150">
-        <div class="hint">Общая сумма за всю группу, не за одного человека.</div>
+        <label><span data-i="ui.adults">Adults</span> <small data-i="ui.adults_sub">12+</small></label>
+        <div class="step" data-min="1" data-max="9"><button type="button" data-d="-1" data-ia="ui.less" aria-label="Fewer">−</button><output id="adults">1</output><button type="button" data-d="1" data-ia="ui.more" aria-label="More">+</button></div>
       </div>
       <div class="field">
-        <label for="email">Email для уведомлений</label>
+        <label><span data-i="ui.children">Children</span> <small data-i="ui.children_sub">2–11</small></label>
+        <div class="step" data-min="0" data-max="8"><button type="button" data-d="-1" data-ia="ui.less" aria-label="Fewer">−</button><output id="children">0</output><button type="button" data-d="1" data-ia="ui.more" aria-label="More">+</button></div>
+      </div>
+      <div class="field">
+        <label><span data-i="ui.infants">Infants</span> <small data-i="ui.infants_sub">under 2</small></label>
+        <div class="step" data-min="0" data-max="4"><button type="button" data-d="-1" data-ia="ui.less" aria-label="Fewer">−</button><output id="infants">0</output><button type="button" data-d="1" data-ia="ui.more" aria-label="More">+</button></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="target_price_usd" data-i="ui.price">Target price for all passengers, USD</label>
+        <input id="target_price_usd" type="number" min="1" step="0.01" placeholder="e.g. 150" data-ip="ui.price_ph">
+        <div class="hint" data-i="ui.price_hint">Total for the whole group, not per person.</div>
+      </div>
+      <div class="field">
+        <label for="email" data-i="ui.email">Email for notifications</label>
         <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <label class="check"><input type="checkbox" id="email_ok"><span data-i="ui.email_ok">I confirm this email address is correct</span></label>
       </div>
     </div>
 
     <label class="consent">
       <input type="checkbox" id="consent">
-      <span>Я принимаю <a href="/terms" target="_blank">Условия использования</a> и <a href="/privacy" target="_blank">Политику конфиденциальности</a> и согласен получать уведомления об этом поиске на указанный адрес.</span>
+      <span data-ih="ui.consent">I accept the <a href="/terms" target="_blank">Terms of Use</a> and <a href="/privacy" target="_blank">Privacy Policy</a> and agree to receive notifications about this search at the address above.</span>
     </label>
 
-    <button class="btn" id="btn" type="submit">Начать поиск</button>
+    <button class="btn" id="btn" type="submit" data-i="ui.btn">Start tracking</button>
     <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
   </form>
 
   <section class="how" id="how">
-    <h2>Как это работает</h2>
+    <h2 data-i="ui.how">How it works</h2>
     <div class="steps">
-      <div><span>1</span><strong>Задайте цель</strong><p>Маршрут, дата, число пассажиров и цена, за которую вы готовы купить.</p></div>
-      <div><span>2</span><strong>Мы проверяем цены</strong><p>Сервис регулярно сверяет цены с данными Aviasales, пока вы занимаетесь своими делами.</p></div>
-      <div><span>3</span><strong>Вы получаете письмо</strong><p>Если цена не выше вашей, придёт письмо со ссылкой на покупку. Поиск можно остановить в один клик.</p></div>
+      <div><span>1</span><strong data-i="ui.st1t">Set your goal</strong><p data-i="ui.st1p">Route, dates, passengers and the price you're ready to pay.</p></div>
+      <div><span>2</span><strong data-i="ui.st2t">We check prices</strong><p data-i="ui.st2p">The service regularly compares prices with Aviasales data while you get on with your day.</p></div>
+      <div><span>3</span><strong data-i="ui.st3t">You get an email</strong><p data-i="ui.st3p">If the price is at or below your target, we email you a booking link. You can stop the search in one click.</p></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong>Ticket Finder 24</strong> — информационный сервис. Мы не продаём билеты: покупка происходит на сайте партнёра.</p>
-    <p>Страницы покупки содержат партнёрские ссылки. Если вы купите билет, мы можем получить комиссию, для вас цена не изменится.</p>
-    <p>Цены ориентировочные и могут измениться или исчезнуть до покупки.</p>
-    <p><a href="/terms">Условия использования</a> · <a href="/privacy">Политика конфиденциальности</a> · <a href="mailto:contact@ticketfinder24.com">contact@ticketfinder24.com</a></p>
+    <p data-i="ui.f1">Ticket Finder 24 is an information service. We don't sell tickets: you buy on the partner's website.</p>
+    <p data-i="ui.f2">Booking links may be affiliate links. If you buy a ticket we may earn a commission; the price for you stays the same.</p>
+    <p data-i="ui.f3">Prices are approximate and may change or disappear before you buy.</p>
+    <p><a href="/terms" data-i="ui.f_terms">Terms of Use</a> · <a href="/privacy" data-i="ui.f_privacy">Privacy Policy</a> · <a href="mailto:contact@ticketfinder24.com">contact@ticketfinder24.com</a></p>
     <p>© 2026 Ticket Finder 24</p>
   </div>
 </footer>
@@ -188,24 +214,109 @@ footer p{margin:6px 0}
 <script>
 const $ = id => document.getElementById(id);
 
-const POPULAR = [
-  {code:"KUL",name:"Куала-Лумпур",type:"city",country:"Малайзия"},
-  {code:"SIN",name:"Сингапур",type:"city",country:"Сингапур"},
-  {code:"BKK",name:"Бангкок",type:"city",country:"Таиланд"},
-  {code:"HKT",name:"Пхукет",type:"city",country:"Таиланд"},
-  {code:"DPS",name:"Бали (Денпасар)",type:"city",country:"Индонезия"},
-  {code:"IST",name:"Стамбул",type:"city",country:"Турция"},
-  {code:"DXB",name:"Дубай",type:"city",country:"ОАЭ"},
-  {code:"LON",name:"Лондон",type:"city",country:"Великобритания"},
-  {code:"PAR",name:"Париж",type:"city",country:"Франция"},
-  {code:"TYO",name:"Токио",type:"city",country:"Япония"},
-  {code:"SEL",name:"Сеул",type:"city",country:"Южная Корея"},
-  {code:"TAS",name:"Ташкент",type:"city",country:"Узбекистан"}
-];
+const LANGS = [["en","English"],["ru","Русский"],["es","Español"],["de","Deutsch"],["fr","Français"],["pt","Português"],["tr","Türkçe"],["ar","العربية"],["zh","中文"],["ms","Bahasa Melayu"]];
+const RTL = new Set(["ar"]);
+const FLEX_VALUES = [0,1,2,3,4,5,7,10,14,21,30];
+const POP = [["KUL","MY"],["SIN","SG"],["BKK","TH"],["HKT","TH"],["DPS","ID"],["IST","TR"],["DXB","AE"],["LON","GB"],["PAR","FR"],["TYO","JP"],["SEL","KR"],["TAS","UZ"]];
+
+let T = {};
+let LANG = "en";
+let busy = false;
+
+function tr(key, vars){
+  let s = T[key] ?? key;
+  if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+  return s;
+}
+
+function knownLang(c){ return LANGS.some(l => l[0] === c); }
+
+function detectLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && knownLang(q)) return q;
+  try { const s = localStorage.getItem("tf_lang"); if (s && knownLang(s)) return s; } catch (e) {}
+  for (const l of (navigator.languages || [navigator.language || "en"])) {
+    const c = (l || "").slice(0, 2).toLowerCase();
+    if (knownLang(c)) return c;
+  }
+  return "en";
+}
+
+// заполняем <select>, сохраняя выбранное значение
+function fillSelect(sel, options){
+  const prev = sel.value;
+  sel.innerHTML = "";
+  for (const o of options) {
+    const el = document.createElement("option");
+    el.value = o.value; el.textContent = o.label;
+    if (o.disabled) el.disabled = true;
+    sel.appendChild(el);
+  }
+  if (prev && [...sel.options].some(o => o.value === prev && !o.disabled)) sel.value = prev;
+}
+
+function buildSelects(){
+  fillSelect($("flex_days"), FLEX_VALUES.map(n => ({value: String(n), label: n === 0 ? tr("ui.flex0") : tr("ui.flexn", {n})})));
+  fillSelect($("cabin_class"), [
+    {value: "economy", label: tr("cls.economy")},
+    {value: "premium_economy", label: tr("cls.premium_economy") + " (" + tr("ui.soon") + ")", disabled: true},
+    {value: "business", label: tr("cls.business")},
+    {value: "first", label: tr("cls.first")},
+  ]);
+  fillSelect($("max_stops"), [
+    {value: "", label: tr("ui.s_any")}, {value: "0", label: tr("ui.s_0")},
+    {value: "1", label: tr("ui.s_1")}, {value: "2", label: tr("ui.s_2")},
+  ]);
+  fillSelect($("baggage"), [
+    {value: "any", label: tr("ui.b_any")}, {value: "with", label: tr("ui.b_with")}, {value: "without", label: tr("ui.b_without")},
+  ]);
+}
+
+function applyI18n(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = RTL.has(LANG) ? "rtl" : "ltr";
+  document.title = tr("ui.title");
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.content = tr("ui.desc");
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = tr(el.dataset.i); });
+  document.querySelectorAll("[data-ih]").forEach(el => { el.innerHTML = tr(el.dataset.ih); });
+  document.querySelectorAll("[data-ip]").forEach(el => { el.placeholder = tr(el.dataset.ip); });
+  document.querySelectorAll("[data-ia]").forEach(el => { const v = tr(el.dataset.ia); el.setAttribute("aria-label", v); if (el.id === "swap") el.title = v; });
+  buildSelects();
+  if (!busy) $("btn").textContent = tr("ui.btn");
+  msg.hidden = true;
+}
+
+async function setLang(code, remember){
+  let data;
+  try {
+    const res = await fetch(`/static/i18n/${code}.json`);
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (e) {
+    if (code !== "en") return setLang("en", false);
+    return;
+  }
+  T = data; LANG = code;
+  if (remember) { try { localStorage.setItem("tf_lang", code); } catch (e) {} }
+  $("lang").value = code;
+  applyI18n();
+}
+
+const langSel = $("lang");
+LANGS.forEach(([c, n]) => { const o = document.createElement("option"); o.value = c; o.textContent = n; langSel.appendChild(o); });
+langSel.addEventListener("change", () => setLang(langSel.value, true));
+
+/* ---------- города и аэропорты ---------- */
+function popular(){
+  let dn = null;
+  try { dn = new Intl.DisplayNames([LANG], {type: "region"}); } catch (e) {}
+  return POP.map(([code, cc]) => ({code, type: "city", name: T["pop." + code] || code, country: dn ? dn.of(cc) : ""}));
+}
 
 function subline(it){
   const parts = [];
-  if (it.type === "city") parts.push("город, все аэропорты");
+  if (it.type === "city") parts.push(tr("ui.airports"));
   else if (it.city) parts.push(it.city);
   if (it.country) parts.push(it.country);
   return parts.join(" · ");
@@ -240,7 +351,7 @@ function setupPlace(input, list){
     if (ctl) ctl.abort();
     ctl = new AbortController();
     try {
-      const res = await fetch(`/api/places?q=${encodeURIComponent(q)}`, {signal: ctl.signal});
+      const res = await fetch(`/api/places?q=${encodeURIComponent(q)}&lang=${LANG}`, {signal: ctl.signal});
       items = res.ok ? await res.json() : [];
       active = items.length ? 0 : -1;
       render();
@@ -251,11 +362,11 @@ function setupPlace(input, list){
     input.dataset.code = "";
     clearTimeout(timer);
     const q = input.value.trim();
-    if (q.length < 2) { items = q.length ? [] : POPULAR; active = -1; render(); return; }
+    if (q.length < 2) { items = q.length ? [] : popular(); active = -1; render(); return; }
     timer = setTimeout(() => search(q), 200);
   });
   input.addEventListener("focus", () => {
-    if (!input.value.trim()) { items = POPULAR; active = -1; render(); }
+    if (!input.value.trim()) { items = popular(); active = -1; render(); }
   });
   input.addEventListener("blur", () => { items = []; render(); });
   input.addEventListener("keydown", e => {
@@ -294,39 +405,73 @@ document.querySelectorAll(".step").forEach(box => {
   }));
 });
 
-$("depart_date").min = new Date().toISOString().slice(0, 10);
+/* ---------- даты, гибкость, багаж ---------- */
+function todayStr(){
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+$("depart_date").min = todayStr();
 
+function syncReturn(){
+  const one = $("oneway").checked;
+  const r = $("return_date");
+  r.disabled = one;
+  if (one) r.value = "";
+  r.min = $("depart_date").value || todayStr();
+  if (!one && r.value && r.value < r.min) r.value = r.min;
+}
+$("oneway").addEventListener("change", syncReturn);
+$("depart_date").addEventListener("change", syncReturn);
+
+$("flex_days").addEventListener("change", () => { $("flex-hint").hidden = $("flex_days").value === "0"; });
+$("baggage").addEventListener("change", () => { $("bag-hint").hidden = $("baggage").value === "any"; });
+
+/* ---------- отправка формы ---------- */
 const msg = $("msg");
 function showMsg(text, ok){ msg.textContent = text; msg.className = "msg " + (ok ? "ok" : "err"); msg.hidden = false; }
+
+function errText(code){
+  const key = "err." + code;
+  return T[key] ? T[key] : tr("err.generic");
+}
 
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   msg.hidden = true;
 
   const origin = codeOf($("origin")), destination = codeOf($("destination"));
-  if (!origin) return showMsg("Выберите город или аэропорт вылета из списка.", false);
-  if (!destination) return showMsg("Выберите город или аэропорт прилёта из списка.", false);
-  if (!$("depart_date").value) return showMsg("Укажите дату вылета.", false);
+  const oneWay = $("oneway").checked;
+  if (!origin) return showMsg(tr("msg.pick_o"), false);
+  if (!destination) return showMsg(tr("msg.pick_d"), false);
+  if (!$("depart_date").value) return showMsg(tr("msg.pick_dep"), false);
+  if (!oneWay && !$("return_date").value) return showMsg(tr("msg.pick_ret"), false);
   const price = Number($("target_price_usd").value);
-  if (!(price > 0)) return showMsg("Укажите желаемую цену в долларах.", false);
-  if (!$("email").checkValidity() || !$("email").value) return showMsg("Проверьте адрес электронной почты.", false);
-  if (!$("consent").checked) return showMsg("Поставьте галочку согласия с условиями.", false);
+  if (!(price > 0)) return showMsg(tr("msg.price"), false);
+  if (!$("email").checkValidity() || !$("email").value) return showMsg(tr("msg.email"), false);
+  if (!$("email_ok").checked) return showMsg(tr("msg.email_ok"), false);
+  if (!$("consent").checked) return showMsg(tr("msg.consent"), false);
 
   const stops = $("max_stops").value;
   const body = {
     email: $("email").value.trim(),
     origin, destination,
     depart_date: $("depart_date").value,
+    return_date: oneWay ? null : $("return_date").value,
+    flex_days: Number($("flex_days").value),
     cabin_class: $("cabin_class").value,
     max_stops: stops === "" ? null : Number(stops),
+    baggage: $("baggage").value,
     adults: Number($("adults").textContent),
     children: Number($("children").textContent),
     infants: Number($("infants").textContent),
-    target_price_usd: price
+    target_price_usd: price,
+    lang: LANG,
+    consent: true,
+    email_confirmed: true
   };
 
   const btn = $("btn");
-  btn.disabled = true; btn.textContent = "Сохраняем…";
+  busy = true; btn.disabled = true; btn.textContent = tr("ui.saving");
   try {
     const res = await fetch("/alerts", {
       method: "POST",
@@ -335,18 +480,24 @@ $("form").addEventListener("submit", async e => {
     });
     const data = await res.json();
     if (res.ok) {
-      showMsg(`Готово! Ищем ${data.origin} → ${data.destination} на ${data.depart_date} до $${data.target_price_usd}. Письмо придёт на ${data.email}, когда найдётся подходящий билет.`, true);
+      let dates = data.depart_date + (data.return_date ? " – " + data.return_date : "");
+      if (data.flex_days) dates += " (± " + data.flex_days + ")";
+      showMsg(tr("msg.saved", {route: `${data.origin} → ${data.destination}`, dates, price: data.target_price_usd, email: data.email}), true);
     } else if (Array.isArray(data.detail)) {
-      showMsg(data.detail.map(d => d.msg.replace("Value error, ", "")).join("; "), false);
+      const codes = data.detail.map(d => String(d.msg || "").replace("Value error, ", ""));
+      showMsg([...new Set(codes.map(errText))].join(" "), false);
     } else {
-      showMsg("Ошибка: " + (data.detail || res.status), false);
+      showMsg(errText(String(data.detail || "")), false);
     }
   } catch (err) {
-    showMsg("Не удалось связаться с сервером. Попробуйте ещё раз.", false);
+    showMsg(tr("msg.network"), false);
   } finally {
-    btn.disabled = false; btn.textContent = "Начать поиск";
+    busy = false; btn.disabled = false; btn.textContent = tr("ui.btn");
   }
 });
+
+/* ---------- старт ---------- */
+setLang(detectLang(), false).finally(() => document.body.classList.remove("loading"));
 </script>
 </body>
 </html>
