@@ -66,6 +66,12 @@ def terms():
     return FileResponse(STATIC_DIR / "terms.html")
 
 
+
+@app.get("/flight-price-alerts", include_in_schema=False)
+def flight_price_alerts():
+    return FileResponse(STATIC_DIR / "flight-price-alerts.html")
+
+
 @lru_cache(maxsize=2048)
 def _search_places(term: str, locale: str) -> list[dict]:
     resp = httpx.get(
