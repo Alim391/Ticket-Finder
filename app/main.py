@@ -66,6 +66,21 @@ def terms():
     return FileResponse(STATIC_DIR / "terms.html")
 
 
+@app.get("/robots.txt", include_in_schema=False)
+def robots():
+    return FileResponse(
+        STATIC_DIR / "robots.txt",
+        media_type="text/plain"
+    )
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap():
+    return FileResponse(
+        STATIC_DIR / "sitemap.xml",
+        media_type="application/xml"
+    )
+
 
 @app.get("/flight-price-alerts", include_in_schema=False)
 def flight_price_alerts():
