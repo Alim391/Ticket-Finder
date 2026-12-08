@@ -1,0 +1,127 @@
+{
+ "meta": {
+  "effective": "Tarikh berkuat kuasa",
+  "date": "8 Disember 2026",
+  "home": "Laman utama",
+  "lang": "Bahasa",
+  "terms": "Syarat Penggunaan",
+  "privacy": "Dasar Privasi"
+ },
+ "privacy": {
+  "title": "Dasar Privasi",
+  "sections": [
+   [
+    "1. Siapa kami",
+    "Laman web ticketfinder24.com (“Perkhidmatan”). Untuk sebarang soalan tentang data, tulis kepada <a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a>."
+   ],
+   [
+    "2. Data yang kami kumpulkan",
+    [
+     "<strong>Alamat e-mel</strong> yang anda masukkan dalam borang.",
+     "<strong>Parameter carian</strong>: bandar atau lapangan terbang, tarikh perjalanan, kelas, penumpang mengikut kategori, harga sasaran, bilangan transit dan pilihan bagasi, serta bahasa antara muka.",
+     "<strong>Rekod persetujuan</strong>: masa anda menerima syarat.",
+     "<strong>Data teknikal</strong>: alamat IP, masa permintaan dan maklumat pelayar yang terakam dalam log pelayan apabila anda melawat laman web."
+    ],
+    "Kami tidak mengumpul butiran kad bank atau data pasport dan kami tidak menjual tiket. Kami tidak memerlukan nama atau dokumen penumpang."
+   ],
+   [
+    "3. Cara kami menggunakan data",
+    [
+     "untuk mencari tiket mengikut syarat anda dan menghantar pemberitahuan tentang harga yang dijumpai;",
+     "untuk memastikan Perkhidmatan berfungsi dengan selamat dan mencegah penyalahgunaan (contohnya penghantaran alamat orang lain secara besar-besaran);",
+     "untuk membetulkan ralat dan menambah baik Perkhidmatan."
+    ],
+    "Kami tidak menggunakan alamat anda untuk e-mel pemasaran tentang produk lain dan tidak menjualnya kepada pihak ketiga. E-mel amaran harga mungkin mengandungi pautan ke perkhidmatan rakan kongsi (lihat bahagian 4)."
+   ],
+   [
+    "4. Siapa yang menerima data",
+    [
+     "<strong>Perkhidmatan penghantaran e-mel (Brevo)</strong> menerima alamat anda dan teks e-mel untuk menyampaikan pemberitahuan.",
+     "<strong>Penyedia pengehosan (Hetzner, pusat data di Finland)</strong> menyimpan data Perkhidmatan pada pelayannya.",
+     "<strong>Aviasales / Travelpayouts</strong> menyediakan data harga. Alamat e-mel anda tidak diserahkan kepada mereka; permintaan harga hanya mengandungi laluan dan tarikh."
+    ],
+    "Apabila anda mengikuti pautan ke laman web rakan kongsi (Aviasales, Kiwi.com, Klook, Compensair atau lain-lain), peraturan dan dasar privasi rakan kongsi itu terpakai mulai saat itu. Pautan rakan kongsi membawa pengecam affiliate supaya rakan kongsi dapat mengaitkan lawatan itu dengan kami; alamat e-mel anda tidak diserahkan melalui pautan tersebut. Kami boleh mendedahkan data jika dikehendaki oleh undang-undang."
+   ],
+   [
+    "5. Kuki dan storan setempat",
+    "Perkhidmatan itu sendiri tidak menggunakan kuki pengiklanan atau analitik. Bahasa antara muka yang anda pilih disimpan dalam pelayar anda (storan setempat) dan tidak dihantar ke pelayan kami. Laman web rakan kongsi yang dituju oleh pautan mungkin menggunakan kuki mengikut peraturan mereka sendiri."
+   ],
+   [
+    "6. Tempoh kami menyimpan data",
+    "Data amaran disimpan selagi carian aktif. Selepas anda menghentikan carian atau selepas tarikh berlepas berlalu, kami memadamkannya dalam masa 30 hari. Log teknikal disimpan untuk tempoh terhad yang diperlukan bagi keselamatan dan diagnosis."
+   ],
+   [
+    "7. Hak anda",
+    "Anda boleh menghentikan carian pada bila-bila masa melalui pautan dalam mana-mana e-mel. Anda juga boleh meminta akses kepada data anda, pembetulan atau pemadamannya dengan menulis kepada <a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a>. Kami akan membalas dalam tempoh yang munasabah dan mengikut undang-undang yang terpakai."
+   ],
+   [
+    "8. Keselamatan",
+    "Laman web berfungsi melalui sambungan selamat (HTTPS) dan akses kepada pelayan serta pangkalan data adalah terhad. Tiada kaedah penghantaran atau penyimpanan yang selamat sepenuhnya, tetapi kami mengambil langkah yang munasabah untuk melindungi data."
+   ],
+   [
+    "9. Kanak-kanak",
+    "Perkhidmatan ini tidak ditujukan kepada mereka yang berumur bawah 16 tahun. Jika anda percaya seorang kanak-kanak telah memberikan datanya kepada kami, tulis kepada kami dan kami akan memadamkannya."
+   ],
+   [
+    "10. Perubahan",
+    "Kami boleh mengemas kini dasar ini. Versi semasa sentiasa tersedia di halaman ini; tarikh berkuat kuasa ditunjukkan di bahagian atas."
+   ]
+  ]
+ },
+ "terms": {
+  "title": "Syarat Penggunaan",
+  "sections": [
+   [
+    "1. Tentang Perkhidmatan",
+    "Ticket Finder 24 (“Perkhidmatan”) menjejak harga penerbangan dan menghantar pemberitahuan apabila harga yang dijumpai tidak melebihi harga yang anda tetapkan. Dengan menggunakan Perkhidmatan, anda menerima syarat ini."
+   ],
+   [
+    "2. Kami tidak menjual tiket",
+    "Perkhidmatan ini bersifat maklumat. Kami bukan syarikat penerbangan, agensi pelancongan atau penjual tiket. Pembelian dibuat di laman web rakan kongsi (contohnya Aviasales atau Kiwi.com) mengikut peraturannya, dan kontrak pengangkutan dimeterai antara anda dengan pengangkut atau penjual."
+   ],
+   [
+    "3. Cara carian berfungsi dan hadnya",
+    [
+     "Harga diambil daripada data rakan kongsi yang dibina daripada carian terkini pengguna. Ia mungkin sudah lapuk: harga mungkin telah naik atau tiket telah habis apabila anda sampai ke laman web pembelian.",
+     "Tiket sehala dan pergi-balik dalam kelas Ekonomi, Perniagaan dan Pertama disokong. Kelas Keselesaan belum tersedia.",
+     "Harga sasaran ditetapkan untuk semua penumpang bersama. Harga untuk kanak-kanak dianggarkan secara kasar dan harga untuk bayi tidak diambil kira. Sentiasa semak harga akhir di laman web rakan kongsi.",
+     "Data harga kami belum mengandungi maklumat bagasi. Jika anda memilih pilihan bagasi, e-mel hanya mengingatkan anda menyemak peraturan bagasi di halaman tempahan.",
+     "Untuk sesetengah laluan dan tarikh mungkin tiada data, dan dalam hal itu pemberitahuan tidak akan sampai."
+    ]
+   ],
+   [
+    "4. Tiada jaminan",
+    "Kami berusaha agar Perkhidmatan berjalan tanpa gangguan, tetapi kami tidak menjamin operasi yang tidak terputus, penghantaran e-mel tepat pada masanya (ia mungkin masuk ke spam atau lewat), ketepatan data, atau bahawa tiket pada harga yang dikehendaki akan dijumpai atau tersedia untuk dibeli."
+   ],
+   [
+    "5. Pautan rakan kongsi",
+    "Pautan tempahan dan pautan lain dalam e-mel dan di laman web (Aviasales, Kiwi.com, Klook, Compensair dan lain-lain) mungkin pautan affiliate. Jika anda membeli sesuatu melaluinya, kami mungkin menerima komisen daripada rakan kongsi. Harga untuk anda tidak berubah. Klook dan Compensair ialah perkhidmatan bebas: kami tidak menyediakan lawatan, tidak menjual tiketnya dan tidak mengendalikan tuntutan pampasan, dan syarat mereka sendiri terpakai."
+   ],
+   [
+    "6. Peraturan penggunaan",
+    [
+     "Masukkan hanya alamat e-mel anda sendiri atau alamat orang yang bersetuju menerima pemberitahuan.",
+     "Jangan cuba mengganggu Perkhidmatan, membebankannya dengan permintaan atau mendapatkan akses kepada data orang lain.",
+     "Jangan gunakan alat automatik untuk mencipta amaran secara besar-besaran."
+    ],
+    "Kami boleh menghadkan atau menamatkan akses jika peraturan ini dilanggar."
+   ],
+   [
+    "7. Liabiliti",
+    "Perkhidmatan disediakan “seadanya”. Setakat yang dibenarkan oleh undang-undang, kami tidak bertanggungjawab atas kerugian yang berkaitan dengan perubahan harga, tiket yang tidak tersedia, keputusan pembelian, tindakan rakan kongsi dan pengangkut, atau gangguan pada Perkhidmatan."
+   ],
+   [
+    "8. Menghentikan carian",
+    "Anda boleh menghentikan carian pada bila-bila masa melalui pautan dalam e-mel. Kami boleh menghentikan amaran jika tarikh berlepas telah berlalu atau Perkhidmatan berhenti beroperasi."
+   ],
+   [
+    "9. Perubahan syarat dan undang-undang terpakai",
+    "Kami boleh mengubah syarat ini; versi semasa disiarkan di halaman ini. Undang-undang Kesatuan Eropah terpakai kepada hubungan antara pihak-pihak, melainkan peraturan mandatori undang-undang negara anda memperuntukkan sebaliknya."
+   ],
+   [
+    "10. Hubungi kami",
+    "<a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a>"
+   ]
+  ]
+ }
+}

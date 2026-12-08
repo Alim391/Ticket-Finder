@@ -132,6 +132,10 @@ class AviasalesProvider(PriceProvider):
 
         combos = list(itertools.product(direct_values, dep_values, ret_values))
         if len(combos) > MAX_CALLS:
+            log.warning(
+                "Aviasales: %s→%s, %d запросов вместо %d (лимит MAX_CALLS), часть дат не проверена",
+                alert.origin, alert.destination, MAX_CALLS, len(combos),
+            )
             combos = combos[:MAX_CALLS]
 
         passengers = alert.adults + alert.children

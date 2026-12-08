@@ -1,0 +1,127 @@
+{
+ "meta": {
+  "effective": "Gültig ab",
+  "date": "8. Dezember 2026",
+  "home": "Startseite",
+  "lang": "Sprache",
+  "terms": "Nutzungsbedingungen",
+  "privacy": "Datenschutzerklärung"
+ },
+ "privacy": {
+  "title": "Datenschutzerklärung",
+  "sections": [
+   [
+    "1. Wer wir sind",
+    "Die Website ticketfinder24.com (der „Dienst“). Bei Fragen zu Daten schreibe an <a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a>."
+   ],
+   [
+    "2. Welche Daten wir erheben",
+    [
+     "<strong>E-Mail-Adresse</strong>, die du im Formular angibst.",
+     "<strong>Suchparameter</strong>: Städte oder Flughäfen, Reisedaten, Klasse, Reisende nach Kategorie, Wunschpreis, gewünschte Zahl der Zwischenstopps, Gepäckwunsch und Sprache der Oberfläche.",
+     "<strong>Einwilligungsnachweis</strong>: der Zeitpunkt, zu dem du die Bedingungen akzeptiert hast.",
+     "<strong>Technische Daten</strong>: IP-Adresse, Zeitpunkt der Anfrage und Browserangaben, die beim Besuch der Website in den Server-Logs landen."
+    ],
+    "Wir erheben keine Bankkartendaten oder Passdaten und verkaufen keine Tickets. Namen und Dokumente der Reisenden brauchen wir nicht."
+   ],
+   [
+    "3. Wofür wir die Daten nutzen",
+    [
+     "um Tickets nach deinen Vorgaben zu suchen und dir Benachrichtigungen über gefundene Preise zu senden;",
+     "um den Betrieb und die Sicherheit des Dienstes zu gewährleisten und Missbrauch zu verhindern (zum Beispiel das massenhafte Eintragen fremder Adressen);",
+     "um Fehler zu beheben und den Dienst zu verbessern."
+    ],
+    "Wir nutzen deine Adresse nicht für Werbe-Mailings zu anderen Produkten und verkaufen sie nicht an Dritte. E-Mails mit Preisalarmen können Links zu Partnerdiensten enthalten (siehe Abschnitt 4)."
+   ],
+   [
+    "4. Wer die Daten erhält",
+    [
+     "<strong>Der E-Mail-Versanddienst (Brevo)</strong> erhält deine Adresse und den E-Mail-Text, um die Benachrichtigung zuzustellen.",
+     "<strong>Der Hosting-Anbieter (Hetzner, Rechenzentrum in Finnland)</strong> speichert die Daten des Dienstes auf seinen Servern.",
+     "<strong>Aviasales / Travelpayouts</strong> liefern Preisdaten. Deine E-Mail-Adresse wird ihnen nicht übermittelt; Preisabfragen enthalten nur Route und Daten."
+    ],
+    "Wenn du einem Link zur Website eines Partners folgst (Aviasales, Kiwi.com, Klook, Compensair oder andere), gelten ab diesem Moment die Regeln und die Datenschutzerklärung dieses Partners. Partnerlinks enthalten eine Affiliate-Kennung, damit der Partner den Besuch uns zuordnen kann; deine E-Mail-Adresse wird darüber nicht übermittelt. Wir können Daten offenlegen, wenn das Gesetz es verlangt."
+   ],
+   [
+    "5. Cookies und lokaler Speicher",
+    "Der Dienst selbst verwendet keine Werbe- oder Analyse-Cookies. Die von dir gewählte Sprache der Oberfläche wird in deinem Browser gespeichert (lokaler Speicher) und nicht an unseren Server gesendet. Die Websites unserer Partner, auf die Links führen, können Cookies nach ihren eigenen Regeln verwenden."
+   ],
+   [
+    "6. Wie lange wir Daten speichern",
+    "Die Daten eines Alarms werden gespeichert, solange die Suche aktiv ist. Nachdem du die Suche beendet hast oder das Abflugdatum verstrichen ist, löschen wir sie innerhalb von 30 Tagen. Technische Logs werden nur so lange aufbewahrt, wie es für Sicherheit und Diagnose nötig ist."
+   ],
+   [
+    "7. Deine Rechte",
+    "Du kannst eine Suche jederzeit über den Link in einer beliebigen E-Mail beenden. Du kannst außerdem Auskunft über deine Daten, ihre Berichtigung oder Löschung verlangen, indem du an <a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a> schreibst. Wir antworten innerhalb einer angemessenen Frist und im Einklang mit dem geltenden Recht."
+   ],
+   [
+    "8. Sicherheit",
+    "Die Website arbeitet über eine verschlüsselte Verbindung (HTTPS), der Zugriff auf Server und Datenbank ist beschränkt. Keine Methode der Übertragung oder Speicherung ist absolut sicher, wir treffen aber angemessene Maßnahmen zum Schutz der Daten."
+   ],
+   [
+    "9. Kinder",
+    "Der Dienst richtet sich nicht an Personen unter 16 Jahren. Wenn du glaubst, dass ein Kind uns seine Daten übermittelt hat, schreibe uns, und wir löschen sie."
+   ],
+   [
+    "10. Änderungen",
+    "Wir können diese Erklärung aktualisieren. Die aktuelle Fassung ist immer auf dieser Seite abrufbar, das Datum des Inkrafttretens steht oben."
+   ]
+  ]
+ },
+ "terms": {
+  "title": "Nutzungsbedingungen",
+  "sections": [
+   [
+    "1. Über den Dienst",
+    "Ticket Finder 24 (der „Dienst“) beobachtet Flugpreise und sendet eine Benachrichtigung, wenn ein gefundener Preis den von dir festgelegten nicht übersteigt. Mit der Nutzung des Dienstes akzeptierst du diese Bedingungen."
+   ],
+   [
+    "2. Wir verkaufen keine Tickets",
+    "Der Dienst ist rein informativ. Wir sind keine Fluggesellschaft, kein Reisebüro und kein Ticketverkäufer. Der Kauf erfolgt auf der Website eines Partners (zum Beispiel Aviasales oder Kiwi.com) nach dessen Regeln, und der Beförderungsvertrag kommt zwischen dir und der Fluggesellschaft oder dem Verkäufer zustande."
+   ],
+   [
+    "3. Wie die Suche funktioniert und ihre Grenzen",
+    [
+     "Die Preise stammen aus Partnerdaten, die aus aktuellen Suchen von Nutzern gebildet werden. Sie können veraltet sein: Der Preis kann gestiegen oder das Ticket ausverkauft sein, wenn du auf der Kaufseite ankommst.",
+     "Unterstützt werden einfache Flüge und Hin- und Rückflüge in den Klassen Economy, Business und First. Die Klasse Comfort ist noch nicht verfügbar.",
+     "Der Wunschpreis gilt für alle Reisenden zusammen. Preise für Kinder werden nur näherungsweise geschätzt, Preise für Babys werden nicht berücksichtigt. Prüfe den Endpreis immer auf der Website des Partners.",
+     "Unsere Preisdaten enthalten noch keine Gepäckangaben. Wenn du einen Gepäckwunsch wählst, erinnert dich die E-Mail nur daran, die Gepäckregeln auf der Buchungsseite zu prüfen.",
+     "Für manche Strecken und Daten liegen möglicherweise keine Daten vor, dann kommt keine Benachrichtigung."
+    ]
+   ],
+   [
+    "4. Keine Garantien",
+    "Wir bemühen uns, den Dienst störungsfrei zu betreiben, garantieren aber keinen ununterbrochenen Betrieb, keine rechtzeitige Zustellung der E-Mails (sie können im Spam landen oder sich verzögern), keine Richtigkeit der Daten und nicht, dass ein Ticket zum Wunschpreis gefunden wird oder zum Kauf verfügbar ist."
+   ],
+   [
+    "5. Partnerlinks",
+    "Buchungslinks und andere Links in E-Mails und auf der Website (Aviasales, Kiwi.com, Klook, Compensair und andere) können Partnerlinks sein. Wenn du darüber etwas kaufst, erhalten wir möglicherweise eine Provision vom Partner. Für dich ändert sich der Preis nicht. Klook und Compensair sind eigenständige Dienste: Wir bieten keine Touren an, verkaufen keine Tickets dafür und bearbeiten keine Entschädigungsansprüche; es gelten deren eigene Bedingungen."
+   ],
+   [
+    "6. Nutzungsregeln",
+    [
+     "Gib nur deine eigene E-Mail-Adresse oder die einer Person an, die dem Erhalt von Benachrichtigungen zugestimmt hat.",
+     "Versuche nicht, den Dienst zu stören, ihn mit Anfragen zu überlasten oder auf fremde Daten zuzugreifen.",
+     "Nutze keine automatisierten Mittel, um massenhaft Alarme zu erstellen."
+    ],
+    "Bei Verstößen gegen diese Regeln können wir den Zugang einschränken oder beenden."
+   ],
+   [
+    "7. Haftung",
+    "Der Dienst wird „wie besehen“ bereitgestellt. Soweit gesetzlich zulässig, haften wir nicht für Schäden im Zusammenhang mit Preisänderungen, nicht verfügbaren Tickets, Kaufentscheidungen, dem Handeln von Partnern und Fluggesellschaften sowie Störungen des Dienstes."
+   ],
+   [
+    "8. Suche beenden",
+    "Du kannst die Suche jederzeit über den Link in der E-Mail beenden. Wir können Alarme beenden, wenn das Abflugdatum verstrichen ist oder der Dienst eingestellt wird."
+   ],
+   [
+    "9. Änderungen der Bedingungen und anwendbares Recht",
+    "Wir können diese Bedingungen ändern; die aktuelle Fassung steht auf dieser Seite. Auf das Verhältnis der Parteien findet das Recht der Europäischen Union Anwendung, sofern nicht zwingende Vorschriften des Rechts deines Landes etwas anderes bestimmen."
+   ],
+   [
+    "10. Kontakt",
+    "<a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a>"
+   ]
+  ]
+ }
+}

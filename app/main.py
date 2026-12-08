@@ -19,6 +19,7 @@ from app.checker import check_alert
 from app.config import settings
 from app.database import get_db
 from app.i18n import DEFAULT_LANG, LANGS, RTL_LANGS, t
+from app.legal import pick_lang, render as render_legal
 from app.migrate import ensure_schema
 from app.schemas import AlertCreate, AlertOut
 
@@ -56,14 +57,19 @@ def index():
     return FileResponse(STATIC_DIR / "index.html")
 
 
+def _legal_page(doc: str, request: Request, lang: str | None) -> HTMLResponse:
+    code = pick_lang(lang, request.headers.get("accept-language"))
+    return HTMLResponse(render_legal(doc, code), headers={"Vary": "Accept-Language"})
+
+
 @app.get("/privacy", include_in_schema=False)
-def privacy():
-    return FileResponse(STATIC_DIR / "privacy.html")
+def privacy(request: Request, lang: str | None = Query(default=None, max_length=8)):
+    return _legal_page("privacy", request, lang)
 
 
 @app.get("/terms", include_in_schema=False)
-def terms():
-    return FileResponse(STATIC_DIR / "terms.html")
+def terms(request: Request, lang: str | None = Query(default=None, max_length=8)):
+    return _legal_page("terms", request, lang)
 
 
 @app.get("/robots.txt", include_in_schema=False)

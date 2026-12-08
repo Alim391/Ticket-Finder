@@ -125,5 +125,18 @@
  "pop.PAR": "Paris",
  "pop.TYO": "Tokyo",
  "pop.SEL": "Séoul",
- "pop.TAS": "Tachkent"
+ "pop.TAS": "Tachkent",
+ "ui.partners": "Partenaires",
+ "ui.partners_sub": "Services avec lesquels nous travaillons. Certains liens sont des liens d'affiliation : si vous achetez, nous pouvons toucher une commission, sans frais pour vous.",
+ "ui.p_aviasales": "Données de prix des vols et réservation.",
+ "ui.p_kiwi": "Vols, y compris des itinéraires originaux.",
+ "ui.p_klook": "Visites, billets et activités à destination.",
+ "ui.p_compensair": "Vol retardé ou annulé ? Vérifiez si vous pouvez demander une indemnisation.",
+ "mail.more_h": "Utile pour votre voyage",
+ "mail.klook_cta": "Visites et activités sur Klook",
+ "mail.klook_d": "Billets, visites et transferts à destination.",
+ "mail.comp_cta": "Vérifier l'indemnisation de votre vol avec Compensair",
+ "mail.comp_d": "Si un vol est retardé ou annulé, vous pouvez avoir droit à une indemnisation.",
+ "mail.aff": "Liens partenaires : nous pouvons toucher une commission, le prix reste le même pour vous.",
+ "mail.source": "Trouvé sur"
 }

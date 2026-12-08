@@ -3,7 +3,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 
 import redis
-from sqlalchemy import delete, or_, select, update
+from sqlalchemy import and_, delete, or_, select, update
 
 from app.celery_app import celery_app
 from app.checker import check_alert
@@ -44,15 +44,25 @@ def _notify_once(db, alert: Alert, best: Offer) -> bool:
     price = Decimal(str(round(best.price_usd, 2)))
     min_drop = Decimal(str(settings.min_price_drop_usd))
     prev_price, prev_at = alert.last_notified_price, alert.last_notified_at
+    cooldown_edge = _now() - timedelta(hours=settings.renotify_cooldown_hours)
 
     claim = db.execute(
         update(Alert)
         .where(
             Alert.id == alert.id,
             Alert.status == "active",
-            or_(Alert.last_notified_price.is_(None), Alert.last_notified_price >= price + min_drop),
+            or_(
+                # первое письмо, либо повторное после «перевооружения» (цена вылезала выше цели) — но не чаще кулдауна
+                and_(
+                    Alert.last_notified_price.is_(None),
+                    or_(Alert.last_notified_at.is_(None), Alert.last_notified_at <= cooldown_edge),
+                ),
+                # цена упала ещё ниже последней, о которой мы писали
+                Alert.last_notified_price >= price + min_drop,
+            ),
         )
         .values(last_notified_price=price, last_notified_at=_now())
+        .execution_options(synchronize_session=False)  # состояние обновим ниже через db.refresh
     )
     db.commit()
     if claim.rowcount != 1:
@@ -89,6 +99,12 @@ def _process(alert_id: int) -> None:
         best, matched = check_alert(db, alert)
         if best and matched:
             _notify_once(db, alert, best)
+        elif best and alert.last_notified_price is not None:
+            # Цена снова выше цели: «перевооружаем» оповещение, чтобы следующее снижение до цели
+            # снова привело к письму (раньше нужно было опуститься ниже прошлой уведомлённой цены).
+            # Если данных нет вовсе (best is None), состояние не трогаем: пропуск кэша — не повод слать повторы.
+            db.execute(update(Alert).where(Alert.id == alert.id).values(last_notified_price=None))
+            db.commit()
 
 
 @celery_app.task(name="app.tasks.check_all_alerts")

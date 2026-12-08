@@ -20,6 +20,7 @@ services:
 
   mailpit:
     image: axllent/mailpit
+    profiles: ["debug"]   # в проде не стартует; для проверки: docker compose --profile debug up -d mailpit
     restart: unless-stopped
     ports:
       - "127.0.0.1:8025:8025"
@@ -50,7 +51,7 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env
-    command: celery -A app.celery_app beat --loglevel=info
+    command: celery -A app.celery_app beat --loglevel=info -s /tmp/celerybeat-schedule
     depends_on:
       - redis
 

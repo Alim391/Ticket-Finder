@@ -9,6 +9,7 @@ from app.models import Alert
 from app.providers.base import Offer
 
 DATE_FORMATS = {"en": "%b %d, %Y", "zh": "%Y-%m-%d"}
+PROVIDER_LABELS = {"aviasales": "Aviasales", "kiwi": "Kiwi.com", "fake": "Test"}
 
 
 def _d(value: date | None, lang: str) -> str:
@@ -29,8 +30,19 @@ def _rows(alert: Alert, offer: Offer, lang: str) -> list[tuple[str, str]]:
         (t(lang, "mail.stops"), stops),
         (t(lang, "mail.class"), t(lang, f"cls.{alert.cabin_class}")),
         (t(lang, "mail.pax"), str(alert.adults + alert.children + alert.infants)),
+        (t(lang, "mail.source"), PROVIDER_LABELS.get(offer.provider, offer.provider)),
     ]
     return rows
+
+
+def _partner_links(lang: str) -> list[tuple[str, str, str]]:
+    """[(ссылка, заголовок, описание)] для блока «Полезно в поездке»."""
+    items = []
+    if settings.klook_url:
+        items.append((settings.klook_url, t(lang, "mail.klook_cta"), t(lang, "mail.klook_d")))
+    if settings.compensair_url:
+        items.append((settings.compensair_url, t(lang, "mail.comp_cta"), t(lang, "mail.comp_d")))
+    return items
 
 
 def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
@@ -41,6 +53,7 @@ def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
     target = f"{float(alert.target_price_usd):,.0f}"
     rows = _rows(alert, offer, lang)
     manage_url = unsubscribe_url(alert)
+    partners = _partner_links(lang)
     bag_note = ""
     if alert.baggage != "any" and offer.baggage is None:
         bag_note = t(lang, "mail.bag_note", bag=t(lang, f"ui.b_{alert.baggage}"))
@@ -54,8 +67,14 @@ def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
         + [f"{k}: {v}" for k, v in rows]
         + ["", f"${price}  ({t(lang, 'mail.price_total')})", t(lang, "mail.target", target=target)]
         + ([bag_note] if bag_note else [])
-        + ["", f"{t(lang, 'mail.cta')}: {offer.deeplink}", "", t(lang, "mail.disc"), "", t(lang, "mail.why"),
-           f"{t(lang, 'mail.manage')}: {manage_url}"]
+        + ["", f"{t(lang, 'mail.cta')}: {offer.deeplink}", "", t(lang, "mail.disc")]
+        + (
+            ["", t(lang, "mail.more_h")]
+            + [f"- {title}: {url}" for url, title, _d in partners]
+            + [t(lang, "mail.aff")]
+            if partners else []
+        )
+        + ["", t(lang, "mail.why"), f"{t(lang, 'mail.manage')}: {manage_url}"]
     )
 
     # ---- HTML ----
@@ -70,6 +89,22 @@ def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
         f'<p class="mu" style="margin:14px 0 0;padding:10px 12px;background:#fff7e6;color:#7a4b00;border-radius:10px;font-size:13px;line-height:1.5;">{escape(bag_note)}</p>'
         if bag_note else ""
     )
+    more_html = ""
+    if partners:
+        items_html = "".join(
+            f'<p style="margin:0 0 10px;font-size:14px;line-height:1.5;">'
+            f'<a href="{escape(url, quote=True)}" style="color:#2563eb;font-weight:600;text-decoration:none;">{escape(title)} &rarr;</a><br>'
+            f'<span class="mu" style="color:#64748b;font-size:13px;">{escape(desc)}</span></p>'
+            for url, title, desc in partners
+        )
+        more_html = (
+            '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:22px;">'
+            '<tr><td style="border-top:1px solid #e5eaf3;padding-top:16px;">'
+            f'<p class="mu" style="margin:0 0 10px;color:#64748b;font-size:12px;font-weight:700;letter-spacing:.04em;">{escape(t(lang, "mail.more_h"))}</p>'
+            f'{items_html}'
+            f'<p class="mu" style="margin:4px 0 0;color:#94a3b8;font-size:11px;line-height:1.5;">{escape(t(lang, "mail.aff"))}</p>'
+            '</td></tr></table>'
+        )
     logo = f"{settings.base_url}/static/logo.png"
     html = f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{direction}">
@@ -124,6 +159,7 @@ def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
       </td></tr></table>
 
       <p class="mu" style="margin:22px 0 0;color:#64748b;font-size:12px;line-height:1.55;">{escape(t(lang, 'mail.disc'))}</p>
+      {more_html}
     </td></tr>
     <tr><td align="center" style="padding:18px 16px 4px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
       <p class="mu" style="margin:0 0 6px;color:#64748b;font-size:12px;line-height:1.55;">{escape(t(lang, 'mail.why'))}</p>

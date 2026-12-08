@@ -125,5 +125,18 @@
  "pop.PAR": "Paris",
  "pop.TYO": "Tokio",
  "pop.SEL": "Seoul",
- "pop.TAS": "Taschkent"
+ "pop.TAS": "Taschkent",
+ "ui.partners": "Partner",
+ "ui.partners_sub": "Dienste, mit denen wir zusammenarbeiten. Einige Links sind Partnerlinks: Wenn du buchst, erhalten wir eventuell eine Provision, für dich bleibt der Preis gleich.",
+ "ui.p_aviasales": "Flugpreisdaten und Buchung.",
+ "ui.p_kiwi": "Flüge, auch mit ungewöhnlichen Verbindungen.",
+ "ui.p_klook": "Touren, Tickets und Aktivitäten am Reiseziel.",
+ "ui.p_compensair": "Flug verspätet oder annulliert? Prüfe, ob du Entschädigung verlangen kannst.",
+ "mail.more_h": "Praktisch für deine Reise",
+ "mail.klook_cta": "Touren und Aktivitäten bei Klook",
+ "mail.klook_d": "Tickets, Touren und Transfers am Reiseziel.",
+ "mail.comp_cta": "Fluggastentschädigung bei Compensair prüfen",
+ "mail.comp_d": "Bei Verspätung oder Annullierung eines Flugs steht dir möglicherweise eine Entschädigung zu.",
+ "mail.aff": "Partnerlinks: Wir erhalten eventuell eine Provision, für dich bleibt der Preis gleich.",
+ "mail.source": "Gefunden bei"
 }

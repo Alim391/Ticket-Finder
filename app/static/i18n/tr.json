@@ -125,5 +125,18 @@
  "pop.PAR": "Paris",
  "pop.TYO": "Tokyo",
  "pop.SEL": "Seul",
- "pop.TAS": "Taşkent"
+ "pop.TAS": "Taşkent",
+ "ui.partners": "Ortaklar",
+ "ui.partners_sub": "Birlikte çalıştığımız hizmetler. Bazı bağlantılar ortaklık bağlantısıdır: satın alırsanız komisyon kazanabiliriz, sizin için fiyat değişmez.",
+ "ui.p_aviasales": "Uçuş fiyat verileri ve satın alma.",
+ "ui.p_kiwi": "Uçuşlar, yaratıcı rotalar dahil.",
+ "ui.p_klook": "Varış noktanızda turlar, biletler ve aktiviteler.",
+ "ui.p_compensair": "Uçuş rötar yaptı veya iptal edildi mi? Tazminat talep edip edemeyeceğinizi kontrol edin.",
+ "mail.more_h": "Yolculuğunuz için faydalı",
+ "mail.klook_cta": "Klook'ta turlar ve aktiviteler",
+ "mail.klook_d": "Varış noktanızda biletler, turlar ve transferler.",
+ "mail.comp_cta": "Uçuş tazminatını Compensair ile kontrol edin",
+ "mail.comp_d": "Uçuşunuz rötar yaptıysa veya iptal edildiyse tazminat hakkınız olabilir.",
+ "mail.aff": "Ortak bağlantılar: komisyon kazanabiliriz, sizin için fiyat değişmez.",
+ "mail.source": "Bulunduğu site"
 }

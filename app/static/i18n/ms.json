@@ -125,5 +125,18 @@
  "pop.PAR": "Paris",
  "pop.TYO": "Tokyo",
  "pop.SEL": "Seoul",
- "pop.TAS": "Tashkent"
+ "pop.TAS": "Tashkent",
+ "ui.partners": "Rakan kongsi",
+ "ui.partners_sub": "Perkhidmatan yang kami bekerjasama. Sesetengah pautan ialah pautan affiliate: jika anda membeli, kami mungkin menerima komisen dan harga untuk anda tidak berubah.",
+ "ui.p_aviasales": "Data harga penerbangan dan pembelian.",
+ "ui.p_kiwi": "Penerbangan, termasuk itinerari kreatif.",
+ "ui.p_klook": "Lawatan, tiket dan aktiviti di destinasi anda.",
+ "ui.p_compensair": "Penerbangan dilewatkan atau dibatalkan? Semak sama ada anda boleh menuntut pampasan.",
+ "mail.more_h": "Berguna untuk perjalanan anda",
+ "mail.klook_cta": "Lawatan dan aktiviti di Klook",
+ "mail.klook_d": "Tiket, lawatan dan pemindahan di destinasi anda.",
+ "mail.comp_cta": "Semak pampasan penerbangan dengan Compensair",
+ "mail.comp_d": "Jika penerbangan dilewatkan atau dibatalkan, anda mungkin berhak mendapat pampasan.",
+ "mail.aff": "Pautan rakan kongsi: kami mungkin menerima komisen, harga untuk anda tidak berubah.",
+ "mail.source": "Ditemui di"
 }

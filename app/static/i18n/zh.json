@@ -125,5 +125,18 @@
  "pop.PAR": "巴黎",
  "pop.TYO": "东京",
  "pop.SEL": "首尔",
- "pop.TAS": "塔什干"
+ "pop.TAS": "塔什干",
+ "ui.partners": "合作伙伴",
+ "ui.partners_sub": "我们合作的服务。部分链接为推广链接：如果您购买，我们可能获得佣金，您支付的价格不变。",
+ "ui.p_aviasales": "机票价格数据与购票。",
+ "ui.p_kiwi": "机票，包括灵活的行程组合。",
+ "ui.p_klook": "目的地的游览、门票和活动。",
+ "ui.p_compensair": "航班延误或取消？查看您是否可以申请赔偿。",
+ "mail.more_h": "出行好帮手",
+ "mail.klook_cta": "在 Klook 预订游览和活动",
+ "mail.klook_d": "目的地的门票、游览和接送服务。",
+ "mail.comp_cta": "通过 Compensair 查询航班赔偿",
+ "mail.comp_d": "如果航班延误或取消，您可能有权获得赔偿。",
+ "mail.aff": "合作链接：我们可能获得佣金，您支付的价格不变。",
+ "mail.source": "来源"
 }

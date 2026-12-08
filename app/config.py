@@ -20,6 +20,8 @@ class Settings(BaseSettings):
 
     # Защита от повторных писем: новое письмо только если цена упала минимум на столько
     min_price_drop_usd: float = 1.0
+    # После того как цена вышла выше цели и снова упала до неё, новое письмо уходит не чаще, чем раз в N часов
+    renotify_cooldown_hours: int = 6
     # Защита от злоупотреблений
     max_alerts_per_email: int = 5
     max_creations_per_ip_per_hour: int = 10
@@ -29,6 +31,13 @@ class Settings(BaseSettings):
     travelpayouts_token: str = ""
     travelpayouts_marker: str = ""
     aviasales_market: str = ""   # пусто = Aviasales выберет сам
+
+    # Kiwi.com Tequila API. Пусто = провайдер выключен (ключ выдаёт Kiwi/Travelpayouts после одобрения)
+    kiwi_api_key: str = ""
+
+    # Партнёрские ссылки для блока «Полезно в поездке» в письмах. Пустая строка = не показывать.
+    klook_url: str = "https://klook.tpx.gr/877lanX9"
+    compensair_url: str = "https://compensair.tpx.gr/5zbmW4sI"
 
 
 settings = Settings()

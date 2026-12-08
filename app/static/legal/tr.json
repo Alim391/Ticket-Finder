@@ -1,0 +1,127 @@
+{
+ "meta": {
+  "effective": "Yürürlük tarihi",
+  "date": "8 Aralık 2026",
+  "home": "Ana sayfa",
+  "lang": "Dil",
+  "terms": "Kullanım Koşulları",
+  "privacy": "Gizlilik Politikası"
+ },
+ "privacy": {
+  "title": "Gizlilik Politikası",
+  "sections": [
+   [
+    "1. Biz kimiz",
+    "ticketfinder24.com sitesi (“Hizmet”). Verilerle ilgili her türlü soru için <a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a> adresine yazabilirsiniz."
+   ],
+   [
+    "2. Hangi verileri topluyoruz",
+    [
+     "Formda girdiğiniz <strong>e-posta adresi</strong>.",
+     "<strong>Arama parametreleri</strong>: şehirler veya havalimanları, seyahat tarihleri, sınıf, kategoriye göre yolcular, hedef fiyat, tercih edilen aktarma sayısı ve bagaj tercihi, arayüz dili.",
+     "<strong>Onay kaydı</strong>: koşulları kabul ettiğiniz an.",
+     "<strong>Teknik veriler</strong>: siteyi ziyaret ettiğinizde sunucu günlüklerine düşen IP adresi, istek zamanı ve tarayıcı bilgileri."
+    ],
+    "Banka kartı veya pasaport bilgilerini toplamıyoruz ve bilet satmıyoruz. Yolcuların adlarına veya belgelerine ihtiyacımız yok."
+   ],
+   [
+    "3. Verileri ne için kullanıyoruz",
+    [
+     "biletleri koşullarınıza göre aramak ve bulunan fiyatlarla ilgili size bildirim göndermek için;",
+     "Hizmetin çalışmasını ve güvenliğini sağlamak ve kötüye kullanımı önlemek için (örneğin başkalarının adreslerinin toplu girilmesi);",
+     "hataları gidermek ve Hizmeti geliştirmek için."
+    ],
+    "Adresinizi başka ürünlerle ilgili reklam postaları için kullanmıyoruz ve üçüncü taraflara satmıyoruz. Fiyat uyarısı e-postaları ortak hizmetlere bağlantılar içerebilir (bkz. bölüm 4)."
+   ],
+   [
+    "4. Veriler kime aktarılıyor",
+    [
+     "<strong>E-posta gönderim hizmeti (Brevo)</strong> bildirimi iletmek için adresinizi ve e-postanın metnini alır.",
+     "<strong>Barındırma sağlayıcısı (Hetzner, Finlandiya'daki veri merkezi)</strong> Hizmetin verilerini kendi sunucularında saklar.",
+     "<strong>Aviasales / Travelpayouts</strong> fiyat verilerini sağlar. E-posta adresiniz onlara iletilmez; fiyat istekleri yalnızca rota ve tarihleri içerir."
+    ],
+    "Bir ortağın sitesine giden bağlantıyı (Aviasales, Kiwi.com, Klook, Compensair veya diğerleri) izlediğinizde, o andan itibaren o ortağın kendi kuralları ve gizlilik politikası geçerlidir. Ortak bağlantıları, ortağın ziyareti bize atfedebilmesi için bir ortaklık tanımlayıcısı içerir; e-posta adresiniz bunlar aracılığıyla iletilmez. Kanunen gerekiyorsa verileri ifşa edebiliriz."
+   ],
+   [
+    "5. Çerezler ve yerel depolama",
+    "Hizmetin kendisi reklam veya analiz çerezleri kullanmaz. Seçtiğiniz arayüz dili tarayıcınızda (yerel depolama) saklanır ve sunucumuza gönderilmez. Bağlantıların yönlendirdiği ortak siteleri kendi kurallarına göre çerez kullanabilir."
+   ],
+   [
+    "6. Verileri ne kadar süre saklıyoruz",
+    "Uyarı verileri, arama etkin olduğu sürece saklanır. Aramayı durdurduktan veya kalkış tarihi geçtikten sonra 30 gün içinde sileriz. Teknik günlükler, güvenlik ve tanılama için gereken sınırlı süre boyunca saklanır."
+   ],
+   [
+    "7. Haklarınız",
+    "Aramayı istediğiniz an herhangi bir e-postadaki bağlantıdan durdurabilirsiniz. Ayrıca <a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a> adresine yazarak verilerinize erişim, düzeltme veya silme talep edebilirsiniz. Makul bir süre içinde ve geçerli mevzuata uygun şekilde yanıt vereceğiz."
+   ],
+   [
+    "8. Güvenlik",
+    "Site güvenli bağlantı (HTTPS) üzerinden çalışır; sunucuya ve veritabanına erişim kısıtlıdır. Hiçbir iletim veya saklama yöntemi tamamen güvenli değildir, ancak verileri korumak için makul önlemler alıyoruz."
+   ],
+   [
+    "9. Çocuklar",
+    "Hizmet 16 yaşın altındaki kişiler için tasarlanmamıştır. Bir çocuğun bize verilerini verdiğini düşünüyorsanız bize yazın, sileceğiz."
+   ],
+   [
+    "10. Değişiklikler",
+    "Bu politikayı güncelleyebiliriz. Güncel sürüm her zaman bu sayfadadır; yürürlük tarihi en üstte belirtilir."
+   ]
+  ]
+ },
+ "terms": {
+  "title": "Kullanım Koşulları",
+  "sections": [
+   [
+    "1. Hizmet hakkında",
+    "Ticket Finder 24 (“Hizmet”) uçuş fiyatlarını takip eder ve bulunan fiyat sizin belirlediğinizi aşmadığında bildirim gönderir. Hizmeti kullanarak bu koşulları kabul etmiş olursunuz."
+   ],
+   [
+    "2. Bilet satmıyoruz",
+    "Hizmet bilgilendirme amaçlıdır. Biz bir havayolu, seyahat acentesi veya bilet satıcısı değiliz. Satın alma bir ortağın sitesinde (örneğin Aviasales veya Kiwi.com) onun kurallarına göre yapılır ve taşıma sözleşmesi sizinle taşıyıcı veya satıcı arasında kurulur."
+   ],
+   [
+    "3. Arama nasıl çalışır ve sınırları",
+    [
+     "Fiyatlar, kullanıcıların yakın zamanlı aramalarından oluşan ortak verilerinden gelir. Güncel olmayabilir: satın alma sitesine ulaştığınızda fiyat artmış veya bilet tükenmiş olabilir.",
+     "Ekonomi, Business ve First sınıflarında tek yön ve gidiş-dönüş biletler desteklenir. Konfor sınıfı henüz kullanılamıyor.",
+     "Hedef fiyat tüm yolcular için toplam olarak belirlenir. Çocuk fiyatı yaklaşık olarak tahmin edilir, bebek fiyatı dikkate alınmaz. Nihai fiyatı her zaman ortağın sitesinde kontrol edin.",
+     "Fiyat verilerimiz henüz bagaj bilgisi içermiyor. Bir bagaj tercihi seçerseniz, e-posta yalnızca satın alma sayfasındaki bagaj kurallarını kontrol etmenizi hatırlatır.",
+     "Bazı rotalar ve tarihler için veri olmayabilir; bu durumda bildirim gelmez."
+    ]
+   ],
+   [
+    "4. Garanti yok",
+    "Hizmetin kesintisiz çalışması için çaba gösteriyoruz, ancak kesintisiz çalışmayı, e-postaların zamanında teslimini (spam’e düşebilir veya gecikebilir), verilerin doğruluğunu ve istenen fiyattaki bir biletin bulunacağını ya da satın alınabilir olacağını garanti etmiyoruz."
+   ],
+   [
+    "5. Ortak bağlantıları",
+    "E-postalardaki ve sitedeki satın alma bağlantıları ve diğer bağlantılar (Aviasales, Kiwi.com, Klook, Compensair ve diğerleri) ortaklık bağlantıları olabilir. Bunlar üzerinden bir şey satın alırsanız ortaktan komisyon alabiliriz. Sizin için fiyat değişmez. Klook ve Compensair bağımsız hizmetlerdir: biz tur hizmeti sunmuyoruz, bunlar için bilet satmıyoruz ve tazminat taleplerini yürütmüyoruz; kendi koşulları geçerlidir."
+   ],
+   [
+    "6. Kullanım kuralları",
+    [
+     "Yalnızca kendi e-posta adresinizi veya bildirim almayı kabul eden bir kişinin adresini girin.",
+     "Hizmetin çalışmasını bozmaya, isteklerle aşırı yüklemeye veya başkalarının verilerine erişmeye çalışmayın.",
+     "Toplu uyarı oluşturmak için otomatik araçlar kullanmayın."
+    ],
+    "Bu kurallar ihlal edilirse erişimi kısıtlayabilir veya sonlandırabiliriz."
+   ],
+   [
+    "7. Sorumluluk",
+    "Hizmet “olduğu gibi” sunulur. Kanunun izin verdiği ölçüde; fiyat değişiklikleri, bulunamayan biletler, satın alma kararları, ortakların ve taşıyıcıların eylemleri ve Hizmetteki kesintilerle ilgili zararlardan sorumlu değiliz."
+   ],
+   [
+    "8. Aramayı durdurma",
+    "Aramayı istediğiniz zaman e-postadaki bağlantıdan durdurabilirsiniz. Kalkış tarihi geçtiyse veya Hizmet sona eriyorsa uyarıları durdurabiliriz."
+   ],
+   [
+    "9. Koşullardaki değişiklikler ve uygulanacak hukuk",
+    "Bu koşulları değiştirebiliriz; güncel sürüm bu sayfada yayımlanır. Taraflar arasındaki ilişkiye, ülkenizin hukukundaki emredici kurallar aksini öngörmedikçe Avrupa Birliği hukuku uygulanır."
+   ],
+   [
+    "10. İletişim",
+    "<a href=\"mailto:contact@ticketfinder24.com\">contact@ticketfinder24.com</a>"
+   ]
+  ]
+ }
+}

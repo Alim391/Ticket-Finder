@@ -125,5 +125,18 @@
  "pop.PAR": "Paris",
  "pop.TYO": "Tokyo",
  "pop.SEL": "Seoul",
- "pop.TAS": "Tashkent"
+ "pop.TAS": "Tashkent",
+ "ui.partners": "Partners",
+ "ui.partners_sub": "Services we work with. Some links are affiliate links: if you buy, we may earn a commission and your price stays the same.",
+ "ui.p_aviasales": "Flight price data and booking.",
+ "ui.p_kiwi": "Flights, including creative itineraries.",
+ "ui.p_klook": "Tours, tickets and activities at your destination.",
+ "ui.p_compensair": "Flight delayed or cancelled? Check if you can claim compensation.",
+ "mail.more_h": "Handy for your trip",
+ "mail.klook_cta": "Tours and activities on Klook",
+ "mail.klook_d": "Tickets, tours and transfers at your destination.",
+ "mail.comp_cta": "Check flight compensation with Compensair",
+ "mail.comp_d": "If a flight is delayed or cancelled, you may be entitled to compensation.",
+ "mail.aff": "Partner links: we may earn a commission, your price stays the same.",
+ "mail.source": "Found on"
 }

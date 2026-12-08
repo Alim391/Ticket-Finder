@@ -78,6 +78,16 @@ label.check input{margin-top:2px;width:17px;height:17px;flex:none}
 input:disabled{opacity:.45;cursor:not-allowed}
 .hint[hidden]{display:none}
 html[dir=rtl] .list li{direction:rtl}
+.partners{margin-bottom:40px}
+.partners h2{font-size:22px;margin:0 0 4px}
+.partners .sub{margin:0 0 16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--text);transition:transform .15s,box-shadow .15s,border-color .15s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.12);border-color:var(--brand);outline:none}
+.plogo{display:flex;align-items:center;justify-content:center;height:52px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.plogo img{max-height:34px;max-width:100%;width:auto;object-fit:contain}
+.pcard strong{font-size:16px}
+.pcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
 </style>
 </head>
 <body class="loading">
@@ -88,7 +98,7 @@ html[dir=rtl] .list li{direction:rtl}
     <a class="brand" href="/"><img src="/static/logo.png" alt="" width="36" height="36"><span>Ticket<b>Finder</b><i>24</i></span></a>
     <nav>
       <a href="#how" data-i="ui.nav_how">How it works</a>
-      <a href="/privacy" data-i="ui.nav_privacy">Privacy</a>
+      <a href="/privacy" data-legal="/privacy" data-i="ui.nav_privacy">Privacy</a>
       <select id="lang" class="lang" aria-label="Language" data-ia="ui.lang"></select>
     </nav>
   </div>
@@ -199,6 +209,28 @@ html[dir=rtl] .list li{direction:rtl}
       <div><span>3</span><strong data-i="ui.st3t">You get an email</strong><p data-i="ui.st3p">If the price is at or below your target, we email you a booking link. You can stop the search in one click.</p></div>
     </div>
   </section>
+  <section class="partners" id="partners">
+    <h2 data-i="ui.partners">Partners</h2>
+    <p class="sub" data-i="ui.partners_sub">Services we work with. Some links are affiliate links: if you buy, we may earn a commission and your price stays the same.</p>
+    <div class="pgrid">
+      <a class="pcard" href="https://www.aviasales.com" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="plogo"><img src="/static/partners/aviasales.svg" alt="" height="34" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
+        <strong>Aviasales</strong><p data-i="ui.p_aviasales">Flight price data and booking.</p>
+      </a>
+      <a class="pcard" href="https://kiwi.tpx.gr/OyQIgn63" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="plogo"><img src="/static/partners/kiwi.svg" alt="" height="34" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
+        <strong>Kiwi.com</strong><p data-i="ui.p_kiwi">Flights, including creative itineraries.</p>
+      </a>
+      <a class="pcard" href="https://klook.tpx.gr/877lanX9" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="plogo"><img src="/static/partners/klook.svg" alt="" height="34" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
+        <strong>Klook</strong><p data-i="ui.p_klook">Tours, tickets and activities at your destination.</p>
+      </a>
+      <a class="pcard" href="https://compensair.tpx.gr/5zbmW4sI" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="plogo"><img src="/static/partners/compensair.svg" alt="" height="34" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
+        <strong>Compensair</strong><p data-i="ui.p_compensair">Flight delayed or cancelled? Check if you can claim compensation.</p>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -206,7 +238,7 @@ html[dir=rtl] .list li{direction:rtl}
     <p data-i="ui.f1">Ticket Finder 24 is an information service. We don't sell tickets: you buy on the partner's website.</p>
     <p data-i="ui.f2">Booking links may be affiliate links. If you buy a ticket we may earn a commission; the price for you stays the same.</p>
     <p data-i="ui.f3">Prices are approximate and may change or disappear before you buy.</p>
-    <p><a href="/terms" data-i="ui.f_terms">Terms of Use</a> · <a href="/privacy" data-i="ui.f_privacy">Privacy Policy</a> · <a href="mailto:contact@ticketfinder24.com">contact@ticketfinder24.com</a></p>
+    <p><a href="/terms" data-legal="/terms" data-i="ui.f_terms">Terms of Use</a> · <a href="/privacy" data-legal="/privacy" data-i="ui.f_privacy">Privacy Policy</a> · <a href="mailto:contact@ticketfinder24.com">contact@ticketfinder24.com</a></p>
     <p><a href="/flight-price-alerts">Flight Price Alerts Guide</a></p>
     <p>© 2026 Ticket Finder 24</p>
   </div>
@@ -283,6 +315,7 @@ function applyI18n(){
   document.querySelectorAll("[data-ih]").forEach(el => { el.innerHTML = tr(el.dataset.ih); });
   document.querySelectorAll("[data-ip]").forEach(el => { el.placeholder = tr(el.dataset.ip); });
   document.querySelectorAll("[data-ia]").forEach(el => { const v = tr(el.dataset.ia); el.setAttribute("aria-label", v); if (el.id === "swap") el.title = v; });
+  document.querySelectorAll("a[data-legal]").forEach(a => { a.href = a.dataset.legal + "?lang=" + LANG; });
   buildSelects();
   if (!busy) $("btn").textContent = tr("ui.btn");
   msg.hidden = true;
