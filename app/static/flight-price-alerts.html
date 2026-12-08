@@ -1,209 +1,175 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Price Alerts: Track Fares by Email | Ticket Finder 24</title>
+<meta name="description" content="Set your route and target fare, and get a free email when a flight price drops to it. Track one-way and return flights in 10 languages.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://ticketfinder24.com/flight-price-alerts">
+<link rel="alternate" hreflang="en" href="https://ticketfinder24.com/flight-price-alerts">
+<link rel="alternate" hreflang="x-default" href="https://ticketfinder24.com/flight-price-alerts">
+<meta name="theme-color" content="#1d4ed8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="apple-touch-icon" href="/static/logo.png">
 
-    <title>Flight Price Alerts - Track Cheap Flights | Ticket Finder 24</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ticket Finder 24">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Flight Price Alerts: Track Fares by Email | Ticket Finder 24">
+<meta property="og:description" content="Set your route and target fare, and get a free email when a flight price drops to it. Track one-way and return flights in 10 languages.">
+<meta property="og:url" content="https://ticketfinder24.com/flight-price-alerts">
+<meta property="og:image" content="https://ticketfinder24.com/static/logo.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Ticket Finder 24 logo: a plane over the globe and a ticket under a magnifying glass">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flight Price Alerts: Track Fares by Email | Ticket Finder 24">
+<meta name="twitter:description" content="Set your route and target fare, and get a free email when a flight price drops to it. Track one-way and return flights in 10 languages.">
+<meta name="twitter:image" content="https://ticketfinder24.com/static/logo.png">
 
-    <meta name="description" content="Track flight prices for your preferred routes. Set your target fare and get free email alerts when prices reach your chosen amount.">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#dbe2ee;--brand:#2563eb;--brand2:#7c3aed;--accent:#f59e0b;--hover:#eef3ff;--warn-bg:#fff7e6;--warn:#7a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141a2e;--text:#e8ecf5;--muted:#9aa6bf;--line:#26304a;--hover:#1c2440;--warn-bg:#33270f;--warn:#ffd896}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--brand)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#0f172a;padding:8px 12px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+.top{position:absolute;left:0;right:0;top:0;z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:20px;font-weight:600}
+.brand b{font-weight:800}
+.brand i{font-style:normal;color:var(--accent);font-weight:800}
+.bar nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.bar nav a{color:#e6ecff;text-decoration:none;font-size:14px}
+.bar nav a:hover{color:#fff;text-decoration:underline}
+.bar nav a.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 12px;font-weight:600;color:#fff}
+.hero{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;padding:120px 0 110px}
+.hero h1{margin:0 0 14px;font-size:clamp(28px,5vw,44px);line-height:1.15;max-width:760px}
+.hero p.lead{margin:0 0 24px;max-width:640px;font-size:18px;color:#e3e8ff}
+.cta{display:inline-block;padding:15px 28px;border-radius:14px;font-size:16px;font-weight:700;text-decoration:none;color:#1d1f6b;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+.cta:hover{filter:brightness(.96)}
+.cta.solid{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 13px;font-size:13px}
+main{padding-bottom:20px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin:-56px 0 40px;box-shadow:0 12px 40px rgba(15,23,42,.15)}
+.intro h2{margin:0 0 8px;font-size:22px}
+.intro p{margin:0;color:var(--muted)}
+section{margin:0 0 44px}
+h2{font-size:24px;line-height:1.25;margin:0 0 10px}
+section>p{margin:0 0 16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.grid>li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid h3{margin:0 0 6px;font-size:17px}
+.grid p{margin:0;color:var(--muted);font-size:14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700;margin-bottom:8px}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.tips li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:15px}
+.tips strong{color:var(--text)}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.cities li{background:var(--hover);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:14px 16px;font-size:14px}
+.notice strong{display:block;margin-bottom:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;font-weight:600;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;color:var(--muted)}
+.final{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;border-radius:22px;padding:40px 26px;text-align:center}
+.final h2{margin:0 0 8px}
+.final p{margin:0 auto 22px;max-width:560px;color:#e3e8ff}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
+footer p{margin:6px 0}
+a:focus-visible,summary:focus-visible{outline:3px solid #2563eb66;outline-offset:2px;border-radius:6px}
+@media (max-width:560px){.hero{padding:150px 0 100px}.bar nav{gap:12px}}
+</style>
 
-    <meta name="robots" content="index, follow">
-
-    <link rel="canonical" href="https://ticketfinder24.com/flight-price-alerts">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Flight Price Alerts | Ticket Finder 24">
-    <meta property="og:description" content="Track flight prices, set your target fare and receive email alerts when prices drop.">
-    <meta property="og:url" content="https://ticketfinder24.com/flight-price-alerts">
-
-    <meta name="theme-color" content="#ffffff">
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            color: #202938;
-            background: #ffffff;
-            line-height: 1.7;
-        }
-
-        header {
-            padding: 20px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1050px;
-            margin: auto;
-            padding: 0 22px;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-            color: #172554;
-            text-decoration: none;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 75px 20px 60px;
-            background: #f5f8ff;
-        }
-
-        h1 {
-            font-size: 42px;
-            line-height: 1.2;
-            max-width: 850px;
-            margin: 0 auto 22px;
-            color: #172554;
-        }
-
-        h2 {
-            font-size: 29px;
-            line-height: 1.3;
-            color: #172554;
-            margin-bottom: 18px;
-        }
-
-        h3 {
-            font-size: 20px;
-            color: #172554;
-        }
-
-        .hero p {
-            max-width: 720px;
-            margin: auto;
-            font-size: 18px;
-            color: #526078;
-        }
-
-        .cta {
-            display: inline-block;
-            margin-top: 28px;
-            padding: 14px 27px;
-            background: #2563eb;
-            color: white;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .cta:hover {
-            background: #1d4ed8;
-        }
-
-        section {
-            padding: 48px 0;
-        }
-
-        section p {
-            color: #526078;
-            font-size: 16px;
-        }
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 25px;
-        }
-
-        .step {
-            padding: 22px;
-            background: #f7f9fc;
-            border: 1px solid #e5eaf2;
-            border-radius: 12px;
-        }
-
-        .step p {
-            margin-bottom: 0;
-        }
-
-        .faq {
-            border-bottom: 1px solid #e5e7eb;
-            padding: 17px 0;
-        }
-
-        .faq h3 {
-            margin: 0 0 8px;
-        }
-
-        .faq p {
-            margin: 0;
-        }
-
-        .final-cta {
-            background: #f5f8ff;
-            text-align: center;
-            padding: 55px 20px;
-        }
-
-        footer {
-            padding: 25px 20px;
-            text-align: center;
-            border-top: 1px solid #e5e7eb;
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        footer a {
-            color: #2563eb;
-            margin: 0 8px;
-        }
-
-        @media (max-width: 700px) {
-            h1 {
-                font-size: 32px;
-            }
-
-            h2 {
-                font-size: 25px;
-            }
-
-            .steps {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding: 55px 10px;
-            }
-        }
-    </style>
-
-    <script type="application/ld+json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Flight Price Alerts",
-      "url": "https://ticketfinder24.com/flight-price-alerts",
-      "description": "Learn how to track flight prices and receive email alerts with Ticket Finder 24.",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "Ticket Finder 24",
-        "url": "https://ticketfinder24.com/"
+      "@type": "Organization",
+      "@id": "https://ticketfinder24.com/#organization",
+      "name": "Ticket Finder 24",
+      "url": "https://ticketfinder24.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ticketfinder24.com/static/logo.png",
+        "width": 1024,
+        "height": 1024
+      },
+      "email": "contact@ticketfinder24.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ticketfinder24.com/#website",
+      "url": "https://ticketfinder24.com/",
+      "name": "Ticket Finder 24",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://ticketfinder24.com/#organization"
       }
-    }
-    </script>
-
-    <script type="application/ld+json">
+    },
     {
-      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://ticketfinder24.com/flight-price-alerts#webpage",
+      "url": "https://ticketfinder24.com/flight-price-alerts",
+      "name": "Flight Price Alerts: Track Fares by Email | Ticket Finder 24",
+      "description": "Set your route and target fare, and get a free email when a flight price drops to it. Track one-way and return flights in 10 languages.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://ticketfinder24.com/#website"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Flight price alerts"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ticketfinder24.com/static/logo.png"
+      },
+      "dateModified": "2026-12-08",
+      "breadcrumb": {
+        "@id": "https://ticketfinder24.com/flight-price-alerts#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ticketfinder24.com/flight-price-alerts#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ticketfinder24.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Flight Price Alerts",
+          "item": "https://ticketfinder24.com/flight-price-alerts"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
+      "@id": "https://ticketfinder24.com/flight-price-alerts#faq",
       "mainEntity": [
         {
           "@type": "Question",
           "name": "What is a flight price alert?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A flight price alert is an email notification that informs you when a tracked flight fare reaches your chosen target price."
+            "text": "A flight price alert is an email notification that tells you when the price of a flight you are tracking reaches the target fare you set."
           }
         },
         {
@@ -211,7 +177,7 @@
           "name": "How does Ticket Finder 24 track flight prices?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You select your departure, destination, travel dates and target price. Ticket Finder 24 checks available flight price information and sends an email notification when the fare meets your target."
+            "text": "You enter your route, travel dates and target price. We check Aviasales price data regularly and email you when a fare at or below your target appears."
           }
         },
         {
@@ -219,7 +185,7 @@
           "name": "Is Ticket Finder 24 free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Creating a flight price alert on Ticket Finder 24 is free."
+            "text": "Yes. Creating a flight price alert is free, and you don't need an account, just an email address."
           }
         },
         {
@@ -227,318 +193,204 @@
           "name": "Does Ticket Finder 24 sell flight tickets?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Ticket Finder 24 helps users monitor flight prices. Booking and payment are completed through the relevant booking provider."
+            "text": "No. We are an information service. You book on the partner's website (such as Aviasales), and the contract of carriage is between you and the airline or seller."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I choose my own target flight price?",
+          "name": "Can I set my own target price?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. You can enter your preferred target price when creating a flight price alert."
+            "text": "Yes. You enter the target price in US dollars for all passengers together, not per person."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I track a range of dates instead of exact dates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose exact dates or add flexibility of up to ±30 days around your departure and return dates, and we search the whole range."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which flights can I track?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One-way and return flights in Economy, Business and First class, with any number of stops, direct flights only, or up to 1 or 2 stops. Comfort (premium economy) is not available yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the prices guaranteed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Prices come from Aviasales data built from recent traveller searches and can change or disappear before you book. Always check the final price and baggage rules on the booking page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many alerts and passengers can I set up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can have up to 5 active alerts per email address, with up to 9 passengers (adults and children) per alert, plus infants."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will I get a lot of emails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. After the first email we write again only if the price falls further, or if it rose above your target and then dropped back to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop receiving alerts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every email contains a link. Use it to stop a single search or to unsubscribe from all emails in one click."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does the site support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The site and the emails are available in English, Russian, Spanish, German, French, Portuguese, Turkish, Arabic, Chinese and Malay."
           }
         }
       ]
     }
-    </script>
+  ]
+}
+</script>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-    <div class="container">
-        <a href="https://ticketfinder24.com/" class="logo">
-            Ticket Finder 24
-        </a>
-    </div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Ticket Finder 24 home"><img src="/static/logo.png" alt="" width="36" height="36"><span>Ticket<b>Finder</b><i>24</i></span></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="/privacy?lang=en">Privacy</a>
+      <a class="pill" href="/">Create alert</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1">Flight Price Alerts: Get an Email When Your Fare Drops</h1>
+    <p class="lead">Stop checking flight prices every day. Choose your route, travel dates and target fare, and Ticket Finder 24 emails you as soon as a ticket drops to your price.</p>
+    <a class="cta" href="/">Create a free flight alert</a>
+    <ul class="chips" aria-label="Highlights">
+      <li>Free</li><li>No account needed</li><li>One-way &amp; return</li><li>10 languages</li><li>Stop in one click</li>
+    </ul>
+  </div>
+</section>
 
-    <section class="hero">
-        <div class="container">
+<main id="main">
+<div class="wrap">
 
-            <h1>
-                Track Flight Prices and Get Alerts When Fares Drop
-            </h1>
+  <article>
+    <div class="intro">
+      <h2>What is a flight price alert?</h2>
+      <p>A flight price alert is an email notification that tells you when the price of a flight you are tracking reaches the target fare you set. Instead of searching again and again, you set your price once and let the tracker watch the fares for you.</p>
+    </div>
 
-            <p>
-                Stop checking flight prices every day.
-                Choose your route, travel dates and target fare.
-                Ticket Finder 24 helps you monitor available flight prices
-                and sends you an email when a fare reaches your target.
-            </p>
-
-            <a href="https://ticketfinder24.com/" class="cta">
-                Create a Free Flight Alert
-            </a>
-
-        </div>
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How flight price alerts work</h2>
+      <p>Flight prices change with demand, availability and travel dates, so finding a good fare often means checking several websites over and over. A price alert does that checking for you in three steps.</p>
+      <ol class="grid" style="list-style:none">
+        <li><span class="num">1</span><h3>Choose your route</h3><p>Enter where you fly from and to, your travel dates and, if you like, how many days you can be flexible.</p></li>
+        <li><span class="num">2</span><h3>Set your target price</h3><p>Enter the maximum you want to pay in US dollars for all passengers together.</p></li>
+        <li><span class="num">3</span><h3>Get an email alert</h3><p>When a fare at or below your target is found, we email you the details and a booking link.</p></li>
+      </ol>
     </section>
 
-    <section>
-        <div class="container">
-
-            <h2>How Flight Price Alerts Work</h2>
-
-            <p>
-                Flight prices can change frequently depending on demand,
-                availability and travel dates. Finding a suitable fare
-                often requires checking different websites repeatedly.
-            </p>
-
-            <p>
-                A flight price alert makes this process easier.
-                Instead of manually checking prices every day,
-                you can create an alert for your preferred route
-                and let Ticket Finder 24 monitor available flight prices.
-            </p>
-
-            <div class="steps">
-
-                <div class="step">
-                    <h3>1. Choose Your Route</h3>
-                    <p>
-                        Enter your departure city, destination
-                        and preferred travel dates.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <h3>2. Set Your Target Price</h3>
-                    <p>
-                        Choose the maximum fare you are willing
-                        to pay for your flight.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <h3>3. Receive Email Alerts</h3>
-                    <p>
-                        Get notified when an available fare
-                        reaches your selected target price.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
+    <section aria-labelledby="set-h">
+      <h2 id="set-h">What you can set in a flight price tracker</h2>
+      <p>The alert form lets you describe the trip you actually want, so the emails you receive are relevant.</p>
+      <ul class="grid">
+        <li><h3>Route and dates</h3><p>Any city or airport, one-way or return. Use exact dates or add up to ±30 days of flexibility.</p></li>
+        <li><h3>Cabin class</h3><p>Economy, Business or First class. Comfort (premium economy) is not available yet.</p></li>
+        <li><h3>Number of stops</h3><p>Any number of stops, direct flights only, or up to 1 or 2 stops.</p></li>
+        <li><h3>Passengers</h3><p>Adults, children and infants, up to 9 passengers (adults and children) per alert.</p></li>
+        <li><h3>Target fare</h3><p>One total price in US dollars for the whole group, not per person.</p></li>
+        <li><h3>Baggage preference</h3><p>Note whether you want baggage. Our price data has no baggage details yet, so the email reminds you to check the rules.</p></li>
+      </ul>
     </section>
 
-    <section>
-        <div class="container">
-
-            <h2>Track Flight Prices for Your Preferred Routes</h2>
-
-            <p>
-                Whether you are planning a holiday, visiting family
-                or travelling for business, monitoring flight prices
-                can help you make a more informed booking decision.
-            </p>
-
-            <p>
-                Choose your departure airport and destination,
-                select your travel dates and create a price alert.
-                Ticket Finder 24 helps you keep track of available fares
-                for the routes that matter to you.
-            </p>
-
-            <p>
-                Flight availability and price information may vary
-                depending on the selected route, dates and data sources.
-            </p>
-
-        </div>
+    <section aria-labelledby="why-h">
+      <h2 id="why-h">Why use a flight price tracker?</h2>
+      <ul class="grid">
+        <li><h3>Save time</h3><p>No more checking flight prices on different websites every day.</p></li>
+        <li><h3>Control your budget</h3><p>Decide the fare that fits your budget and act only when it appears.</p></li>
+        <li><h3>Stay informed</h3><p>Get notified by email when a monitored fare reaches your chosen price.</p></li>
+      </ul>
     </section>
 
-    <section>
-        <div class="container">
-
-            <h2>Set Your Target Flight Price</h2>
-
-            <p>
-                Everyone has a different travel budget.
-                That is why choosing your own target price
-                is an important part of flight price tracking.
-            </p>
-
-            <p>
-                Set the maximum amount you want to pay for a flight.
-                When the monitored fare reaches your target,
-                Ticket Finder 24 can notify you by email.
-            </p>
-
-            <p>
-                You decide which routes to monitor and
-                what price works for your budget.
-            </p>
-
-        </div>
+    <section aria-labelledby="tips-h">
+      <h2 id="tips-h">Tips for catching a cheaper fare</h2>
+      <ul class="tips">
+        <li><strong>Be flexible with dates.</strong> Searching a range around your dates shows cheaper days you might not have tried.</li>
+        <li><strong>Set a realistic target.</strong> Look at what the route usually costs first; a target far below it may never be reached.</li>
+        <li><strong>Compare direct and one-stop flights.</strong> A single stop is often cheaper, so try tracking both.</li>
+        <li><strong>Act quickly on an alert.</strong> Fares can change fast, so open the booking page soon after the email arrives.</li>
+      </ul>
     </section>
 
-    <section>
-        <div class="container">
-
-            <h2>Get Free Email Notifications</h2>
-
-            <p>
-                You do not need to visit flight booking websites
-                every day to check whether prices have changed.
-            </p>
-
-            <p>
-                Ticket Finder 24 sends email notifications when
-                the monitored flight fare meets your selected
-                target price.
-            </p>
-
-            <p>
-                Check the notification, review the available flight
-                details and follow the booking link if you decide
-                that the fare is right for you.
-            </p>
-
-        </div>
+    <section aria-labelledby="routes-h">
+      <h2 id="routes-h">Track flights from and to popular cities</h2>
+      <p>The form has quick picks for popular airports and also finds any other city or airport as you type.</p>
+      <ul class="cities"><li>Kuala Lumpur</li><li>Singapore</li><li>Bangkok</li><li>Phuket</li><li>Bali (Denpasar)</li><li>Istanbul</li><li>Dubai</li><li>London</li><li>Paris</li><li>Tokyo</li><li>Seoul</li><li>Tashkent</li></ul>
     </section>
 
-    <section>
-        <div class="container">
-
-            <h2>Why Use a Flight Price Tracker?</h2>
-
-            <div class="steps">
-
-                <div class="step">
-                    <h3>Save Time</h3>
-                    <p>
-                        Reduce the need to manually check flight
-                        prices on different websites.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <h3>Control Your Budget</h3>
-                    <p>
-                        Set a target fare that fits your travel budget.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <h3>Stay Informed</h3>
-                    <p>
-                        Receive email notifications when monitored
-                        fares reach your chosen price.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
+    <section aria-labelledby="data-h">
+      <h2 id="data-h">Where the prices come from</h2>
+      <div class="notice">
+        <strong>Prices are indicative.</strong>
+        Fares come from Aviasales data built from recent searches by travellers. They may change or disappear before you book, so always check the final price and baggage rules on the booking page. Ticket Finder 24 is an information service and does not sell tickets.
+      </div>
     </section>
 
-    <section>
-        <div class="container">
-
-            <h2>Frequently Asked Questions</h2>
-
-            <div class="faq">
-                <h3>What is a flight price alert?</h3>
-                <p>
-                    A flight price alert is an email notification
-                    that informs you when a monitored flight fare
-                    reaches your chosen target price.
-                </p>
-            </div>
-
-            <div class="faq">
-                <h3>How does Ticket Finder 24 work?</h3>
-                <p>
-                    Select your route, travel dates and target fare.
-                    Ticket Finder 24 monitors available flight price
-                    information and notifies you by email when
-                    the selected price condition is met.
-                </p>
-            </div>
-
-            <div class="faq">
-                <h3>Is Ticket Finder 24 free?</h3>
-                <p>
-                    Yes. Creating a flight price alert
-                    on Ticket Finder 24 is free.
-                </p>
-            </div>
-
-            <div class="faq">
-                <h3>Can I choose my own flight price?</h3>
-                <p>
-                    Yes. You can set your preferred target price
-                    when creating your flight alert.
-                </p>
-            </div>
-
-            <div class="faq">
-                <h3>Does Ticket Finder 24 book flights?</h3>
-                <p>
-                    No. Ticket Finder 24 helps you monitor flight
-                    prices. You complete your booking through
-                    the relevant booking provider.
-                </p>
-            </div>
-
-            <div class="faq">
-                <h3>Are flight prices guaranteed?</h3>
-                <p>
-                    No. Flight prices and availability can change
-                    at any time. An email notification does not
-                    guarantee that the fare will remain available.
-                </p>
-            </div>
-
-            <div class="faq">
-                <h3>Can I stop receiving alerts?</h3>
-                <p>
-                    You can stop monitoring a route using
-                    the available alert management options.
-                </p>
-            </div>
-
-        </div>
+    <section id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Frequently asked questions about flight price alerts</h2>
+      <details><summary>What is a flight price alert?</summary><p>A flight price alert is an email notification that tells you when the price of a flight you are tracking reaches the target fare you set.</p></details>
+      <details><summary>How does Ticket Finder 24 track flight prices?</summary><p>You enter your route, travel dates and target price. We check Aviasales price data regularly and email you when a fare at or below your target appears.</p></details>
+      <details><summary>Is Ticket Finder 24 free?</summary><p>Yes. Creating a flight price alert is free, and you don&#x27;t need an account, just an email address.</p></details>
+      <details><summary>Does Ticket Finder 24 sell flight tickets?</summary><p>No. We are an information service. You book on the partner&#x27;s website (such as Aviasales), and the contract of carriage is between you and the airline or seller.</p></details>
+      <details><summary>Can I set my own target price?</summary><p>Yes. You enter the target price in US dollars for all passengers together, not per person.</p></details>
+      <details><summary>Can I track a range of dates instead of exact dates?</summary><p>Yes. Choose exact dates or add flexibility of up to ±30 days around your departure and return dates, and we search the whole range.</p></details>
+      <details><summary>Which flights can I track?</summary><p>One-way and return flights in Economy, Business and First class, with any number of stops, direct flights only, or up to 1 or 2 stops. Comfort (premium economy) is not available yet.</p></details>
+      <details><summary>Are the prices guaranteed?</summary><p>No. Prices come from Aviasales data built from recent traveller searches and can change or disappear before you book. Always check the final price and baggage rules on the booking page.</p></details>
+      <details><summary>How many alerts and passengers can I set up?</summary><p>You can have up to 5 active alerts per email address, with up to 9 passengers (adults and children) per alert, plus infants.</p></details>
+      <details><summary>Will I get a lot of emails?</summary><p>No. After the first email we write again only if the price falls further, or if it rose above your target and then dropped back to it.</p></details>
+      <details><summary>How do I stop receiving alerts?</summary><p>Every email contains a link. Use it to stop a single search or to unsubscribe from all emails in one click.</p></details>
+      <details><summary>Which languages does the site support?</summary><p>The site and the emails are available in English, Russian, Spanish, German, French, Portuguese, Turkish, Arabic, Chinese and Malay.</p></details>
     </section>
 
-    <section class="final-cta">
-        <div class="container">
-
-            <h2>Start Tracking Flight Prices Today</h2>
-
-            <p>
-                Set your target fare, monitor your preferred route
-                and receive email alerts when prices reach your budget.
-            </p>
-
-            <a href="https://ticketfinder24.com/" class="cta">
-                Create Your Free Flight Alert
-            </a>
-
-        </div>
+    <section class="final" aria-labelledby="start-h">
+      <h2 id="start-h">Start tracking flight prices today</h2>
+      <p>Set your target fare, choose your route and receive an email when the price reaches your budget.</p>
+      <a class="cta" href="/">Create your free flight alert</a>
     </section>
+  </article>
 
+</div>
 </main>
 
 <footer>
-    <p>© 2026 Ticket Finder 24. All rights reserved.</p>
-
-    <a href="https://ticketfinder24.com/">
-        Home
-    </a>
-
-    <a href="https://ticketfinder24.com/privacy">
-        Privacy Policy
-    </a>
-
-    <a href="https://ticketfinder24.com/terms">
-        Terms of Use
-    </a>
+  <div class="wrap">
+    <p>Ticket Finder 24 is an information service. We don't sell tickets: you buy on the partner's website.</p>
+    <p>Booking links may be affiliate links. If you buy a ticket we may earn a commission; the price for you stays the same.</p>
+    <p>Prices are approximate and may change or disappear before you buy.</p>
+    <p><a href="/">Home</a> · <a href="/terms?lang=en">Terms of Use</a> · <a href="/privacy?lang=en">Privacy Policy</a> · <a href="mailto:contact@ticketfinder24.com">contact@ticketfinder24.com</a></p>
+    <p>© 2026 Ticket Finder 24</p>
+  </div>
 </footer>
-
 </body>
 </html>
