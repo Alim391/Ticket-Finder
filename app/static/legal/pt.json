@@ -1,7 +1,7 @@
 {
  "meta": {
   "effective": "Data de entrada em vigor",
-  "date": "8 de dezembro de 2026",
+  "date": "9 de dezembro de 2026",
   "home": "Início",
   "lang": "Idioma",
   "terms": "Termos de Utilização",
@@ -20,7 +20,9 @@
      "<strong>Endereço de e-mail</strong> que indica no formulário.",
      "<strong>Parâmetros de pesquisa</strong>: cidades ou aeroportos, datas da viagem, classe, passageiros por categoria, preço-alvo, número de escalas e preferência de bagagem, e o idioma da interface.",
      "<strong>Registo do consentimento</strong>: o momento em que aceitou os termos.",
-     "<strong>Dados técnicos</strong>: endereço IP, hora do pedido e dados do navegador que ficam nos registos do servidor quando visita o site."
+     "<strong>Dados técnicos</strong>: endereço IP, hora do pedido e dados do navegador que ficam nos registos do servidor quando visita o site.",
+     "<strong>Número de WhatsApp</strong> (só se escolher avisos por WhatsApp): o número que indica e o número que o confirma ao enviar-nos uma mensagem.",
+     "<strong>Cliques em ligações e reservas</strong>: quando abre a ligação «comprar» de uma mensagem, registamos o clique (hora, canal, computador ou telemóvel) e juntamos à ligação do parceiro uma etiqueta anónima do alerta. Se for feita uma reserva por essa ligação, as estatísticas do parceiro informam-nos de que houve uma reserva (estado, valor, comissão); não contêm o nome nem os contactos do viajante."
     ],
     "Não recolhemos dados de cartões bancários nem de passaportes e não vendemos bilhetes. Não precisamos dos nomes nem dos documentos dos passageiros."
    ],
@@ -38,9 +40,10 @@
     [
      "<strong>O serviço de envio de e-mails (Brevo)</strong> recebe o seu endereço e o texto do e-mail para entregar a notificação.",
      "<strong>O fornecedor de alojamento (Hetzner, centro de dados na Finlândia)</strong> armazena os dados do Serviço nos seus servidores.",
-     "<strong>Aviasales / Travelpayouts</strong> fornecem os dados de preços. O seu e-mail não lhes é transmitido; os pedidos de preços contêm apenas a rota e as datas."
+     "<strong>Aviasales / Travelpayouts</strong> fornecem os dados de preços. O seu e-mail não lhes é transmitido; os pedidos de preços contêm apenas a rota e as datas.",
+     "<strong>Meta Platforms (WhatsApp Business Platform)</strong> entrega as mensagens de WhatsApp e recebe o seu número de telefone e o texto da mensagem, segundo os termos e a política de privacidade do próprio WhatsApp."
     ],
-    "Quando segue um link para o site de um parceiro (Aviasales, Kiwi.com, Klook, Compensair ou outros), a partir desse momento aplicam-se as regras e a política de privacidade desse parceiro. Os links de parceiros incluem um identificador de afiliado para que o parceiro saiba que a visita veio de nós; o seu e-mail não é transmitido por essa via. Podemos divulgar dados se a lei o exigir."
+    "Quando segue um link para o site de um parceiro (Aviasales, Kiwi.com, Klook, Compensair ou outros), a partir desse momento aplicam-se as regras e a política de privacidade desse parceiro. Os links de parceiros incluem um identificador de afiliado para que o parceiro saiba que a visita veio de nós; o seu e-mail não é transmitido por essa via. Podemos divulgar dados se a lei o exigir. A etiqueta anónima do alerta numa ligação de parceiro não contém e-mail nem número de telefone."
    ],
    [
     "5. Cookies e armazenamento local",
@@ -48,7 +51,7 @@
    ],
    [
     "6. Durante quanto tempo guardamos os dados",
-    "Os dados do alerta são guardados enquanto a pesquisa estiver ativa. Depois de parar a pesquisa ou de passar a data de partida, eliminamo-los no prazo de 30 dias. Os registos técnicos são guardados durante o tempo limitado necessário para a segurança e o diagnóstico."
+    "Os dados do alerta são guardados enquanto a pesquisa estiver ativa. Depois de parar a pesquisa ou de passar a data de partida, eliminamo-los no prazo de 30 dias. Os registos técnicos são guardados durante o tempo limitado necessário para a segurança e o diagnóstico. O número de WhatsApp é eliminado juntamente com o alerta; os registos de cliques e os registos anónimos de reservas (sem contactos) são conservados para estatísticas e acertos com parceiros durante o tempo necessário para essa finalidade."
    ],
    [
     "7. Os seus direitos",
@@ -95,7 +98,7 @@
    ],
    [
     "5. Links de parceiros",
-    "Os links de compra e outros links nos e-mails e no site (Aviasales, Kiwi.com, Klook, Compensair e outros) podem ser links de afiliado. Se comprar algo através deles, podemos receber uma comissão do parceiro. Para si o preço não muda. A Klook e a Compensair são serviços independentes: não prestamos passeios, não vendemos bilhetes para eles nem tratamos de pedidos de indemnização, e aplicam-se os seus próprios termos."
+    "Os links de compra e outros links nos e-mails e no site (Aviasales, Kiwi.com, Klook, Compensair e outros) podem ser links de afiliado. Se comprar algo através deles, podemos receber uma comissão do parceiro. Para si o preço não muda. A Klook e a Compensair são serviços independentes: não prestamos passeios, não vendemos bilhetes para eles nem tratamos de pedidos de indemnização, e aplicam-se os seus próprios termos. Os avisos por WhatsApp são opcionais e enviados apenas para o número que confirmou; pode pará-los a qualquer momento respondendo STOP. Os avisos por e-mail ficam sempre ativos em cada alerta."
    ],
    [
     "6. Regras de utilização",

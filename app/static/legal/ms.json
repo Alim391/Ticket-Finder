@@ -1,7 +1,7 @@
 {
  "meta": {
   "effective": "Tarikh berkuat kuasa",
-  "date": "8 Disember 2026",
+  "date": "9 Disember 2026",
   "home": "Laman utama",
   "lang": "Bahasa",
   "terms": "Syarat Penggunaan",
@@ -20,7 +20,9 @@
      "<strong>Alamat e-mel</strong> yang anda masukkan dalam borang.",
      "<strong>Parameter carian</strong>: bandar atau lapangan terbang, tarikh perjalanan, kelas, penumpang mengikut kategori, harga sasaran, bilangan transit dan pilihan bagasi, serta bahasa antara muka.",
      "<strong>Rekod persetujuan</strong>: masa anda menerima syarat.",
-     "<strong>Data teknikal</strong>: alamat IP, masa permintaan dan maklumat pelayar yang terakam dalam log pelayan apabila anda melawat laman web."
+     "<strong>Data teknikal</strong>: alamat IP, masa permintaan dan maklumat pelayar yang terakam dalam log pelayan apabila anda melawat laman web.",
+     "<strong>Nombor WhatsApp</strong> (hanya jika anda memilih pemberitahuan WhatsApp): nombor yang anda masukkan dan nombor yang mengesahkannya dengan menghantar mesej kepada kami.",
+     "<strong>Klik pautan dan tempahan</strong>: apabila anda membuka pautan «beli» daripada mesej, kami merekodkan klik tersebut (masa, saluran, komputer atau mudah alih) dan menambah teg amaran tanpa nama pada pautan rakan kongsi. Jika tempahan dibuat melalui pautan itu, statistik rakan kongsi memberitahu kami bahawa tempahan telah dibuat (status, jumlah, komisen); ia tidak mengandungi nama atau butiran hubungan pengembara."
     ],
     "Kami tidak mengumpul butiran kad bank atau data pasport dan kami tidak menjual tiket. Kami tidak memerlukan nama atau dokumen penumpang."
    ],
@@ -38,9 +40,10 @@
     [
      "<strong>Perkhidmatan penghantaran e-mel (Brevo)</strong> menerima alamat anda dan teks e-mel untuk menyampaikan pemberitahuan.",
      "<strong>Penyedia pengehosan (Hetzner, pusat data di Finland)</strong> menyimpan data Perkhidmatan pada pelayannya.",
-     "<strong>Aviasales / Travelpayouts</strong> menyediakan data harga. Alamat e-mel anda tidak diserahkan kepada mereka; permintaan harga hanya mengandungi laluan dan tarikh."
+     "<strong>Aviasales / Travelpayouts</strong> menyediakan data harga. Alamat e-mel anda tidak diserahkan kepada mereka; permintaan harga hanya mengandungi laluan dan tarikh.",
+     "<strong>Meta Platforms (WhatsApp Business Platform)</strong> menghantar mesej WhatsApp dan menerima nombor telefon serta teks mesej anda mengikut terma dan dasar privasi WhatsApp sendiri."
     ],
-    "Apabila anda mengikuti pautan ke laman web rakan kongsi (Aviasales, Kiwi.com, Klook, Compensair atau lain-lain), peraturan dan dasar privasi rakan kongsi itu terpakai mulai saat itu. Pautan rakan kongsi membawa pengecam affiliate supaya rakan kongsi dapat mengaitkan lawatan itu dengan kami; alamat e-mel anda tidak diserahkan melalui pautan tersebut. Kami boleh mendedahkan data jika dikehendaki oleh undang-undang."
+    "Apabila anda mengikuti pautan ke laman web rakan kongsi (Aviasales, Kiwi.com, Klook, Compensair atau lain-lain), peraturan dan dasar privasi rakan kongsi itu terpakai mulai saat itu. Pautan rakan kongsi membawa pengecam affiliate supaya rakan kongsi dapat mengaitkan lawatan itu dengan kami; alamat e-mel anda tidak diserahkan melalui pautan tersebut. Kami boleh mendedahkan data jika dikehendaki oleh undang-undang. Teg amaran tanpa nama dalam pautan rakan kongsi tidak mengandungi alamat e-mel atau nombor telefon."
    ],
    [
     "5. Kuki dan storan setempat",
@@ -48,7 +51,7 @@
    ],
    [
     "6. Tempoh kami menyimpan data",
-    "Data amaran disimpan selagi carian aktif. Selepas anda menghentikan carian atau selepas tarikh berlepas berlalu, kami memadamkannya dalam masa 30 hari. Log teknikal disimpan untuk tempoh terhad yang diperlukan bagi keselamatan dan diagnosis."
+    "Data amaran disimpan selagi carian aktif. Selepas anda menghentikan carian atau selepas tarikh berlepas berlalu, kami memadamkannya dalam masa 30 hari. Log teknikal disimpan untuk tempoh terhad yang diperlukan bagi keselamatan dan diagnosis. Nombor WhatsApp dipadam bersama amaran; rekod klik dan rekod tempahan tanpa nama (tanpa butiran hubungan) disimpan untuk statistik dan penyelesaian dengan rakan kongsi selama yang diperlukan."
    ],
    [
     "7. Hak anda",
@@ -95,7 +98,7 @@
    ],
    [
     "5. Pautan rakan kongsi",
-    "Pautan tempahan dan pautan lain dalam e-mel dan di laman web (Aviasales, Kiwi.com, Klook, Compensair dan lain-lain) mungkin pautan affiliate. Jika anda membeli sesuatu melaluinya, kami mungkin menerima komisen daripada rakan kongsi. Harga untuk anda tidak berubah. Klook dan Compensair ialah perkhidmatan bebas: kami tidak menyediakan lawatan, tidak menjual tiketnya dan tidak mengendalikan tuntutan pampasan, dan syarat mereka sendiri terpakai."
+    "Pautan tempahan dan pautan lain dalam e-mel dan di laman web (Aviasales, Kiwi.com, Klook, Compensair dan lain-lain) mungkin pautan affiliate. Jika anda membeli sesuatu melaluinya, kami mungkin menerima komisen daripada rakan kongsi. Harga untuk anda tidak berubah. Klook dan Compensair ialah perkhidmatan bebas: kami tidak menyediakan lawatan, tidak menjual tiketnya dan tidak mengendalikan tuntutan pampasan, dan syarat mereka sendiri terpakai. Pemberitahuan WhatsApp adalah pilihan dan hanya dihantar ke nombor yang anda sahkan; anda boleh menghentikannya bila-bila masa dengan membalas STOP. Pemberitahuan e-mel sentiasa kekal aktif untuk setiap amaran."
    ],
    [
     "6. Peraturan penggunaan",

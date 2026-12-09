@@ -35,6 +35,11 @@ def _rows(alert: Alert, offer: Offer, lang: str) -> list[tuple[str, str]]:
     return rows
 
 
+def _go_url(alert) -> str:
+    """Кнопка «купить» ведёт через наш /go: так считаем переходы, добавляем метку алерта и всегда открываем сайт, а не приложение."""
+    return f"{settings.base_url.rstrip('/')}/go/{alert.unsubscribe_token}?c=e"
+
+
 def _partner_links(lang: str) -> list[tuple[str, str, str]]:
     """[(ссылка, заголовок, описание)] для блока «Полезно в поездке»."""
     items = []
@@ -67,7 +72,7 @@ def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
         + [f"{k}: {v}" for k, v in rows]
         + ["", f"${price}  ({t(lang, 'mail.price_total')})", t(lang, "mail.target", target=target)]
         + ([bag_note] if bag_note else [])
-        + ["", f"{t(lang, 'mail.cta')}: {offer.deeplink}", "", t(lang, "mail.disc")]
+        + ["", f"{t(lang, 'mail.cta')}: {_go_url(alert)}", "", t(lang, "mail.disc")]
         + (
             ["", t(lang, "mail.more_h")]
             + [f"- {title}: {url}" for url, title, _d in partners]
@@ -155,7 +160,7 @@ def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
       {bag_html}
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:26px;"><tr><td align="center">
-        <a href="{escape(offer.deeplink, quote=True)}" style="display:inline-block;background:#2563eb;background-image:linear-gradient(135deg,#2563eb,#7c3aed);color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 34px;border-radius:14px;">{escape(t(lang, 'mail.cta'))}</a>
+        <a href="{escape(_go_url(alert), quote=True)}" style="display:inline-block;background:#2563eb;background-image:linear-gradient(135deg,#2563eb,#7c3aed);color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 34px;border-radius:14px;">{escape(t(lang, 'mail.cta'))}</a>
       </td></tr></table>
 
       <p class="mu" style="margin:22px 0 0;color:#64748b;font-size:12px;line-height:1.55;">{escape(t(lang, 'mail.disc'))}</p>

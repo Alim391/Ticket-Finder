@@ -5,12 +5,13 @@ from decimal import Decimal
 import redis
 from sqlalchemy import and_, delete, or_, select, update
 
+from app import whatsapp
 from app.celery_app import celery_app
 from app.checker import check_alert
 from app.config import settings
 from app.database import SessionLocal
 from app.mailer import send_alert_email
-from app.models import Alert, PriceCheck, SuppressedEmail
+from app.models import Alert, LinkClick, PriceCheck, SuppressedEmail
 from app.providers.base import Offer
 
 log = logging.getLogger(__name__)
@@ -27,13 +28,47 @@ def _now() -> datetime:
 
 
 def _expire_old(db) -> None:
-    """Закрываем алерты, у которых окно вылета полностью в прошлом."""
+    """Закрываем алерты, у которых окно вылета в прошлом."""
     today = date.today()
     for alert in db.scalars(select(Alert).where(Alert.status == "active")):
         if alert.last_search_day < today:
             alert.status = "expired"
             alert.closed_at = _now()
     db.commit()
+
+
+def _deliver(db, alert: Alert, best: Offer) -> int:
+    """Отправить уведомление во все выбранные каналы. Возвращает число успешных отправок.
+
+    Если не удалось ни одно (и была ошибка), пробрасываем её наверх: вызывающий код вернёт состояние
+    и повторит на следующей проверке. Если часть каналов сработала — дублей не делаем.
+    """
+    sent, error = 0, None
+    if True:  # почта обязательна у каждого алерта
+        try:
+            send_alert_email(alert, best)
+            sent += 1
+        except Exception as exc:
+            log.exception("Письмо по алерту %s не отправлено", alert.id)
+            error = exc
+    if alert.notify_whatsapp and alert.whatsapp_to:
+        try:
+            whatsapp.send_alert(alert, best)
+            sent += 1
+        except whatsapp.WhatsAppCapped as exc:
+            log.info("WhatsApp: %s", exc)  # суточный лимит: не ошибка и не повод откатывать состояние
+        except whatsapp.WhatsAppUndeliverable:
+            # номера нет в WhatsApp: считаем это отпиской от канала
+            alert.notify_whatsapp = False
+            alert.whatsapp_to = None
+            alert.whatsapp_window_until = None
+            db.commit()
+        except Exception as exc:
+            log.exception("WhatsApp по алерту %s не отправлен", alert.id)
+            error = exc
+    if sent == 0 and error is not None:
+        raise error
+    return sent
 
 
 def _due(freq: str, price: Decimal, now: datetime):
@@ -77,7 +112,7 @@ def _notify_once(db, alert: Alert, best: Offer) -> bool:
 
     db.refresh(alert)
     try:
-        send_alert_email(alert, best)
+        _deliver(db, alert, best)
     except Exception:
         # письмо не ушло: возвращаем прежнее состояние, чтобы попробовать на следующей проверке
         db.execute(
@@ -96,8 +131,9 @@ def _process(alert_id: int) -> None:
         if alert is None or alert.status != "active":
             return
 
-        # адрес отказался от всех писем — закрываем алерт и ничего не отправляем
+        # адрес отказался от всех писем: письма отключаем; если других каналов нет — закрываем алерт
         if db.get(SuppressedEmail, alert.email) is not None:
+            alert.notify_email = False
             alert.status = "stopped"
             alert.closed_at = _now()
             db.commit()
@@ -148,9 +184,31 @@ def cleanup_old_data() -> None:
     cutoff = _now() - timedelta(days=settings.data_retention_days)
     with SessionLocal() as db:
         old_ids = select(Alert.id).where(
-            Alert.status.in_(("stopped", "expired")), Alert.closed_at < cutoff
+            Alert.status.in_(("stopped", "expired", "purchased")), Alert.closed_at < cutoff
         )
         db.execute(delete(PriceCheck).where(PriceCheck.alert_id.in_(old_ids)))
         db.execute(delete(Alert).where(Alert.id.in_(old_ids)))
         db.execute(delete(PriceCheck).where(PriceCheck.checked_at < cutoff))
+        db.execute(delete(LinkClick).where(LinkClick.clicked_at < cutoff))
         db.commit()
+
+
+@celery_app.task(name="app.tasks.sync_bookings")
+def sync_bookings_task() -> int:
+    """Раз в полчаса забираем бронирования из статистики Travelpayouts (см. bookings.py)."""
+    from app import bookings
+
+    if not settings.travelpayouts_token:
+        return 0
+    client = redis.Redis.from_url(settings.redis_url)
+    lock = client.lock("lock:sync_bookings", timeout=600)
+    if not lock.acquire(blocking=False):
+        return 0
+    try:
+        with SessionLocal() as db:
+            return bookings.sync(db)
+    finally:
+        try:
+            lock.release()
+        except redis.exceptions.LockError:
+            pass

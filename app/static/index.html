@@ -177,6 +177,19 @@ label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-siz
 label.check input{margin-top:2px;width:17px;height:17px;flex:none}
 input:disabled{opacity:.45;cursor:not-allowed}
 .hint[hidden]{display:none}
+.wa-box{margin-top:6px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.wa-box[hidden]{display:none}
+.wa-phone{display:flex;gap:8px;flex-wrap:wrap}
+.wa-phone select{flex:1 1 170px;min-width:0}
+.wa-phone input{flex:2 1 160px;min-width:0}
+.wa-confirm{margin-top:16px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center}
+.wa-confirm[hidden]{display:none}
+.wa-confirm h3{margin:0 0 6px;font-size:18px}
+.wa-confirm ol{text-align:start;margin:10px auto;padding-inline-start:20px;max-width:420px;color:var(--muted);font-size:14px}
+.wa-confirm .wa-btn{display:inline-block;margin:8px 0;padding:13px 22px;border-radius:14px;background:#25d366;color:#05301a;font-weight:700;text-decoration:none}
+.wa-confirm img{width:150px;height:150px;border-radius:10px;background:#fff;padding:6px;margin-top:6px}
+.wa-confirm .wait{color:var(--muted);font-size:13px;margin-top:8px}
+.wa-confirm.done{border-color:var(--ok);color:var(--ok)}
 html[dir=rtl] .list li{direction:rtl}
 .partners{margin-bottom:40px}
 .partners h2{font-size:22px;margin:0 0 4px}
@@ -300,6 +313,18 @@ html[dir=rtl] .list li{direction:rtl}
       </div>
     </div>
 
+    <div class="field" id="wa_field" hidden>
+      <label class="check"><input type="checkbox" id="wa_on"><span data-i="ui.wa_check">Also notify me in WhatsApp (optional)</span></label>
+      <div class="wa-box" id="wa_box" hidden>
+        <label for="wa_number" data-i="ui.wa_number">Your WhatsApp number</label>
+        <div class="wa-phone">
+          <select id="wa_country" aria-label="Country code"></select>
+          <input id="wa_number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="123 456 789">
+        </div>
+        <div class="hint" data-i="ui.wa_hint">Email stays on. After you create the alert, you confirm this number by sending us one ready-made message in WhatsApp (free).</div>
+      </div>
+    </div>
+
     <label class="consent">
       <input type="checkbox" id="consent">
       <span data-ih="ui.consent">I accept the <a href="/terms" target="_blank">Terms of Use</a> and <a href="/privacy" target="_blank">Privacy Policy</a> and agree to receive notifications about this search at the address above.</span>
@@ -307,6 +332,18 @@ html[dir=rtl] .list li{direction:rtl}
 
     <button class="btn" id="btn" type="submit" data-i="ui.btn">Start tracking</button>
     <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+    <div class="wa-confirm" id="wa_confirm" hidden>
+      <h3 data-i="ui.wa_title">Confirm WhatsApp</h3>
+      <ol>
+        <li data-i="ui.wa_s1">Tap the button (or scan the code with your phone).</li>
+        <li data-i="ui.wa_s2">WhatsApp opens with a ready message. Send it without changing it.</li>
+        <li><span data-i="ui.wa_s3">Send it from the same number you entered above.</span></li>
+      </ol>
+      <a class="wa-btn" id="wa_open" href="#" target="_blank" rel="noopener" data-i="ui.wa_open">Open WhatsApp</a>
+      <div><img id="wa_qr" alt="" hidden></div>
+      <div class="hint" data-i="ui.wa_qr">On a computer? Scan this code with your phone.</div>
+      <div class="wait" id="wa_wait" data-i="ui.wa_wait">Waiting for your message in WhatsApp…</div>
+    </div>
   </form>
 
   <section class="how" id="how">
@@ -448,6 +485,7 @@ async function setLang(code, remember){
   if (remember) { try { localStorage.setItem("tf_lang", code); } catch (e) {} }
   $("lang").value = code;
   applyI18n();
+  if (!$("wa_field").hidden) buildCountries();
 }
 
 const langSel = $("lang");
@@ -573,6 +611,78 @@ $("depart_date").addEventListener("change", syncReturn);
 $("flex_days").addEventListener("change", () => { $("flex-hint").hidden = $("flex_days").value === "0"; });
 $("baggage").addEventListener("change", () => { $("bag-hint").hidden = $("baggage").value === "any"; });
 
+/* ---------- WhatsApp ---------- */
+const COUNTRIES = [["MY",60],["RU",7],["KZ",7],["UA",380],["BY",375],["UZ",998],["KG",996],["GE",995],["AM",374],["AZ",994],
+["US",1],["CA",1],["GB",44],["IE",353],["DE",49],["AT",43],["CH",41],["FR",33],["BE",32],["NL",31],["ES",34],["PT",351],["IT",39],
+["GR",30],["PL",48],["CZ",420],["SK",421],["HU",36],["RO",40],["BG",359],["RS",381],["HR",385],["SE",46],["NO",47],["DK",45],
+["FI",358],["LT",370],["LV",371],["EE",372],["TR",90],["IL",972],["AE",971],["SA",966],["QA",974],["KW",965],["BH",973],["OM",968],
+["JO",962],["LB",961],["EG",20],["MA",212],["DZ",213],["TN",216],["ZA",27],["NG",234],["KE",254],["IN",91],["PK",92],["BD",880],
+["LK",94],["NP",977],["TH",66],["VN",84],["ID",62],["SG",65],["PH",63],["CN",86],["HK",852],["TW",886],["JP",81],["KR",82],
+["AU",61],["NZ",64],["BR",55],["MX",52],["AR",54],["CL",56],["CO",57],["PE",51]];
+const LANG_REGION = {ru:"RU", es:"ES", de:"DE", fr:"FR", pt:"PT", tr:"TR", ar:"AE", zh:"CN", ms:"MY", en:"GB"};
+let WA_ON = false, waPoll = null;
+
+function flag(cc){ return String.fromCodePoint(...[...cc].map(c => 127397 + c.charCodeAt(0))); }
+function regionName(cc){
+  try { return new Intl.DisplayNames([LANG], {type: "region"}).of(cc) || cc; } catch (e) { return cc; }
+}
+function buildCountries(){
+  const sel = $("wa_country"), prev = sel.value;
+  const names = COUNTRIES.map(([cc, dial]) => ({cc, dial, name: regionName(cc)}));
+  names.sort((a, b) => a.name.localeCompare(b.name, LANG));
+  sel.innerHTML = "";
+  for (const c of names) {
+    const o = document.createElement("option");
+    o.value = c.cc; o.dataset.dial = c.dial;
+    o.textContent = `${flag(c.cc)} ${c.name} (+${c.dial})`;
+    sel.appendChild(o);
+  }
+  if (prev) sel.value = prev;
+  else {
+    const region = ((navigator.language || "").split("-")[1] || "").toUpperCase();
+    const want = COUNTRIES.some(c => c[0] === region) ? region : (LANG_REGION[LANG] || "GB");
+    sel.value = want;
+  }
+}
+function waPhone(){
+  let raw = $("wa_number").value.trim();
+  let digits = raw.replace(/\D/g, "");
+  if (raw.startsWith("+")) return digits;                       // номер уже с кодом страны
+  if (raw.startsWith("00")) return digits.replace(/^0+/, "");
+  const dial = $("wa_country").selectedOptions[0].dataset.dial;
+  return dial + digits.replace(/^0+/, "");                      // убираем ведущий 0 национального формата
+}
+async function initChannels(){
+  try {
+    const r = await fetch("/api/channels");
+    if ((await r.json()).whatsapp) { $("wa_field").hidden = false; buildCountries(); }
+  } catch (e) { /* WhatsApp-блок остаётся скрытым, почта работает */ }
+}
+$("wa_on").addEventListener("change", () => { WA_ON = $("wa_on").checked; $("wa_box").hidden = !WA_ON; });
+
+function startWaConfirm(link, code){
+  const box = $("wa_confirm");
+  $("wa_open").href = link;
+  const qr = $("wa_qr");
+  qr.src = `/api/whatsapp/qr/${encodeURIComponent(code)}.svg`; qr.hidden = false;
+  qr.onerror = () => { qr.hidden = true; };
+  box.className = "wa-confirm"; box.hidden = false;
+  $("wa_wait").textContent = tr("ui.wa_wait");
+  clearInterval(waPoll);
+  const started = Date.now();
+  waPoll = setInterval(async () => {
+    if (Date.now() - started > 15 * 60 * 1000) return clearInterval(waPoll);
+    try {
+      const r = await fetch(`/api/whatsapp/status/${encodeURIComponent(code)}`);
+      if ((await r.json()).linked) {
+        clearInterval(waPoll);
+        box.className = "wa-confirm done";
+        box.innerHTML = `<h3>✓ ${tr("ui.wa_done")}</h3>`;
+      }
+    } catch (e) { /* повторим при следующем опросе */ }
+  }, 3000);
+}
+
 /* ---------- отправка формы ---------- */
 const msg = $("msg");
 function showMsg(text, ok){ msg.textContent = text; msg.className = "msg " + (ok ? "ok" : "err"); msg.hidden = false; }
@@ -597,6 +707,9 @@ $("form").addEventListener("submit", async e => {
   if (!$("email").checkValidity() || !$("email").value) return showMsg(tr("msg.email"), false);
   if (!$("email_ok").checked) return showMsg(tr("msg.email_ok"), false);
   if (!$("consent").checked) return showMsg(tr("msg.consent"), false);
+  const phone = WA_ON ? waPhone() : null;
+  if (WA_ON && !phone.replace(/^\d{1,3}/, "")) return showMsg(tr("err.need_phone"), false);
+  if (WA_ON && (phone.length < 8 || phone.length > 15)) return showMsg(tr("err.bad_phone"), false);
 
   const stops = $("max_stops").value;
   const body = {
@@ -613,6 +726,8 @@ $("form").addEventListener("submit", async e => {
     infants: Number($("infants").textContent),
     target_price_usd: price,
     notify_freq: $("notify_freq").value,
+    notify_whatsapp: WA_ON,
+    whatsapp_phone: phone,
     lang: LANG,
     consent: true,
     email_confirmed: true
@@ -631,6 +746,7 @@ $("form").addEventListener("submit", async e => {
       let dates = data.depart_date + (data.return_date ? " – " + data.return_date : "");
       if (data.flex_days) dates += " (± " + data.flex_days + ")";
       showMsg(tr("msg.saved", {route: `${data.origin} → ${data.destination}`, dates, price: data.target_price_usd, email: data.email}), true);
+      if (data.whatsapp_link) startWaConfirm(data.whatsapp_link, data.whatsapp_code);
     } else if (Array.isArray(data.detail)) {
       const codes = data.detail.map(d => String(d.msg || "").replace("Value error, ", ""));
       showMsg([...new Set(codes.map(errText))].join(" "), false);
@@ -645,7 +761,7 @@ $("form").addEventListener("submit", async e => {
 });
 
 /* ---------- старт ---------- */
-setLang(detectLang(), false).finally(() => document.body.classList.remove("loading"));
+setLang(detectLang(), false).finally(() => { document.body.classList.remove("loading"); initChannels(); });
 </script>
 </body>
 </html>

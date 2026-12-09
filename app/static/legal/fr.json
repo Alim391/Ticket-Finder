@@ -1,7 +1,7 @@
 {
  "meta": {
   "effective": "Date d'entrée en vigueur",
-  "date": "8 décembre 2026",
+  "date": "9 décembre 2026",
   "home": "Accueil",
   "lang": "Langue",
   "terms": "Conditions d'utilisation",
@@ -20,7 +20,9 @@
      "<strong>Adresse e-mail</strong> que vous saisissez dans le formulaire.",
      "<strong>Paramètres de recherche</strong> : villes ou aéroports, dates du voyage, classe, passagers par catégorie, prix cible, nombre d'escales et préférence de bagages souhaités, langue de l'interface.",
      "<strong>Trace du consentement</strong> : le moment où vous avez accepté les conditions.",
-     "<strong>Données techniques</strong> : adresse IP, heure de la requête et informations sur le navigateur qui se retrouvent dans les journaux du serveur lors de votre visite."
+     "<strong>Données techniques</strong> : adresse IP, heure de la requête et informations sur le navigateur qui se retrouvent dans les journaux du serveur lors de votre visite.",
+     "<strong>Numéro WhatsApp</strong> (uniquement si vous choisissez les notifications WhatsApp) : le numéro saisi et le numéro qui le confirme en nous envoyant un message.",
+     "<strong>Clics sur les liens et réservations</strong> : lorsque vous ouvrez le lien « acheter » d'un message, nous enregistrons le clic (heure, canal, ordinateur ou mobile) et ajoutons au lien partenaire une étiquette anonyme de l'alerte. Si une réservation est faite via ce lien, les statistiques du partenaire nous indiquent qu'une réservation a eu lieu (état, montant, commission) ; elles ne contiennent ni le nom ni les coordonnées du voyageur."
     ],
     "Nous ne collectons ni données de cartes bancaires ni données de passeport, et nous ne vendons pas de billets. Nous n'avons pas besoin des noms ni des documents des passagers."
    ],
@@ -38,9 +40,10 @@
     [
      "<strong>Le service d'envoi d'e-mails (Brevo)</strong> reçoit votre adresse et le texte de l'e-mail afin de remettre la notification.",
      "<strong>L'hébergeur (Hetzner, centre de données en Finlande)</strong> stocke les données du Service sur ses serveurs.",
-     "<strong>Aviasales / Travelpayouts</strong> fournissent les données de prix. Votre adresse e-mail ne leur est pas transmise ; les requêtes de prix ne contiennent que l'itinéraire et les dates."
+     "<strong>Aviasales / Travelpayouts</strong> fournissent les données de prix. Votre adresse e-mail ne leur est pas transmise ; les requêtes de prix ne contiennent que l'itinéraire et les dates.",
+     "<strong>Meta Platforms (WhatsApp Business Platform)</strong> achemine les messages WhatsApp et reçoit votre numéro de téléphone et le texte du message, selon les conditions et la politique de confidentialité propres à WhatsApp."
     ],
-    "Lorsque vous suivez un lien vers le site d'un partenaire (Aviasales, Kiwi.com, Klook, Compensair ou autres), les règles et la politique de confidentialité de ce partenaire s'appliquent dès cet instant. Les liens partenaires contiennent un identifiant d'affiliation permettant au partenaire de nous attribuer la visite ; votre adresse e-mail n'est pas transmise par ce biais. Nous pouvons divulguer des données si la loi l'exige."
+    "Lorsque vous suivez un lien vers le site d'un partenaire (Aviasales, Kiwi.com, Klook, Compensair ou autres), les règles et la politique de confidentialité de ce partenaire s'appliquent dès cet instant. Les liens partenaires contiennent un identifiant d'affiliation permettant au partenaire de nous attribuer la visite ; votre adresse e-mail n'est pas transmise par ce biais. Nous pouvons divulguer des données si la loi l'exige. L'étiquette anonyme de l'alerte dans un lien partenaire ne contient ni adresse e-mail ni numéro de téléphone."
    ],
    [
     "5. Cookies et stockage local",
@@ -48,7 +51,7 @@
    ],
    [
     "6. Durée de conservation",
-    "Les données d'une alerte sont conservées tant que la recherche est active. Après l'arrêt de la recherche ou après la date de départ, nous les supprimons dans un délai de 30 jours. Les journaux techniques sont conservés pendant la durée limitée nécessaire à la sécurité et au diagnostic."
+    "Les données d'une alerte sont conservées tant que la recherche est active. Après l'arrêt de la recherche ou après la date de départ, nous les supprimons dans un délai de 30 jours. Les journaux techniques sont conservés pendant la durée limitée nécessaire à la sécurité et au diagnostic. Le numéro WhatsApp est supprimé avec l'alerte ; les enregistrements de clics et les enregistrements anonymes de réservations (sans coordonnées) sont conservés pour les statistiques et le règlement avec les partenaires aussi longtemps que nécessaire."
    ],
    [
     "7. Vos droits",
@@ -95,7 +98,7 @@
    ],
    [
     "5. Liens partenaires",
-    "Les liens de réservation et autres liens des e-mails et du site (Aviasales, Kiwi.com, Klook, Compensair et autres) peuvent être des liens d'affiliation. Si vous achetez quelque chose par leur intermédiaire, nous pouvons recevoir une commission du partenaire. Pour vous, le prix ne change pas. Klook et Compensair sont des services indépendants : nous ne proposons ni visites, ni billets pour celles-ci, ni gestion de demandes d'indemnisation, et leurs propres conditions s'appliquent."
+    "Les liens de réservation et autres liens des e-mails et du site (Aviasales, Kiwi.com, Klook, Compensair et autres) peuvent être des liens d'affiliation. Si vous achetez quelque chose par leur intermédiaire, nous pouvons recevoir une commission du partenaire. Pour vous, le prix ne change pas. Klook et Compensair sont des services indépendants : nous ne proposons ni visites, ni billets pour celles-ci, ni gestion de demandes d'indemnisation, et leurs propres conditions s'appliquent. Les notifications WhatsApp sont facultatives et ne sont envoyées qu'au numéro que vous avez confirmé ; vous pouvez les arrêter à tout moment en répondant STOP. Les notifications par e-mail restent toujours actives pour chaque alerte."
    ],
    [
     "6. Règles d'utilisation",

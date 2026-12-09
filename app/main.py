@@ -1,27 +1,30 @@
+import json
 import re
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from functools import lru_cache
 from html import escape
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import httpx
 import redis
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
-from app import models
+from app import models, whatsapp
 from app.checker import check_alert
 from app.config import settings
 from app.database import get_db
 from app.i18n import DEFAULT_LANG, LANGS, RTL_LANGS, t
 from app.legal import pick_lang, render as render_legal
 from app.migrate import ensure_schema
-from app.schemas import AlertCreate, AlertOut
+from app.schemas import AlertCreate, AlertCreated, AlertOut
 
 STATIC_DIR = Path(__file__).parent / "static"
 PLACES_URL = "https://autocomplete.travelpayouts.com/places2"
@@ -154,10 +157,106 @@ def _rate_limit(request: Request) -> None:
         pass  # если Redis недоступен — не блокируем пользователей
 
 
-@app.post("/alerts", response_model=AlertOut, status_code=201)
+@app.get("/api/channels")
+def channels():
+    """Какие каналы уведомлений включены на сервере (форма скрывает недоступные)."""
+    return {"whatsapp": whatsapp.enabled()}
+
+
+@app.get("/api/whatsapp/status/{code}")
+def whatsapp_status(code: str, db: Session = Depends(get_db)):
+    """Сайт опрашивает этот адрес после создания алерта, пока пользователь не отправит сообщение в WhatsApp."""
+    alert = db.scalar(select(models.Alert).where(models.Alert.whatsapp_token == code))
+    return {"linked": bool(alert and alert.whatsapp_verified_at)}
+
+
+@app.get("/api/whatsapp/qr/{code}.svg", include_in_schema=False)
+def whatsapp_qr(code: str, db: Session = Depends(get_db)):
+    """QR-код ссылки wa.me, чтобы с компьютера можно было открыть WhatsApp на телефоне."""
+    alert = db.scalar(select(models.Alert).where(models.Alert.whatsapp_token == code))
+    svg = whatsapp.qr_svg(whatsapp.link(code, alert.lang)) if alert is not None and whatsapp.enabled() else None
+    if svg is None:
+        raise HTTPException(status_code=404, detail="not_found")
+    return Response(svg, media_type="image/svg+xml", headers={"Cache-Control": "private, max-age=3600"})
+
+
+@app.get("/whatsapp/webhook", include_in_schema=False)
+def whatsapp_verify(
+    mode: str | None = Query(default=None, alias="hub.mode"),
+    token: str | None = Query(default=None, alias="hub.verify_token"),
+    challenge: str | None = Query(default=None, alias="hub.challenge"),
+):
+    """Проверка адреса webhook при настройке в Meta."""
+    if mode == "subscribe" and whatsapp.enabled() and token == settings.whatsapp_verify_token and challenge:
+        return PlainTextResponse(challenge)
+    raise HTTPException(status_code=403, detail="forbidden")
+
+
+@app.post("/whatsapp/webhook", include_in_schema=False)
+async def whatsapp_webhook(request: Request, db: Session = Depends(get_db)):
+    raw = await request.body()
+    if not whatsapp.enabled() or not whatsapp.verify_signature(raw, request.headers.get("x-hub-signature-256")):
+        raise HTTPException(status_code=403, detail="forbidden")
+    try:
+        body = json.loads(raw)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="bad_json")
+    await run_in_threadpool(whatsapp.handle_payload, db, body)  # ошибки внутри логируются; Meta всегда получает 200
+    return {"ok": True}
+
+
+MOBILE_RE = re.compile(r"android|iphone|ipad|ipod|mobile", re.IGNORECASE)
+
+
+def _tag_marker(url: str, alert_id: int) -> str:
+    """marker=817713 -> marker=817713.a<id>: Travelpayouts вернёт метку (sub_id) в статистике бронирований."""
+    parts = urlsplit(url)
+    pairs = parse_qsl(parts.query, keep_blank_values=True)
+    out, tagged = [], False
+    for k, v in pairs:
+        if k == "marker" and v and "." not in v:
+            v, tagged = f"{v}.a{alert_id}", True
+        out.append((k, v))
+    return urlunsplit(parts._replace(query=urlencode(out))) if tagged else url
+
+
+@app.get("/go/{token}", include_in_schema=False)
+def go(token: str, request: Request, c: str | None = None, db: Session = Depends(get_db)):
+    """Ссылка «купить» из писем и WhatsApp: считает переход и ведёт на последнее найденное предложение.
+
+    Это обычный серверный редирект 302 со страницы нашего домена. Мы специально НЕ показываем промежуточную
+    страницу с кнопкой: нажатие на кнопку — это «жест пользователя», по которому iOS/Android охотно открывают
+    приложение Aviasales (universal link). Редирект без нажатия открывает сайт в браузере.
+    """
+    alert = db.scalar(select(models.Alert).where(models.Alert.unsubscribe_token == token))
+    url = None
+    if alert is not None:
+        url = db.scalar(
+            select(models.PriceCheck.deeplink).where(models.PriceCheck.alert_id == alert.id)
+            .order_by(models.PriceCheck.id.desc()).limit(1)
+        )
+    if not url or not url.startswith(("https://", "http://")):
+        return RedirectResponse("/", status_code=302)
+    try:
+        db.add(models.LinkClick(
+            alert_id=alert.id, channel=c if c in ("e", "w") else None,
+            is_mobile=bool(MOBILE_RE.search(request.headers.get("user-agent", ""))),
+        ))
+        db.commit()
+    except Exception:  # статистика не должна ломать переход
+        db.rollback()
+    return RedirectResponse(
+        _tag_marker(url, alert.id), status_code=302,
+        headers={"X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store"},
+    )
+
+
+@app.post("/alerts", response_model=AlertCreated, status_code=201)
 def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_db)):
     _rate_limit(request)
 
+    if data.notify_whatsapp and not whatsapp.enabled():
+        raise HTTPException(status_code=409, detail="wa_unavailable")
     if db.get(models.SuppressedEmail, data.email) is not None:
         raise HTTPException(status_code=409, detail="suppressed")
 
@@ -172,16 +271,23 @@ def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_
     values = data.model_dump(
         mode="json", exclude={"depart_date", "return_date", "consent", "email_confirmed"}
     )
+    wa_code = whatsapp.new_code() if data.notify_whatsapp else None
     alert = models.Alert(
         **values,
         depart_date=data.depart_date,
         return_date=data.return_date,
         consent_at=datetime.now(timezone.utc),
+        whatsapp_token=wa_code,
+        status="active",  # почта обязательна, поиск стартует сразу; WhatsApp подключится после подтверждения номера
     )
     db.add(alert)
     db.commit()
     db.refresh(alert)
-    return alert
+    out = AlertCreated.model_validate(alert)
+    if wa_code:
+        out.whatsapp_link = whatsapp.link(wa_code, alert.lang)
+        out.whatsapp_code = wa_code
+    return out
 
 
 # ---------- отписка ----------
@@ -252,7 +358,7 @@ def unsubscribe(token: str, scope: str = Query(default="one"), db: Session = Dep
     if scope == "all":
         db.execute(
             update(models.Alert)
-            .where(models.Alert.email == alert.email, models.Alert.status == "active")
+            .where(models.Alert.email == alert.email, models.Alert.status.in_(("active", "pending")))
             .values(status="stopped", closed_at=now)
         )
         db.execute(
@@ -262,7 +368,7 @@ def unsubscribe(token: str, scope: str = Query(default="one"), db: Session = Dep
         )
         title, text = t(lang, "page.d_all"), t(lang, "page.d_all_t")
     else:
-        if alert.status == "active":
+        if alert.status in ("active", "pending"):
             alert.status = "stopped"
             alert.closed_at = now
         title = t(lang, "page.d_one")

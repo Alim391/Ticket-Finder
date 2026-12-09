@@ -1,7 +1,7 @@
 {
  "meta": {
   "effective": "Gültig ab",
-  "date": "8. Dezember 2026",
+  "date": "9. Dezember 2026",
   "home": "Startseite",
   "lang": "Sprache",
   "terms": "Nutzungsbedingungen",
@@ -20,7 +20,9 @@
      "<strong>E-Mail-Adresse</strong>, die du im Formular angibst.",
      "<strong>Suchparameter</strong>: Städte oder Flughäfen, Reisedaten, Klasse, Reisende nach Kategorie, Wunschpreis, gewünschte Zahl der Zwischenstopps, Gepäckwunsch und Sprache der Oberfläche.",
      "<strong>Einwilligungsnachweis</strong>: der Zeitpunkt, zu dem du die Bedingungen akzeptiert hast.",
-     "<strong>Technische Daten</strong>: IP-Adresse, Zeitpunkt der Anfrage und Browserangaben, die beim Besuch der Website in den Server-Logs landen."
+     "<strong>Technische Daten</strong>: IP-Adresse, Zeitpunkt der Anfrage und Browserangaben, die beim Besuch der Website in den Server-Logs landen.",
+     "<strong>WhatsApp-Nummer</strong> (nur wenn du WhatsApp-Benachrichtigungen wählst): die eingegebene Nummer und die Nummer, die sie durch eine Nachricht an uns bestätigt.",
+     "<strong>Link-Klicks und Buchungen</strong>: Wenn du den „Kaufen“-Link aus einer Nachricht öffnest, erfassen wir den Klick (Zeit, Kanal, Desktop oder Mobilgerät) und hängen eine anonyme Alarm-Kennung an den Partnerlink. Wird über diesen Link gebucht, teilt uns die Statistik des Partners mit, dass eine Buchung erfolgte (Status, Betrag, Provision); sie enthält weder Namen noch Kontaktdaten der reisenden Person."
     ],
     "Wir erheben keine Bankkartendaten oder Passdaten und verkaufen keine Tickets. Namen und Dokumente der Reisenden brauchen wir nicht."
    ],
@@ -38,9 +40,10 @@
     [
      "<strong>Der E-Mail-Versanddienst (Brevo)</strong> erhält deine Adresse und den E-Mail-Text, um die Benachrichtigung zuzustellen.",
      "<strong>Der Hosting-Anbieter (Hetzner, Rechenzentrum in Finnland)</strong> speichert die Daten des Dienstes auf seinen Servern.",
-     "<strong>Aviasales / Travelpayouts</strong> liefern Preisdaten. Deine E-Mail-Adresse wird ihnen nicht übermittelt; Preisabfragen enthalten nur Route und Daten."
+     "<strong>Aviasales / Travelpayouts</strong> liefern Preisdaten. Deine E-Mail-Adresse wird ihnen nicht übermittelt; Preisabfragen enthalten nur Route und Daten.",
+     "<strong>Meta Platforms (WhatsApp Business Platform)</strong> liefert WhatsApp-Nachrichten aus und erhält deine Telefonnummer und den Nachrichtentext gemäß den eigenen Bedingungen und der Datenschutzrichtlinie von WhatsApp."
     ],
-    "Wenn du einem Link zur Website eines Partners folgst (Aviasales, Kiwi.com, Klook, Compensair oder andere), gelten ab diesem Moment die Regeln und die Datenschutzerklärung dieses Partners. Partnerlinks enthalten eine Affiliate-Kennung, damit der Partner den Besuch uns zuordnen kann; deine E-Mail-Adresse wird darüber nicht übermittelt. Wir können Daten offenlegen, wenn das Gesetz es verlangt."
+    "Wenn du einem Link zur Website eines Partners folgst (Aviasales, Kiwi.com, Klook, Compensair oder andere), gelten ab diesem Moment die Regeln und die Datenschutzerklärung dieses Partners. Partnerlinks enthalten eine Affiliate-Kennung, damit der Partner den Besuch uns zuordnen kann; deine E-Mail-Adresse wird darüber nicht übermittelt. Wir können Daten offenlegen, wenn das Gesetz es verlangt. Die anonyme Alarm-Kennung im Partnerlink enthält weder E-Mail-Adresse noch Telefonnummer."
    ],
    [
     "5. Cookies und lokaler Speicher",
@@ -48,7 +51,7 @@
    ],
    [
     "6. Wie lange wir Daten speichern",
-    "Die Daten eines Alarms werden gespeichert, solange die Suche aktiv ist. Nachdem du die Suche beendet hast oder das Abflugdatum verstrichen ist, löschen wir sie innerhalb von 30 Tagen. Technische Logs werden nur so lange aufbewahrt, wie es für Sicherheit und Diagnose nötig ist."
+    "Die Daten eines Alarms werden gespeichert, solange die Suche aktiv ist. Nachdem du die Suche beendet hast oder das Abflugdatum verstrichen ist, löschen wir sie innerhalb von 30 Tagen. Technische Logs werden nur so lange aufbewahrt, wie es für Sicherheit und Diagnose nötig ist. Die WhatsApp-Nummer wird zusammen mit dem Alarm gelöscht; Klick-Einträge und anonyme Buchungseinträge (ohne Kontaktdaten) werden für Statistik und Abrechnung mit Partnern so lange aufbewahrt, wie es dafür nötig ist."
    ],
    [
     "7. Deine Rechte",
@@ -95,7 +98,7 @@
    ],
    [
     "5. Partnerlinks",
-    "Buchungslinks und andere Links in E-Mails und auf der Website (Aviasales, Kiwi.com, Klook, Compensair und andere) können Partnerlinks sein. Wenn du darüber etwas kaufst, erhalten wir möglicherweise eine Provision vom Partner. Für dich ändert sich der Preis nicht. Klook und Compensair sind eigenständige Dienste: Wir bieten keine Touren an, verkaufen keine Tickets dafür und bearbeiten keine Entschädigungsansprüche; es gelten deren eigene Bedingungen."
+    "Buchungslinks und andere Links in E-Mails und auf der Website (Aviasales, Kiwi.com, Klook, Compensair und andere) können Partnerlinks sein. Wenn du darüber etwas kaufst, erhalten wir möglicherweise eine Provision vom Partner. Für dich ändert sich der Preis nicht. Klook und Compensair sind eigenständige Dienste: Wir bieten keine Touren an, verkaufen keine Tickets dafür und bearbeiten keine Entschädigungsansprüche; es gelten deren eigene Bedingungen. WhatsApp-Benachrichtigungen sind optional und gehen nur an die von dir bestätigte Nummer; du kannst sie jederzeit mit STOP beenden. E-Mail-Benachrichtigungen bleiben für jeden Alarm immer aktiv."
    ],
    [
     "6. Nutzungsregeln",

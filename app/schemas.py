@@ -33,9 +33,19 @@ class AlertCreate(BaseModel):
     infants: int = Field(default=0, ge=0, le=4)
     target_price_usd: float = Field(gt=0, le=50000)
     notify_freq: NotifyFreq = "24h"
+    notify_whatsapp: bool = False   # дополнительно слать в WhatsApp (после подтверждения номера)
+    whatsapp_phone: str | None = None  # номер с кодом страны; допускаются +, пробелы и дефисы
     lang: Lang = "en"
     consent: bool = False           # согласие с условиями и политикой
     email_confirmed: bool = False   # «подтверждаю, что email указан верно»
+
+    @field_validator("whatsapp_phone")
+    @classmethod
+    def digits_only(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        digits = "".join(ch for ch in v if ch.isdigit())
+        return digits or None
 
     @field_validator("email")
     @classmethod
@@ -69,6 +79,13 @@ class AlertCreate(BaseModel):
             raise ValueError("infants_gt_adults")
         if self.cabin_class == CabinClass.premium_economy:
             raise ValueError("comfort_unavailable")
+        if self.notify_whatsapp:
+            if not self.whatsapp_phone:
+                raise ValueError("need_phone")
+            if not (8 <= len(self.whatsapp_phone) <= 15):
+                raise ValueError("bad_phone")
+        else:
+            self.whatsapp_phone = None
         if not self.consent:
             raise ValueError("need_consent")
         if not self.email_confirmed:
@@ -94,6 +111,15 @@ class AlertOut(BaseModel):
     infants: int
     target_price_usd: float
     notify_freq: str
+    notify_email: bool
+    notify_whatsapp: bool
     lang: str
     status: str
     created_at: datetime
+
+
+class AlertCreated(AlertOut):
+    """Ответ на создание алерта: если выбран WhatsApp, сюда кладём ссылку wa.me и код привязки."""
+
+    whatsapp_link: str | None = None
+    whatsapp_code: str | None = None  # по нему сайт спрашивает, привязан ли уже WhatsApp

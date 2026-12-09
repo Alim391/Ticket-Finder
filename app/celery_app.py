@@ -21,6 +21,10 @@ celery_app.conf.beat_schedule = {
         "task": "app.tasks.cleanup_old_data",
         "schedule": crontab(hour=3, minute=15),
     },
+    "sync-bookings": {
+        "task": "app.tasks.sync_bookings",
+        "schedule": 1800,  # раз в 30 минут: бронирования из статистики Travelpayouts
+    },
 }
 
 

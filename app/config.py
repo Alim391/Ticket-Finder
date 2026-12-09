@@ -31,8 +31,23 @@ class Settings(BaseSettings):
     travelpayouts_marker: str = ""
     aviasales_market: str = ""   # пусто = Aviasales выберет сам
 
+    # Синхронизация бронирований из статистики Travelpayouts (Aviasales = campaign 100)
+    bookings_campaign_id: int = 100
+    bookings_lookback_days: int = 45          # за сколько дней назад запрашивать действия при каждой синхронизации
+
     # Kiwi.com Tequila API. Пусто = провайдер выключен (ключ выдаёт Kiwi/Travelpayouts после одобрения)
     kiwi_api_key: str = ""
+
+    # WhatsApp Business Platform (Cloud API). Пусто = канал выключен и скрыт в форме. См. WHATSAPP_SETUP.md
+    whatsapp_token: str = ""                  # постоянный токен доступа (System User) из Meta
+    whatsapp_phone_number_id: str = ""        # ID номера из WhatsApp Manager (не сам номер)
+    whatsapp_business_account_id: str = ""    # ID аккаунта WhatsApp Business (WABA): нужен только для создания шаблонов
+    whatsapp_business_number: str = ""        # номер бизнеса цифрами с кодом страны (для ссылки wa.me), например 60123456789
+    whatsapp_app_secret: str = ""             # секрет приложения Meta: проверка подписи webhook
+    whatsapp_verify_token: str = ""           # любая строка; её же вводите в настройках webhook в Meta
+    whatsapp_api_version: str = "v23.0"       # версия Graph API; при необходимости обновите
+    whatsapp_template: str = "price_alert"    # имя шаблона уведомления
+    whatsapp_daily_cap: int = 6               # не больше стольких сообщений в сутки на один алерт (0 = без ограничения)
 
     # Партнёрские ссылки для блока «Полезно в поездке» в письмах. Пустая строка = не показывать.
     klook_url: str = "https://klook.tpx.gr/877lanX9"

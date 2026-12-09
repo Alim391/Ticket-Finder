@@ -1,7 +1,7 @@
 {
  "meta": {
   "effective": "Yürürlük tarihi",
-  "date": "8 Aralık 2026",
+  "date": "9 Aralık 2026",
   "home": "Ana sayfa",
   "lang": "Dil",
   "terms": "Kullanım Koşulları",
@@ -20,7 +20,9 @@
      "Formda girdiğiniz <strong>e-posta adresi</strong>.",
      "<strong>Arama parametreleri</strong>: şehirler veya havalimanları, seyahat tarihleri, sınıf, kategoriye göre yolcular, hedef fiyat, tercih edilen aktarma sayısı ve bagaj tercihi, arayüz dili.",
      "<strong>Onay kaydı</strong>: koşulları kabul ettiğiniz an.",
-     "<strong>Teknik veriler</strong>: siteyi ziyaret ettiğinizde sunucu günlüklerine düşen IP adresi, istek zamanı ve tarayıcı bilgileri."
+     "<strong>Teknik veriler</strong>: siteyi ziyaret ettiğinizde sunucu günlüklerine düşen IP adresi, istek zamanı ve tarayıcı bilgileri.",
+     "<strong>WhatsApp numarası</strong> (yalnızca WhatsApp bildirimlerini seçerseniz): girdiğiniz numara ve bize mesaj göndererek onu doğrulayan numara.",
+     "<strong>Bağlantı tıklamaları ve rezervasyonlar</strong>: bir mesajdaki «satın al» bağlantısını açtığınızda tıklamayı (zaman, kanal, bilgisayar veya mobil) kaydeder ve iş ortağı bağlantısına anonim bir uyarı etiketi ekleriz. Bu bağlantı üzerinden rezervasyon yapılırsa iş ortağının istatistikleri bize rezervasyon yapıldığını bildirir (durum, tutar, komisyon); yolcunun adı veya iletişim bilgisi içermez."
     ],
     "Banka kartı veya pasaport bilgilerini toplamıyoruz ve bilet satmıyoruz. Yolcuların adlarına veya belgelerine ihtiyacımız yok."
    ],
@@ -38,9 +40,10 @@
     [
      "<strong>E-posta gönderim hizmeti (Brevo)</strong> bildirimi iletmek için adresinizi ve e-postanın metnini alır.",
      "<strong>Barındırma sağlayıcısı (Hetzner, Finlandiya'daki veri merkezi)</strong> Hizmetin verilerini kendi sunucularında saklar.",
-     "<strong>Aviasales / Travelpayouts</strong> fiyat verilerini sağlar. E-posta adresiniz onlara iletilmez; fiyat istekleri yalnızca rota ve tarihleri içerir."
+     "<strong>Aviasales / Travelpayouts</strong> fiyat verilerini sağlar. E-posta adresiniz onlara iletilmez; fiyat istekleri yalnızca rota ve tarihleri içerir.",
+     "<strong>Meta Platforms (WhatsApp Business Platform)</strong> WhatsApp mesajlarını iletir ve WhatsApp'ın kendi koşulları ve gizlilik politikası uyarınca telefon numaranızı ve mesaj metnini alır."
     ],
-    "Bir ortağın sitesine giden bağlantıyı (Aviasales, Kiwi.com, Klook, Compensair veya diğerleri) izlediğinizde, o andan itibaren o ortağın kendi kuralları ve gizlilik politikası geçerlidir. Ortak bağlantıları, ortağın ziyareti bize atfedebilmesi için bir ortaklık tanımlayıcısı içerir; e-posta adresiniz bunlar aracılığıyla iletilmez. Kanunen gerekiyorsa verileri ifşa edebiliriz."
+    "Bir ortağın sitesine giden bağlantıyı (Aviasales, Kiwi.com, Klook, Compensair veya diğerleri) izlediğinizde, o andan itibaren o ortağın kendi kuralları ve gizlilik politikası geçerlidir. Ortak bağlantıları, ortağın ziyareti bize atfedebilmesi için bir ortaklık tanımlayıcısı içerir; e-posta adresiniz bunlar aracılığıyla iletilmez. Kanunen gerekiyorsa verileri ifşa edebiliriz. İş ortağı bağlantısındaki anonim uyarı etiketi e-posta adresi veya telefon numarası içermez."
    ],
    [
     "5. Çerezler ve yerel depolama",
@@ -48,7 +51,7 @@
    ],
    [
     "6. Verileri ne kadar süre saklıyoruz",
-    "Uyarı verileri, arama etkin olduğu sürece saklanır. Aramayı durdurduktan veya kalkış tarihi geçtikten sonra 30 gün içinde sileriz. Teknik günlükler, güvenlik ve tanılama için gereken sınırlı süre boyunca saklanır."
+    "Uyarı verileri, arama etkin olduğu sürece saklanır. Aramayı durdurduktan veya kalkış tarihi geçtikten sonra 30 gün içinde sileriz. Teknik günlükler, güvenlik ve tanılama için gereken sınırlı süre boyunca saklanır. WhatsApp numarası uyarıyla birlikte silinir; tıklama kayıtları ve anonim rezervasyon kayıtları (iletişim bilgisi olmadan) istatistik ve iş ortaklarıyla mutabakat için gereken süre boyunca saklanır."
    ],
    [
     "7. Haklarınız",
@@ -95,7 +98,7 @@
    ],
    [
     "5. Ortak bağlantıları",
-    "E-postalardaki ve sitedeki satın alma bağlantıları ve diğer bağlantılar (Aviasales, Kiwi.com, Klook, Compensair ve diğerleri) ortaklık bağlantıları olabilir. Bunlar üzerinden bir şey satın alırsanız ortaktan komisyon alabiliriz. Sizin için fiyat değişmez. Klook ve Compensair bağımsız hizmetlerdir: biz tur hizmeti sunmuyoruz, bunlar için bilet satmıyoruz ve tazminat taleplerini yürütmüyoruz; kendi koşulları geçerlidir."
+    "E-postalardaki ve sitedeki satın alma bağlantıları ve diğer bağlantılar (Aviasales, Kiwi.com, Klook, Compensair ve diğerleri) ortaklık bağlantıları olabilir. Bunlar üzerinden bir şey satın alırsanız ortaktan komisyon alabiliriz. Sizin için fiyat değişmez. Klook ve Compensair bağımsız hizmetlerdir: biz tur hizmeti sunmuyoruz, bunlar için bilet satmıyoruz ve tazminat taleplerini yürütmüyoruz; kendi koşulları geçerlidir. WhatsApp bildirimleri isteğe bağlıdır ve yalnızca onayladığınız numaraya gönderilir; STOP yanıtlayarak istediğiniz zaman durdurabilirsiniz. E-posta bildirimleri her uyarı için her zaman açık kalır."
    ],
    [
     "6. Kullanım kuralları",

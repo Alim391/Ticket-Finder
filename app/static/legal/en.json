@@ -1,7 +1,7 @@
 {
  "meta": {
   "effective": "Effective date",
-  "date": "8 December 2026",
+  "date": "9 December 2026",
   "home": "Home",
   "lang": "Language",
   "terms": "Terms of Use",
@@ -20,7 +20,9 @@
      "<strong>Email address</strong> you enter in the form.",
      "<strong>Search parameters</strong>: cities or airports, travel dates, class, passengers by category, target price, preferred number of stops and baggage, and the interface language.",
      "<strong>Consent record</strong>: the time you accepted the terms.",
-     "<strong>Technical data</strong>: IP address, request time and browser details that end up in server logs when you visit the site."
+     "<strong>Technical data</strong>: IP address, request time and browser details that end up in server logs when you visit the site.",
+     "<strong>WhatsApp number</strong> (only if you choose WhatsApp notifications): the number you enter and the number that confirms it by sending us a message.",
+     "<strong>Link clicks and bookings</strong>: when you open the “buy” link from a message, we record that the click happened (time, channel, desktop or mobile) and attach an anonymous alert tag to the partner link. If a booking is made through that link, the partner's statistics tell us that a booking was made (state, amount, commission); they contain no name or contact details of the traveller."
     ],
     "We do not collect bank card details or passport data, and we do not sell tickets. We do not need passengers' names or documents."
    ],
@@ -38,9 +40,10 @@
     [
      "<strong>Email delivery service (Brevo)</strong> receives your address and the email text in order to deliver the notification.",
      "<strong>Hosting provider (Hetzner, data center in Finland)</strong> stores the Service's data on its servers.",
-     "<strong>Aviasales / Travelpayouts</strong> provide price data. Your email address is not passed to them; price requests contain only the route and dates."
+     "<strong>Aviasales / Travelpayouts</strong> provide price data. Your email address is not passed to them; price requests contain only the route and dates.",
+     "<strong>Meta Platforms (WhatsApp Business Platform)</strong> delivers WhatsApp messages and receives your phone number and the message text, under WhatsApp's own terms and privacy policy."
     ],
-    "When you follow a link to a partner's website (Aviasales, Kiwi.com, Klook, Compensair or others), that partner's own rules and privacy policy apply from that moment. Partner links carry an affiliate identifier so that the partner can attribute the visit to us; your email address is not passed through them. We may disclose data if the law requires it."
+    "When you follow a link to a partner's website (Aviasales, Kiwi.com, Klook, Compensair or others), that partner's own rules and privacy policy apply from that moment. Partner links carry an affiliate identifier so that the partner can attribute the visit to us; your email address is not passed through them. The anonymous alert tag in a partner link contains no email address and no phone number. We may disclose data if the law requires it."
    ],
    [
     "5. Cookies and local storage",
@@ -48,7 +51,7 @@
    ],
    [
     "6. How long we keep data",
-    "Alert data is kept while the search is active. After you stop the search or after the departure date passes, we delete it within 30 days. Technical logs are kept for a limited time needed for security and diagnostics."
+    "Alert data is kept while the search is active. After you stop the search or after the departure date passes, we delete it within 30 days. Technical logs are kept for a limited time needed for security and diagnostics. The WhatsApp number is deleted together with the alert; click records and anonymous booking records (without any contact details) are kept for statistics and settlement with partners for as long as needed for that purpose."
    ],
    [
     "7. Your rights",
@@ -95,7 +98,7 @@
    ],
    [
     "5. Partner links",
-    "Booking links and other links in emails and on the site (Aviasales, Kiwi.com, Klook, Compensair and others) may be affiliate links. If you buy something through them, we may receive a commission from the partner. The price for you does not change. Klook and Compensair are independent services: we do not provide tours, tickets or compensation claims, and their own terms apply."
+    "Booking links and other links in emails and on the site (Aviasales, Kiwi.com, Klook, Compensair and others) may be affiliate links. If you buy something through them, we may receive a commission from the partner. The price for you does not change. Klook and Compensair are independent services: we do not provide tours, tickets or compensation claims, and their own terms apply. WhatsApp notifications are optional and are sent only to the number you confirmed; you can stop them at any time by replying STOP. Email notifications always remain on for every alert."
    ],
    [
     "6. Rules of use",
