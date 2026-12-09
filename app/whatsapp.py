@@ -157,6 +157,17 @@ def _buttons(to: str, body: str, buttons: list[tuple[str, str]]) -> None:
     }})
 
 
+def _cta(to: str, body: str, button: str, url: str, footer: str | None = None) -> None:
+    """Обычное сообщение с одной кнопкой-ссылкой: адрес скрыт под текстом кнопки (название ≤ 20 символов)."""
+    interactive = {
+        "type": "cta_url", "body": {"text": body},
+        "action": {"name": "cta_url", "parameters": {"display_text": button, "url": url}},
+    }
+    if footer:
+        interactive["footer"] = {"text": footer}
+    _post({"to": to, "type": "interactive", "interactive": interactive})
+
+
 def _safe(fn, *args) -> None:
     """Ответы пользователю в обработчиках: ошибка отправки не должна ронять webhook."""
     try:
@@ -210,10 +221,10 @@ def _check_cap(alert: Alert) -> None:
 
 
 def _send_free(alert: Alert, offer: Offer) -> None:
-    """Внутри окна 24 ч: обычное сообщение со ссылкой и кнопками «остановить»."""
+    """Внутри окна 24 ч: сообщение с кнопкой «Посмотреть билет» (ссылка скрыта); остановка — ответом СТОП."""
     tpl = _tpl(alert.lang)
-    body = fill(tpl["body"], _values(alert, offer)) + f"\n\n{t(alert.lang, 'mail.cta')}: {_go_url(alert)}"
-    _buttons(alert.whatsapp_to, body, _stop_buttons(alert))
+    body = fill(tpl["body"], _values(alert, offer))
+    _cta(alert.whatsapp_to, body, tpl["cta"], _go_url(alert), tpl["footer"])
 
 
 def _send_template(alert: Alert, offer: Offer) -> None:
