@@ -22,6 +22,7 @@ STATEMENTS = [
     "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS closed_at TIMESTAMPTZ",
     "ALTER TABLE price_checks ADD COLUMN IF NOT EXISTS depart_date DATE",
     "ALTER TABLE price_checks ADD COLUMN IF NOT EXISTS return_date DATE",
+    "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS notify_freq VARCHAR(10) NOT NULL DEFAULT '24h'",
     "UPDATE alerts SET status = 'stopped' WHERE status = 'triggered'",
     "UPDATE alerts SET closed_at = now() WHERE status IN ('stopped', 'expired') AND closed_at IS NULL",
 ]

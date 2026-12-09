@@ -138,5 +138,11 @@
  "mail.comp_cta": "Vérifier l'indemnisation de votre vol avec Compensair",
  "mail.comp_d": "Si un vol est retardé ou annulé, vous pouvez avoir droit à une indemnisation.",
  "mail.aff": "Liens partenaires : nous pouvons toucher une commission, le prix reste le même pour vous.",
- "mail.source": "Trouvé sur"
+ "mail.source": "Trouvé sur",
+ "ui.freq": "À quelle fréquence souhaitez-vous recevoir des e-mails ?",
+ "ui.freq_hint": "Nous vous écrivons uniquement tant que le prix est égal ou inférieur à votre cible, qu'il monte ou qu'il baisse.",
+ "ui.fr_change": "À chaque changement de prix",
+ "ui.fr_1h": "Toutes les heures",
+ "ui.fr_3h": "Toutes les 3 heures",
+ "ui.fr_24h": "Une fois par jour"
 }

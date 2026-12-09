@@ -138,5 +138,11 @@
  "mail.comp_cta": "Consulta la compensación por tu vuelo en Compensair",
  "mail.comp_d": "Si un vuelo se retrasa o se cancela, puede que tengas derecho a una compensación.",
  "mail.aff": "Enlaces de socios: podemos recibir una comisión; tu precio no cambia.",
- "mail.source": "Encontrado en"
+ "mail.source": "Encontrado en",
+ "ui.freq": "¿Con qué frecuencia quieres recibir correos?",
+ "ui.freq_hint": "Te escribimos solo mientras el precio sea igual o inferior al objetivo, suba o baje.",
+ "ui.fr_change": "Cada vez que cambie el precio",
+ "ui.fr_1h": "Cada hora",
+ "ui.fr_3h": "Cada 3 horas",
+ "ui.fr_24h": "Una vez al día"
 }

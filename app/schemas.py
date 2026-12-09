@@ -6,6 +6,8 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, mo
 
 Lang = Literal["en", "ru", "es", "de", "fr", "pt", "tr", "ar", "zh", "ms"]
 Baggage = Literal["any", "with", "without"]
+# change = при каждом изменении цены, 1h/3h/24h = не чаще, чем раз в час / 3 часа / сутки (пока цена не выше целевой)
+NotifyFreq = Literal["change", "1h", "3h", "24h"]
 
 
 class CabinClass(str, Enum):
@@ -30,6 +32,7 @@ class AlertCreate(BaseModel):
     children: int = Field(default=0, ge=0, le=8)
     infants: int = Field(default=0, ge=0, le=4)
     target_price_usd: float = Field(gt=0, le=50000)
+    notify_freq: NotifyFreq = "24h"
     lang: Lang = "en"
     consent: bool = False           # согласие с условиями и политикой
     email_confirmed: bool = False   # «подтверждаю, что email указан верно»
@@ -90,6 +93,7 @@ class AlertOut(BaseModel):
     children: int
     infants: int
     target_price_usd: float
+    notify_freq: str
     lang: str
     status: str
     created_at: datetime

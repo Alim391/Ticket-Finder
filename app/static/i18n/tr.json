@@ -138,5 +138,11 @@
  "mail.comp_cta": "Uçuş tazminatını Compensair ile kontrol edin",
  "mail.comp_d": "Uçuşunuz rötar yaptıysa veya iptal edildiyse tazminat hakkınız olabilir.",
  "mail.aff": "Ortak bağlantılar: komisyon kazanabiliriz, sizin için fiyat değişmez.",
- "mail.source": "Bulunduğu site"
+ "mail.source": "Bulunduğu site",
+ "ui.freq": "Size ne sıklıkla e-posta gönderelim?",
+ "ui.freq_hint": "Fiyat artsa da düşse de yalnızca hedef fiyatınıza eşit veya altında olduğu sürece e-posta göndeririz.",
+ "ui.fr_change": "Fiyat her değiştiğinde",
+ "ui.fr_1h": "Her saat",
+ "ui.fr_3h": "Her 3 saatte bir",
+ "ui.fr_24h": "Günde bir kez"
 }

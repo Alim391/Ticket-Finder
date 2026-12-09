@@ -138,5 +138,11 @@
  "mail.comp_cta": "Check flight compensation with Compensair",
  "mail.comp_d": "If a flight is delayed or cancelled, you may be entitled to compensation.",
  "mail.aff": "Partner links: we may earn a commission, your price stays the same.",
- "mail.source": "Found on"
+ "mail.source": "Found on",
+ "ui.freq": "How often should we email you?",
+ "ui.freq_hint": "We email you only while the price is at or below your target, whether it goes up or down.",
+ "ui.fr_change": "Every time the price changes",
+ "ui.fr_1h": "Every hour",
+ "ui.fr_3h": "Every 3 hours",
+ "ui.fr_24h": "Once a day"
 }

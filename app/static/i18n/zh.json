@@ -138,5 +138,11 @@
  "mail.comp_cta": "通过 Compensair 查询航班赔偿",
  "mail.comp_d": "如果航班延误或取消，您可能有权获得赔偿。",
  "mail.aff": "合作链接：我们可能获得佣金，您支付的价格不变。",
- "mail.source": "来源"
+ "mail.source": "来源",
+ "ui.freq": "您希望多久收到一次邮件？",
+ "ui.freq_hint": "只要价格不高于您的目标价，无论上涨还是下跌，我们都会发邮件。",
+ "ui.fr_change": "价格每次变动时",
+ "ui.fr_1h": "每小时",
+ "ui.fr_3h": "每 3 小时",
+ "ui.fr_24h": "每天一次"
 }

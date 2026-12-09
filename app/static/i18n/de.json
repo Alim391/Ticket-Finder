@@ -138,5 +138,11 @@
  "mail.comp_cta": "Fluggastentschädigung bei Compensair prüfen",
  "mail.comp_d": "Bei Verspätung oder Annullierung eines Flugs steht dir möglicherweise eine Entschädigung zu.",
  "mail.aff": "Partnerlinks: Wir erhalten eventuell eine Provision, für dich bleibt der Preis gleich.",
- "mail.source": "Gefunden bei"
+ "mail.source": "Gefunden bei",
+ "ui.freq": "Wie oft sollen wir dir schreiben?",
+ "ui.freq_hint": "Wir schreiben dir nur, solange der Preis auf oder unter deinem Wunschpreis liegt, egal ob er steigt oder fällt.",
+ "ui.fr_change": "Bei jeder Preisänderung",
+ "ui.fr_1h": "Jede Stunde",
+ "ui.fr_3h": "Alle 3 Stunden",
+ "ui.fr_24h": "Einmal am Tag"
 }

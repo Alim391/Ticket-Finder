@@ -31,6 +31,8 @@ class Alert(Base):
     infants: Mapped[int] = mapped_column(Integer, default=0)   # до 2 лет
 
     target_price_usd: Mapped[float] = mapped_column(Numeric(10, 2))
+    # как часто слать письма, пока цена не выше целевой: change / 1h / 3h / 24h
+    notify_freq: Mapped[str] = mapped_column(String(10), default="24h")
 
     lang: Mapped[str] = mapped_column(String(5), default="en")  # язык писем и страниц
     status: Mapped[str] = mapped_column(String(20), default="active")  # active / stopped / expired

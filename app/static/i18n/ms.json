@@ -138,5 +138,11 @@
  "mail.comp_cta": "Semak pampasan penerbangan dengan Compensair",
  "mail.comp_d": "Jika penerbangan dilewatkan atau dibatalkan, anda mungkin berhak mendapat pampasan.",
  "mail.aff": "Pautan rakan kongsi: kami mungkin menerima komisen, harga untuk anda tidak berubah.",
- "mail.source": "Ditemui di"
+ "mail.source": "Ditemui di",
+ "ui.freq": "Berapa kerap anda mahu menerima e-mel?",
+ "ui.freq_hint": "Kami hanya menghantar e-mel selagi harga sama atau lebih rendah daripada sasaran anda, sama ada ia naik atau turun.",
+ "ui.fr_change": "Setiap kali harga berubah",
+ "ui.fr_1h": "Setiap jam",
+ "ui.fr_3h": "Setiap 3 jam",
+ "ui.fr_24h": "Sekali sehari"
 }

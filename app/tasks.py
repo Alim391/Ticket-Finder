@@ -15,6 +15,9 @@ from app.providers.base import Offer
 
 log = logging.getLogger(__name__)
 
+# Интервалы для режимов «раз в час / 3 часа / сутки»
+FREQ_INTERVALS = {"1h": timedelta(hours=1), "3h": timedelta(hours=3), "24h": timedelta(hours=24)}
+
 # Если процесс упадёт, блокировка сама снимется через это время
 LOCK_TTL = max(900, settings.check_interval_seconds * 3)
 
@@ -33,35 +36,39 @@ def _expire_old(db) -> None:
     db.commit()
 
 
+def _due(freq: str, price: Decimal, now: datetime):
+    """SQL-условие «пора отправить письмо» для выбранной пользователем частоты.
+
+    Письма уходят только пока цена не выше целевой (это проверяет вызывающий код), и цена
+    может как падать, так и расти — главное, что она остаётся не выше цели.
+    """
+    never = Alert.last_notified_at.is_(None)
+    if freq == "change":
+        # при каждом изменении цены, но не чаще, чем раз в min_email_gap_minutes
+        gap = timedelta(minutes=settings.min_email_gap_minutes)
+        changed = or_(Alert.last_notified_price.is_(None), Alert.last_notified_price != price)
+        return or_(never, and_(changed, Alert.last_notified_at <= now - gap))
+    interval = FREQ_INTERVALS.get(freq, FREQ_INTERVALS["24h"])
+    # небольшой допуск, чтобы шаг проверок (5 минут) не растягивал интервал
+    tolerance = timedelta(seconds=settings.check_interval_seconds // 2)
+    return or_(never, Alert.last_notified_at <= now - interval + tolerance)
+
+
 def _notify_once(db, alert: Alert, best: Offer) -> bool:
-    """Отправить письмо не более одного раза на данную цену.
+    """Отправить письмо не чаще, чем разрешает выбранная частота.
 
     Сначала атомарно «занимаем» право на отправку одним UPDATE: он сработает, только если алерт
-    всё ещё активен и цена упала ниже последней уведомлённой минимум на min_price_drop_usd.
-    Если параллельно пришла другая проверка или пользователь успел отписаться — UPDATE не затронет
-    ни одной строки, и письма не будет.
+    всё ещё активен и по частоте пора писать. Если параллельно пришла другая проверка или
+    пользователь успел отписаться — UPDATE не затронет ни одной строки, и письма не будет.
     """
     price = Decimal(str(round(best.price_usd, 2)))
-    min_drop = Decimal(str(settings.min_price_drop_usd))
+    now = _now()
     prev_price, prev_at = alert.last_notified_price, alert.last_notified_at
-    cooldown_edge = _now() - timedelta(hours=settings.renotify_cooldown_hours)
 
     claim = db.execute(
         update(Alert)
-        .where(
-            Alert.id == alert.id,
-            Alert.status == "active",
-            or_(
-                # первое письмо, либо повторное после «перевооружения» (цена вылезала выше цели) — но не чаще кулдауна
-                and_(
-                    Alert.last_notified_price.is_(None),
-                    or_(Alert.last_notified_at.is_(None), Alert.last_notified_at <= cooldown_edge),
-                ),
-                # цена упала ещё ниже последней, о которой мы писали
-                Alert.last_notified_price >= price + min_drop,
-            ),
-        )
-        .values(last_notified_price=price, last_notified_at=_now())
+        .where(Alert.id == alert.id, Alert.status == "active", _due(alert.notify_freq, price, now))
+        .values(last_notified_price=price, last_notified_at=now)
         .execution_options(synchronize_session=False)  # состояние обновим ниже через db.refresh
     )
     db.commit()
@@ -100,8 +107,8 @@ def _process(alert_id: int) -> None:
         if best and matched:
             _notify_once(db, alert, best)
         elif best and alert.last_notified_price is not None:
-            # Цена снова выше цели: «перевооружаем» оповещение, чтобы следующее снижение до цели
-            # снова привело к письму (раньше нужно было опуститься ниже прошлой уведомлённой цены).
+            # Цена вышла выше цели: забываем прошлую цену, чтобы возвращение к цели в режиме
+            # «при каждом изменении» снова привело к письму, даже если цена та же, что в прошлом письме.
             # Если данных нет вовсе (best is None), состояние не трогаем: пропуск кэша — не повод слать повторы.
             db.execute(update(Alert).where(Alert.id == alert.id).values(last_notified_price=None))
             db.commit()

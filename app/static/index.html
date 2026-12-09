@@ -292,6 +292,14 @@ html[dir=rtl] .list li{direction:rtl}
       </div>
     </div>
 
+    <div class="row">
+      <div class="field">
+        <label for="notify_freq" data-i="ui.freq">How often should we email you?</label>
+        <select id="notify_freq"></select>
+        <div class="hint" data-i="ui.freq_hint">We email you only while the price is at or below your target, whether it goes up or down.</div>
+      </div>
+    </div>
+
     <label class="consent">
       <input type="checkbox" id="consent">
       <span data-ih="ui.consent">I accept the <a href="/terms" target="_blank">Terms of Use</a> and <a href="/privacy" target="_blank">Privacy Policy</a> and agree to receive notifications about this search at the address above.</span>
@@ -400,6 +408,11 @@ function buildSelects(){
     {value: "", label: tr("ui.s_any")}, {value: "0", label: tr("ui.s_0")},
     {value: "1", label: tr("ui.s_1")}, {value: "2", label: tr("ui.s_2")},
   ]);
+  fillSelect($("notify_freq"), [
+    {value: "change", label: tr("ui.fr_change")}, {value: "1h", label: tr("ui.fr_1h")},
+    {value: "3h", label: tr("ui.fr_3h")}, {value: "24h", label: tr("ui.fr_24h")},
+  ]);
+  if (!$("notify_freq").dataset.init) { $("notify_freq").value = "24h"; $("notify_freq").dataset.init = "1"; }
   fillSelect($("baggage"), [
     {value: "any", label: tr("ui.b_any")}, {value: "with", label: tr("ui.b_with")}, {value: "without", label: tr("ui.b_without")},
   ]);
@@ -599,6 +612,7 @@ $("form").addEventListener("submit", async e => {
     children: Number($("children").textContent),
     infants: Number($("infants").textContent),
     target_price_usd: price,
+    notify_freq: $("notify_freq").value,
     lang: LANG,
     consent: true,
     email_confirmed: true

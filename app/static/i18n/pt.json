@@ -138,5 +138,11 @@
  "mail.comp_cta": "Verifique a indemnização do voo na Compensair",
  "mail.comp_d": "Se um voo for atrasado ou cancelado, pode ter direito a indemnização.",
  "mail.aff": "Links de parceiros: podemos receber uma comissão; o preço para si não muda.",
- "mail.source": "Encontrado em"
+ "mail.source": "Encontrado em",
+ "ui.freq": "Com que frequência quer receber e-mails?",
+ "ui.freq_hint": "Só lhe escrevemos enquanto o preço estiver igual ou abaixo do seu objetivo, quer suba quer desça.",
+ "ui.fr_change": "Sempre que o preço mudar",
+ "ui.fr_1h": "De hora a hora",
+ "ui.fr_3h": "De 3 em 3 horas",
+ "ui.fr_24h": "Uma vez por dia"
 }
