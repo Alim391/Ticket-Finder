@@ -190,10 +190,50 @@ def send_alert_email(alert: Alert, offer: Offer) -> None:
     msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
+    _send(msg)
 
+
+def _send(msg: EmailMessage) -> None:
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=30) as smtp:
         if settings.smtp_starttls:
             smtp.starttls()
         if settings.smtp_user:
             smtp.login(settings.smtp_user, settings.smtp_password)
         smtp.send_message(msg)
+
+
+def render_code_email(alert: Alert, code: str) -> tuple[str, str, str]:
+    """Письмо с кодом подтверждения адреса. Возвращает (тема, text, html)."""
+    lang = alert.lang
+    route = f"{alert.origin} → {alert.destination}"
+    ttl = settings.email_code_ttl_minutes
+    subject = t(lang, "mail.code_subject", code=code)
+    intro = t(lang, "mail.code_text", route=route)
+    note = t(lang, "mail.code_ttl", minutes=ttl)
+    text = "\n".join([intro, "", code, "", note])
+    direction = "rtl" if lang in RTL_LANGS else "ltr"
+    font = "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+    html = f"""<!DOCTYPE html>
+<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(subject)}</title></head>
+<body style="margin:0;padding:0;background:#f4f6fb;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f6fb;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="480" cellspacing="0" cellpadding="0" style="width:100%;max-width:480px;background:#ffffff;border-radius:20px;">
+<tr><td style="padding:28px 26px;font-family:{font};color:#0f172a;text-align:center;">
+<p style="margin:0 0 6px;font-size:18px;font-weight:700;">Ticket Finder <span style="color:#f59e0b;">24</span></p>
+<p style="margin:0 0 18px;color:#64748b;font-size:14px;line-height:1.5;">{escape(intro)}</p>
+<p style="margin:0 0 18px;font-size:36px;font-weight:800;letter-spacing:8px;color:#2563eb;" dir="ltr">{escape(code)}</p>
+<p style="margin:0;color:#94a3b8;font-size:12px;line-height:1.5;">{escape(note)}</p>
+</td></tr></table></td></tr></table></body></html>"""
+    return subject, text, html
+
+
+def send_code_email(alert: Alert, code: str) -> None:
+    subject, text, html = render_code_email(alert, code)
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = settings.mail_from
+    msg["To"] = alert.email
+    msg.set_content(text)
+    msg.add_alternative(html, subtype="html")
+    _send(msg)

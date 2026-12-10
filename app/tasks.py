@@ -5,7 +5,7 @@ from decimal import Decimal
 import redis
 from sqlalchemy import and_, delete, or_, select, update
 
-from app import whatsapp
+from app import verify, whatsapp
 from app.celery_app import celery_app
 from app.checker import check_alert
 from app.config import settings
@@ -44,7 +44,7 @@ def _deliver(db, alert: Alert, best: Offer) -> int:
     и повторит на следующей проверке. Если часть каналов сработала — дублей не делаем.
     """
     sent, error = 0, None
-    if True:  # почта обязательна у каждого алерта
+    if verify.email_ok(alert):  # только подтверждённый кодом адрес
         try:
             send_alert_email(alert, best)
             sent += 1
@@ -62,6 +62,7 @@ def _deliver(db, alert: Alert, best: Offer) -> int:
             alert.notify_whatsapp = False
             alert.whatsapp_to = None
             alert.whatsapp_window_until = None
+            verify.close_if_no_channel(alert, _now())
             db.commit()
         except Exception as exc:
             log.exception("WhatsApp по алерту %s не отправлен", alert.id)
@@ -132,12 +133,12 @@ def _process(alert_id: int) -> None:
             return
 
         # адрес отказался от всех писем: письма отключаем; если других каналов нет — закрываем алерт
-        if db.get(SuppressedEmail, alert.email) is not None:
+        if alert.email and alert.notify_email and db.get(SuppressedEmail, alert.email) is not None:
             alert.notify_email = False
-            alert.status = "stopped"
-            alert.closed_at = _now()
+            verify.close_if_no_channel(alert, _now())
             db.commit()
-            return
+            if alert.status != "active":
+                return
 
         best, matched = check_alert(db, alert)
         if best and matched:
@@ -180,9 +181,17 @@ def check_all_alerts() -> int:
 
 @celery_app.task(name="app.tasks.cleanup_old_data")
 def cleanup_old_data() -> None:
-    """Удаляем данные остановленных/истёкших оповещений через N дней (см. политику конфиденциальности)."""
+    """Удаляем данные остановленных/истёкших оповещений через N дней (см. политику конфиденциальности)
+    и неподтверждённые алерты через PENDING_TTL_HOURS."""
     cutoff = _now() - timedelta(days=settings.data_retention_days)
     with SessionLocal() as db:
+        # так и не подтверждённые алерты (ни кода из письма, ни сообщения в WhatsApp)
+        stale = select(Alert.id).where(
+            Alert.status == "pending", Alert.created_at < _now() - timedelta(hours=settings.pending_ttl_hours)
+        )
+        db.execute(delete(PriceCheck).where(PriceCheck.alert_id.in_(stale)))
+        db.execute(delete(Alert).where(Alert.id.in_(stale)))
+
         old_ids = select(Alert.id).where(
             Alert.status.in_(("stopped", "expired", "purchased")), Alert.closed_at < cutoff
         )

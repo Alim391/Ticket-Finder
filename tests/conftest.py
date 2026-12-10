@@ -130,6 +130,7 @@ def make_alert(db):
             email="user@example.com", origin="KUL", destination="IST", depart_date=future(30),
             cabin_class="economy", target_price_usd=300, notify_freq="24h", lang="en", status="active",
             adults=1, children=0, infants=0, flex_days=0, baggage="any",
+            notify_email=True, email_verified_at=datetime.now(timezone.utc),   # почта уже подтверждена кодом
         )
         data.update(kw)
         alert = models.Alert(**data)

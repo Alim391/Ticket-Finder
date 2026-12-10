@@ -5,15 +5,15 @@ services:
       POSTGRES_USER: tf
       POSTGRES_PASSWORD: tf
       POSTGRES_DB: ticketfinder
-    ports: ["5432:5432"]
+    ports: ["127.0.0.1:5432:5432"]   # только с этого компьютера, не из сети
     volumes: [pgdata:/var/lib/postgresql/data]
   redis:
     image: redis:7
-    ports: ["6379:6379"]
+    ports: ["127.0.0.1:6379:6379"]
   mailpit:
     image: axllent/mailpit
     ports:
-      - "1025:1025"   # SMTP
-      - "8025:8025"   # веб-интерфейс
+      - "127.0.0.1:1025:1025"   # SMTP
+      - "127.0.0.1:8025:8025"   # веб-интерфейс
 volumes:
   pgdata:

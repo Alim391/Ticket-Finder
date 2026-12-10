@@ -12,7 +12,7 @@ from conftest import future
 
 def payload(**kw):
     d = dict(email=" User@Example.COM ", origin="kul", destination="ist", depart_date=future(10),
-             target_price_usd=300, consent=True, email_confirmed=True)
+             target_price_usd=300, consent=True)
     d.update(kw)
     return d
 
@@ -40,7 +40,8 @@ class TestAlertCreate:
         (dict(notify_whatsapp=True, whatsapp_phone="+60 123"), "bad_phone"),
         (dict(notify_whatsapp=True, whatsapp_phone="1" * 16), "bad_phone"),
         (dict(consent=False), "need_consent"),
-        (dict(email_confirmed=False), "need_email_confirm"),
+        (dict(notify_email=False), "need_channel"),
+        (dict(email=None), "need_email"),
     ])
     def test_errors(self, kw, code):
         with pytest.raises(ValidationError) as e:
@@ -65,6 +66,13 @@ class TestAlertCreate:
     def test_phone_dropped_when_whatsapp_off(self):
         assert AlertCreate(**payload(whatsapp_phone="60123456789")).whatsapp_phone is None
 
+    def test_whatsapp_only_drops_email(self):
+        a = AlertCreate(**payload(notify_email=False, notify_whatsapp=True, whatsapp_phone="+60123456789"))
+        assert a.email is None
+
+    def test_old_clients_extra_field_ignored(self):
+        assert AlertCreate(**payload(email_confirmed=True)).notify_email is True
+
     def test_same_day_return_ok(self):
         assert AlertCreate(**payload(return_date=future(10))).return_date == future(10)
 
@@ -73,6 +81,8 @@ def test_alert_out_from_model(make_alert):
     a = make_alert()
     out = AlertOut.model_validate(a)
     assert out.id == a.id and out.status == "active" and out.notify_email is True
+    assert out.email_verified is True and out.whatsapp_linked is False
+    a.setup_token = "t" * 32
     assert AlertCreated.model_validate(a).whatsapp_link is None
 
 

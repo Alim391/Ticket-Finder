@@ -28,6 +28,7 @@ import redis
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
+from app import verify
 from app.config import settings
 from app.i18n import DEFAULT_LANG, LANGS, t
 from app.mailer import _d
@@ -354,28 +355,32 @@ def _link(db: Session, code: str, wa_id: str) -> None:
     alert.whatsapp_verified_at = _utcnow()
     alert.whatsapp_window_until = _utcnow() + WINDOW
     alert.notify_whatsapp = True
+    verify.activate(alert)          # первый подтверждённый канал запускает поиск
     db.commit()
     _safe(_buttons, wa_id,
           t(lang, "wa.linked", route=f"{alert.origin} → {alert.destination}", price=f"{float(alert.target_price_usd):,.0f}"),
           _stop_buttons(alert))
 
 
-def _disable_number(db: Session, wa_id: str) -> list[Alert]:
-    """Отключить WhatsApp у всех алертов этого номера (письма продолжают приходить)."""
+def _disable_number(db: Session, wa_id: str) -> tuple[list[Alert], int]:
+    """Отключить WhatsApp у всех алертов этого номера. Алерты с подтверждённой почтой продолжают работать по почте,
+    алерты только с WhatsApp останавливаются. Возвращает (алерты, сколько из них остановлено)."""
     alerts = list(db.scalars(select(Alert).where(Alert.whatsapp_to == wa_id, Alert.status.in_(("active", "pending")))))
+    closed = 0
     for a in alerts:
         a.notify_whatsapp = False
         a.whatsapp_to = None
         a.whatsapp_window_until = None
-        # почта обязательна и остаётся: алерт продолжает работать только по e-mail
+        closed += verify.close_if_no_channel(a, _utcnow())
     db.commit()
-    return alerts
+    return alerts, closed
 
 
 def _stop_all(db: Session, wa_id: str) -> None:
-    alerts = _disable_number(db, wa_id)
+    alerts, closed = _disable_number(db, wa_id)
     lang = _alert_lang(alerts[0] if alerts else None, wa_id)
-    _safe(_text, wa_id, t(lang, "wa.stopped_all" if alerts else "wa.nothing"))
+    key = "wa.nothing" if not alerts else ("wa.stopped_all_closed" if closed else "wa.stopped_all")
+    _safe(_text, wa_id, t(lang, key))
 
 
 def _action(db: Session, wa_id: str, payload: str) -> None:

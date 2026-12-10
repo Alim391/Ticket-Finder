@@ -15,7 +15,7 @@ class Alert(Base):
     __tablename__ = "alerts"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    email: Mapped[str] = mapped_column(String(255), index=True)
+    email: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)  # None = только WhatsApp
 
     origin: Mapped[str] = mapped_column(String(3))        # IATA-код, напр. KUL
     destination: Mapped[str] = mapped_column(String(3))   # напр. IST
@@ -34,8 +34,16 @@ class Alert(Base):
     # как часто слать письма, пока цена не выше целевой: change / 1h / 3h / 24h
     notify_freq: Mapped[str] = mapped_column(String(10), default="24h")
 
-    # куда слать уведомления; email указывается всегда, но письма уходят только при notify_email
+    # Куда слать уведомления. Канал работает, только когда подтверждён:
+    # почта — кодом из письма (email_verified_at), WhatsApp — входящим сообщением (whatsapp_to).
     notify_email: Mapped[bool] = mapped_column(Boolean, default=True)
+    email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    setup_token: Mapped[str | None] = mapped_column(String(64), unique=True, nullable=True)  # браузер подтверждает им код
+    email_code_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)           # sha256, сам код не храним
+    email_code_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    email_code_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    email_code_sends: Mapped[int] = mapped_column(Integer, default=0)
+    email_code_attempts: Mapped[int] = mapped_column(Integer, default=0)
     notify_whatsapp: Mapped[bool] = mapped_column(Boolean, default=False)
     whatsapp_phone: Mapped[str | None] = mapped_column(String(20), nullable=True)   # номер, который ввёл пользователь (цифры с кодом страны)
     whatsapp_to: Mapped[str | None] = mapped_column(String(20), nullable=True)      # номер, подтверждённый входящим сообщением (wa_id); на него шлём
@@ -44,7 +52,7 @@ class Alert(Base):
     whatsapp_window_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # до какого времени открыто окно 24 ч
 
     lang: Mapped[str] = mapped_column(String(5), default="en")  # язык писем и страниц
-    # active / stopped / expired / purchased (по алерту оформлено бронирование)
+    # pending (ждёт подтверждения канала) / active / stopped / expired / purchased (по алерту оформлено бронирование)
     status: Mapped[str] = mapped_column(String(20), default="active")
     last_notified_price: Mapped[float | None] = mapped_column(Numeric(10, 2), nullable=True)
     last_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -55,6 +63,14 @@ class Alert(Base):
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     purchased_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # когда партнёр сообщил о бронировании
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    @property
+    def email_verified(self) -> bool:
+        return self.email_verified_at is not None
+
+    @property
+    def whatsapp_linked(self) -> bool:
+        return self.whatsapp_verified_at is not None
 
     @property
     def last_search_day(self) -> date:

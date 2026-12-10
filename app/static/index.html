@@ -134,7 +134,7 @@ a{color:var(--brand)}
 .field{flex:1 1 200px;margin-bottom:16px;position:relative;min-width:0}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 label small{font-weight:400;color:var(--muted)}
-input[type=text],input[type=email],input[type=date],input[type=number],select{width:100%;padding:12px 13px;font-size:15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-family:inherit}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select{width:100%;padding:12px 13px;font-size:15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-family:inherit}
 input:focus,select:focus{outline:3px solid #2563eb44;border-color:var(--brand)}
 .hint{font-size:12px;color:var(--muted);margin-top:5px}
 .route{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
@@ -195,6 +195,20 @@ input:disabled{opacity:.45;cursor:not-allowed}
 .wa-confirm:not(.compact) .wa-go{display:none}
 .wa-confirm.compact .wa-alt{display:none}
 html[dir=rtl] .list li{direction:rtl}
+[hidden]{display:none!important}
+.channels{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;font-weight:600;margin:0;background:var(--card)}
+.chip input{width:18px;height:18px;margin:0}
+.chip:has(input:checked){border-color:var(--brand);background:var(--hover)}
+.code-box{margin-top:16px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center}
+.code-box h3{margin:0 0 6px;font-size:18px}
+.code-box p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.code-row{display:flex;gap:10px;max-width:360px;margin:0 auto}
+.code-row input{flex:1;min-width:0;text-align:center;font-size:24px;letter-spacing:6px;font-weight:700;padding:10px}
+.code-row .btn{width:auto;padding:12px 20px}
+.code-box .msg{text-align:start}
+.code-box .resend{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.code-box.done{border-color:var(--ok);color:var(--ok)}
 .partners{margin-bottom:40px}
 .partners h2{font-size:22px;margin:0 0 4px}
 .partners .sub{margin:0 0 16px}
@@ -303,22 +317,28 @@ html[dir=rtl] .list li{direction:rtl}
         <div class="hint" data-i="ui.price_hint">Total for the whole group, not per person.</div>
       </div>
       <div class="field">
-        <label for="email" data-i="ui.email">Email for notifications</label>
-        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
-        <label class="check"><input type="checkbox" id="email_ok"><span data-i="ui.email_ok">I confirm this email address is correct</span></label>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="field">
         <label for="notify_freq" data-i="ui.freq">How often should we email you?</label>
         <select id="notify_freq"></select>
         <div class="hint" data-i="ui.freq_hint">We email you only while the price is at or below your target, whether it goes up or down.</div>
       </div>
     </div>
 
-    <div class="field" id="wa_field" hidden>
-      <label class="check"><input type="checkbox" id="wa_on"><span data-i="ui.wa_check">Also notify me in WhatsApp (optional)</span></label>
+    <div class="field" id="channels_field" hidden>
+      <label data-i="ui.channels">Where should we notify you?</label>
+      <div class="channels">
+        <label class="chip"><input type="checkbox" id="ch_email" checked><span data-i="ui.ch_email">Email</span></label>
+        <label class="chip"><input type="checkbox" id="wa_on"><span data-i="ui.ch_wa">WhatsApp</span></label>
+      </div>
+      <div class="hint" data-i="ui.ch_hint">Choose one or both. We confirm each one once before sending alerts.</div>
+    </div>
+
+    <div class="field" id="email_field">
+      <label for="email" data-i="ui.email">Email for notifications</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+      <div class="hint" data-i="ui.email_hint">We'll send a 6-digit code to this address to confirm it.</div>
+    </div>
+
+    <div class="field" id="wa_field">
       <div class="wa-box" id="wa_box" hidden>
         <label for="wa_number" data-i="ui.wa_number">Your WhatsApp number</label>
         <div class="wa-phone">
@@ -337,6 +357,16 @@ html[dir=rtl] .list li{direction:rtl}
 
     <button class="btn" id="btn" type="submit" data-i="ui.btn">Start tracking</button>
     <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+    <div class="code-box" id="email_confirm" hidden>
+      <h3 data-i="ui.ec_title">Confirm your email</h3>
+      <p id="ec_text"></p>
+      <div class="code-row">
+        <input id="ec_code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-label="Code" data-ia="ui.ec_code">
+        <button type="button" class="btn" id="ec_btn" data-i="ui.ec_btn">Confirm</button>
+      </div>
+      <div class="msg" id="ec_msg" role="status" aria-live="polite" hidden></div>
+      <p class="resend"><span data-i="ui.ec_spam">No email? Check your Spam folder.</span> <a href="#" id="ec_resend" data-i="ui.ec_resend">Send the code again</a></p>
+    </div>
     <div class="wa-confirm" id="wa_confirm" hidden>
       <h3 data-i="ui.wa_title">Confirm WhatsApp</h3>
       <p class="wa-go" data-i="ui.wa_go">WhatsApp is opening with a ready message. Just tap Send there, and your number is confirmed.</p>
@@ -491,7 +521,9 @@ async function setLang(code, remember){
   if (remember) { try { localStorage.setItem("tf_lang", code); } catch (e) {} }
   $("lang").value = code;
   applyI18n();
-  if (!$("wa_field").hidden) buildCountries();
+  if (!$("channels_field").hidden) buildCountries();
+  if (SETUP && !$("email_confirm").hidden && !$("email_confirm").classList.contains("done"))
+    $("ec_text").textContent = tr("ui.ec_text", {email: SETUP.email});
 }
 
 const langSel = $("lang");
@@ -655,10 +687,11 @@ function waPhone(){
 async function initChannels(){
   try {
     const r = await fetch("/api/channels");
-    if ((await r.json()).whatsapp) { $("wa_field").hidden = false; buildCountries(); }
+    if ((await r.json()).whatsapp) { $("channels_field").hidden = false; buildCountries(); }
   } catch (e) { /* WhatsApp-блок остаётся скрытым, почта работает */ }
 }
 $("wa_on").addEventListener("change", () => { WA_ON = $("wa_on").checked; $("wa_box").hidden = !WA_ON; });
+$("ch_email").addEventListener("change", () => { $("email_field").hidden = !$("ch_email").checked; });
 
 function startWaConfirm(link, code, compact){
   const box = $("wa_confirm");
@@ -679,10 +712,76 @@ function startWaConfirm(link, code, compact){
         clearInterval(waPoll);
         box.className = "wa-confirm done";
         box.innerHTML = `<h3>✓ ${tr("ui.wa_done")}</h3>`;
+        if (SETUP) SETUP.wa = true;
+        showActive();
       }
     } catch (e) { /* повторим при следующем опросе */ }
   }, 3000);
 }
+
+/* ---------- подтверждение почты кодом ---------- */
+let SETUP = null;   // {token, email, route, dates, price, wa}
+
+function ecMsg(text, ok){ const m = $("ec_msg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "err"); m.hidden = false; }
+
+function showActive(){
+  if (!SETUP) return;
+  showMsg(SETUP.email && SETUP.emailOk
+    ? tr("msg.saved", {route: SETUP.route, dates: SETUP.dates, price: SETUP.price, email: SETUP.email})
+    : tr("msg.active", {route: SETUP.route, dates: SETUP.dates, price: SETUP.price}), true);
+}
+
+function startEmailConfirm(){
+  const box = $("email_confirm");
+  box.className = "code-box"; box.hidden = false;
+  $("ec_text").textContent = tr("ui.ec_text", {email: SETUP.email});
+  $("ec_code").value = ""; $("ec_msg").hidden = true; $("ec_btn").disabled = false;
+  box.scrollIntoView({behavior: "smooth", block: "center"});
+  setTimeout(() => $("ec_code").focus({preventScroll: true}), 300);
+}
+
+async function postJSON(url, body){
+  const res = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  return {res, data};
+}
+
+async function verifyCode(){
+  const code = $("ec_code").value.replace(/\D/g, "");
+  if (code.length !== 6) return ecMsg(tr("err.bad_code"), false);
+  $("ec_btn").disabled = true;
+  try {
+    const {res, data} = await postJSON("/api/alerts/verify-email", {token: SETUP.token, code});
+    if (res.ok) {
+      SETUP.emailOk = true;
+      const box = $("email_confirm");
+      box.className = "code-box done";
+      box.innerHTML = `<h3>✓ ${tr("ui.ec_done")}</h3>`;
+      showActive();
+    } else {
+      ecMsg(errText(String(data.detail || "")), false);
+      $("ec_code").select();
+    }
+  } catch (e) { ecMsg(tr("msg.network"), false); }
+  finally { $("ec_btn").disabled = false; }
+}
+
+$("ec_btn").addEventListener("click", verifyCode);
+$("ec_code").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); verifyCode(); } });
+$("ec_code").addEventListener("input", () => {
+  const v = $("ec_code").value.replace(/\D/g, "").slice(0, 6);
+  $("ec_code").value = v;
+  if (v.length === 6) verifyCode();
+});
+$("ec_resend").addEventListener("click", async e => {
+  e.preventDefault();
+  if (!SETUP) return;
+  try {
+    const {res, data} = await postJSON("/api/alerts/resend-code", {token: SETUP.token});
+    if (res.ok) ecMsg(tr("ui.ec_sent"), true); else ecMsg(errText(String(data.detail || "")), false);
+  } catch (err) { ecMsg(tr("msg.network"), false); }
+});
 
 /* ---------- отправка формы ---------- */
 const msg = $("msg");
@@ -705,8 +804,9 @@ $("form").addEventListener("submit", async e => {
   if (!oneWay && !$("return_date").value) return showMsg(tr("msg.pick_ret"), false);
   const price = Number($("target_price_usd").value);
   if (!(price > 0)) return showMsg(tr("msg.price"), false);
-  if (!$("email").checkValidity() || !$("email").value) return showMsg(tr("msg.email"), false);
-  if (!$("email_ok").checked) return showMsg(tr("msg.email_ok"), false);
+  const EMAIL_ON = $("ch_email").checked;
+  if (!EMAIL_ON && !WA_ON) return showMsg(tr("err.need_channel"), false);
+  if (EMAIL_ON && (!$("email").checkValidity() || !$("email").value)) return showMsg(tr("msg.email"), false);
   if (!$("consent").checked) return showMsg(tr("msg.consent"), false);
   const phone = WA_ON ? waPhone() : null;
   if (WA_ON && !phone.replace(/^\d{1,3}/, "")) return showMsg(tr("err.need_phone"), false);
@@ -720,7 +820,8 @@ $("form").addEventListener("submit", async e => {
 
   const stops = $("max_stops").value;
   const body = {
-    email: $("email").value.trim(),
+    email: EMAIL_ON ? $("email").value.trim() : null,
+    notify_email: EMAIL_ON,
     origin, destination,
     depart_date: $("depart_date").value,
     return_date: oneWay ? null : $("return_date").value,
@@ -736,9 +837,9 @@ $("form").addEventListener("submit", async e => {
     notify_whatsapp: WA_ON,
     whatsapp_phone: phone,
     lang: LANG,
-    consent: true,
-    email_confirmed: true
+    consent: true
   };
+  $("email_confirm").hidden = true; $("wa_confirm").hidden = true; clearInterval(waPoll); SETUP = null;
 
   const btn = $("btn");
   busy = true; btn.disabled = true; btn.textContent = tr("ui.saving");
@@ -752,7 +853,10 @@ $("form").addEventListener("submit", async e => {
     if (res.ok) {
       let dates = data.depart_date + (data.return_date ? " – " + data.return_date : "");
       if (data.flex_days) dates += " (± " + data.flex_days + ")";
-      showMsg(tr("msg.saved", {route: `${data.origin} → ${data.destination}`, dates, price: data.target_price_usd, email: data.email}), true);
+      SETUP = {token: data.setup_token, email: data.email, route: `${data.origin} → ${data.destination}`, dates,
+               price: data.target_price_usd, emailOk: false, wa: false};
+      showMsg(tr("msg.pending", {route: SETUP.route, dates, price: SETUP.price}), true);
+      if (data.email_code_sent) startEmailConfirm();
       if (data.whatsapp_link) {
         let opened = false;
         if (waWin && !waWin.closed) {

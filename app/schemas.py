@@ -19,7 +19,7 @@ class CabinClass(str, Enum):
 
 # Тексты ошибок валидации — это КОДЫ (err.<код> в переводах), сайт показывает их на нужном языке.
 class AlertCreate(BaseModel):
-    email: EmailStr
+    email: EmailStr | None = None   # нужен, если выбрана почта
     origin: str = Field(min_length=3, max_length=3, description="IATA-код, например KUL")
     destination: str = Field(min_length=3, max_length=3, description="например IST")
     depart_date: date
@@ -33,11 +33,11 @@ class AlertCreate(BaseModel):
     infants: int = Field(default=0, ge=0, le=4)
     target_price_usd: float = Field(gt=0, le=50000)
     notify_freq: NotifyFreq = "24h"
-    notify_whatsapp: bool = False   # дополнительно слать в WhatsApp (после подтверждения номера)
+    notify_email: bool = True       # слать письма (после подтверждения адреса кодом)
+    notify_whatsapp: bool = False   # слать в WhatsApp (после подтверждения номера)
     whatsapp_phone: str | None = None  # номер с кодом страны; допускаются +, пробелы и дефисы
     lang: Lang = "en"
     consent: bool = False           # согласие с условиями и политикой
-    email_confirmed: bool = False   # «подтверждаю, что email указан верно»
 
     @field_validator("whatsapp_phone")
     @classmethod
@@ -49,8 +49,8 @@ class AlertCreate(BaseModel):
 
     @field_validator("email")
     @classmethod
-    def lower_email(cls, v: str) -> str:
-        return v.strip().lower()
+    def lower_email(cls, v: str | None) -> str | None:
+        return v.strip().lower() if v else None
 
     @field_validator("origin", "destination")
     @classmethod
@@ -79,6 +79,12 @@ class AlertCreate(BaseModel):
             raise ValueError("infants_gt_adults")
         if self.cabin_class == CabinClass.premium_economy:
             raise ValueError("comfort_unavailable")
+        if not self.notify_email and not self.notify_whatsapp:
+            raise ValueError("need_channel")
+        if self.notify_email and not self.email:
+            raise ValueError("need_email")
+        if not self.notify_email:
+            self.email = None
         if self.notify_whatsapp:
             if not self.whatsapp_phone:
                 raise ValueError("need_phone")
@@ -88,8 +94,6 @@ class AlertCreate(BaseModel):
             self.whatsapp_phone = None
         if not self.consent:
             raise ValueError("need_consent")
-        if not self.email_confirmed:
-            raise ValueError("need_email_confirm")
         return self
 
 
@@ -97,7 +101,7 @@ class AlertOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    email: str
+    email: str | None
     origin: str
     destination: str
     depart_date: date
@@ -113,13 +117,32 @@ class AlertOut(BaseModel):
     notify_freq: str
     notify_email: bool
     notify_whatsapp: bool
+    email_verified: bool
+    whatsapp_linked: bool
     lang: str
     status: str
     created_at: datetime
 
 
 class AlertCreated(AlertOut):
-    """Ответ на создание алерта: если выбран WhatsApp, сюда кладём ссылку wa.me и код привязки."""
+    """Ответ на создание алерта. setup_token нужен сайту, чтобы подтвердить код из письма и спросить статус."""
 
+    setup_token: str
+    email_code_sent: bool = False
     whatsapp_link: str | None = None
     whatsapp_code: str | None = None  # по нему сайт спрашивает, привязан ли уже WhatsApp
+
+
+class CodeIn(BaseModel):
+    token: str = Field(min_length=10, max_length=64)
+    code: str = Field(max_length=20)
+
+
+class TokenIn(BaseModel):
+    token: str = Field(min_length=10, max_length=64)
+
+
+class SetupStatus(BaseModel):
+    status: str
+    email_verified: bool
+    whatsapp_linked: bool

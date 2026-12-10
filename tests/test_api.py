@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+import re
 from urllib.parse import parse_qs, urlsplit
 
 import httpx
@@ -14,7 +15,7 @@ from conftest import future
 
 def body(**kw):
     d = dict(email="user@example.com", origin="KUL", destination="IST", depart_date=str(future(20)),
-             target_price_usd=300, consent=True, email_confirmed=True)
+             target_price_usd=300, consent=True)
     d.update(kw)
     return d
 
@@ -90,33 +91,159 @@ def test_places_error_and_validation(client, monkeypatch):
     assert client.get("/api/places", params={"q": "l"}).status_code == 422
 
 
-# ---------------- создание алерта ----------------
+# ---------------- создание алерта и подтверждение почты ----------------
 
-def test_create_alert(client, db):
-    r = client.post("/alerts", json=body(return_date=str(future(25)), flex_days=3, notify_freq="change", lang="ru"))
+def code_from(mailbox, i=-1) -> str:
+    msg = mailbox.sent[i]
+    text = msg.get_body(preferencelist=("plain",)).get_content()
+    return re.search(r"^(\d{6})$", text, re.M).group(1)
+
+
+def create(client, **kw):
+    r = client.post("/alerts", json=body(**kw))
     assert r.status_code == 201, r.text
-    d = r.json()
-    assert d["status"] == "active" and d["notify_freq"] == "change" and d["whatsapp_link"] is None
+    return r.json()
+
+
+def test_create_alert_is_pending_until_code(client, db, mailbox):
+    d = create(client, return_date=str(future(25)), flex_days=3, notify_freq="change", lang="ru")
+    assert d["status"] == "pending" and d["email_code_sent"] is True and d["email_verified"] is False
+    assert d["whatsapp_link"] is None and len(d["setup_token"]) > 20
     a = db.get(models.Alert, d["id"])
     assert a.consent_at is not None and a.lang == "ru" and a.flex_days == 3
+    assert a.email_code_hash and a.email_code_hash != code_from(mailbox)     # в базе хэш, не сам код
+    m = mailbox.sent[0]
+    assert m["To"] == "user@example.com" and code_from(mailbox) in m["Subject"]
+    assert "Ваш код" in m["Subject"]
+
+
+def test_verify_code_activates(client, db, mailbox):
+    d = create(client)
+    r = client.post("/api/alerts/verify-email", json={"token": d["setup_token"], "code": code_from(mailbox)})
+    assert r.status_code == 200 and r.json() == {"status": "active", "email_verified": True, "whatsapp_linked": False}
+    db.expire_all()
+    a = db.get(models.Alert, d["id"])
+    assert a.status == "active" and a.email_verified_at and a.email_code_hash is None
+    # повторный ввод безопасен
+    assert client.post("/api/alerts/verify-email", json={"token": d["setup_token"], "code": "000000"}).status_code == 200
+    assert client.get(f"/api/alerts/status/{d['setup_token']}").json()["status"] == "active"
+
+
+def test_code_with_spaces_ok(client, mailbox):
+    d = create(client)
+    c = code_from(mailbox)
+    r = client.post("/api/alerts/verify-email", json={"token": d["setup_token"], "code": f" {c[:3]} {c[3:]} "})
+    assert r.status_code == 200
+
+
+def test_pending_alert_not_checked_and_no_emails(client, mailbox, prices, clock):
+    from app import tasks
+
+    create(client)
+    prices.price = 10
+    assert tasks.check_all_alerts() == 0
+    assert prices.calls == 0 and len(mailbox.sent) == 1          # только письмо с кодом
+
+
+def test_wrong_code_and_attempt_limit(client, mailbox, monkeypatch):
+    monkeypatch.setattr(settings, "email_code_max_attempts", 3)
+    d = create(client)
+    good = code_from(mailbox)
+    bad = "000000" if good != "000000" else "111111"
+    tok = d["setup_token"]
+    assert client.post("/api/alerts/verify-email", json={"token": tok, "code": bad}).json()["detail"] == "bad_code"
+    assert client.post("/api/alerts/verify-email", json={"token": tok, "code": bad}).json()["detail"] == "bad_code"
+    r = client.post("/api/alerts/verify-email", json={"token": tok, "code": bad})
+    assert r.status_code == 429 and r.json()["detail"] == "too_many_attempts"
+    # даже верный код больше не принимается — нужен новый
+    assert client.post("/api/alerts/verify-email", json={"token": tok, "code": good}).status_code == 429
+
+
+def test_code_expired(client, db, mailbox):
+    from datetime import datetime, timedelta, timezone
+
+    d = create(client)
+    a = db.get(models.Alert, d["id"])
+    a.email_code_expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+    db.commit()
+    r = client.post("/api/alerts/verify-email", json={"token": d["setup_token"], "code": code_from(mailbox)})
+    assert r.status_code == 400 and r.json()["detail"] == "code_expired"
+
+
+def test_resend_code(client, db, mailbox):
+    from datetime import datetime, timedelta, timezone
+
+    d = create(client)
+    tok = d["setup_token"]
+    old = code_from(mailbox)
+    r = client.post("/api/alerts/resend-code", json={"token": tok})
+    assert r.status_code == 429 and r.json()["detail"] == "resend_too_soon"
+    a = db.get(models.Alert, d["id"])
+    a.email_code_sent_at = datetime.now(timezone.utc) - timedelta(minutes=2)
+    db.commit()
+    assert client.post("/api/alerts/resend-code", json={"token": tok}).status_code == 200
+    new = code_from(mailbox)
+    assert len(mailbox.sent) == 2
+    if new != old:
+        assert client.post("/api/alerts/verify-email", json={"token": tok, "code": old}).json()["detail"] == "bad_code"
+    assert client.post("/api/alerts/verify-email", json={"token": tok, "code": new}).status_code == 200
+
+
+def test_resend_max_sends(client, db, mailbox, monkeypatch):
+    monkeypatch.setattr(settings, "email_code_resend_seconds", 0)
+    monkeypatch.setattr(settings, "email_code_max_sends", 2)
+    d = create(client)
+    assert client.post("/api/alerts/resend-code", json={"token": d["setup_token"]}).status_code == 200
+    r = client.post("/api/alerts/resend-code", json={"token": d["setup_token"]})
+    assert r.status_code == 429 and r.json()["detail"] == "too_many_codes"
+
+
+def test_codes_per_email_per_hour(client, mailbox, monkeypatch):
+    """Нельзя засыпать чужой ящик письмами с кодами, создавая алерты с его адресом."""
+    monkeypatch.setattr(settings, "email_codes_per_hour", 2)
+    monkeypatch.setattr(settings, "max_creations_per_ip_per_hour", 100)
+    create(client)
+    create(client)
+    r = client.post("/alerts", json=body())
+    assert r.status_code == 429 and r.json()["detail"] == "too_many_codes"
+    assert len(mailbox.sent) == 2
+
+
+@pytest.mark.parametrize("path", ["/api/alerts/verify-email", "/api/alerts/resend-code"])
+def test_unknown_token(client, path):
+    r = client.post(path, json={"token": "x" * 30, "code": "123456"})
+    assert r.status_code == 404 and r.json()["detail"] == "not_found"
+    assert client.get("/api/alerts/status/" + "x" * 30).status_code == 404
+
+
+def test_email_send_failure_removes_alert(client, db, mailbox):
+    mailbox.fail_times = 1
+    r = client.post("/alerts", json=body())
+    assert r.status_code == 502 and r.json()["detail"] == "email_send_failed"
+    assert db.query(models.Alert).count() == 0
 
 
 def test_create_alert_validation_codes(client):
     r = client.post("/alerts", json=body(destination="KUL", consent=False))
     codes = {e["msg"].replace("Value error, ", "") for e in r.json()["detail"]}
     assert r.status_code == 422 and codes & {"same_airports", "need_consent"}
+    r = client.post("/alerts", json=body(notify_email=False))
+    assert r.json()["detail"][0]["msg"].endswith("need_channel")
+    r = client.post("/alerts", json=body(email=None))
+    assert r.json()["detail"][0]["msg"].endswith("need_email")
 
 
-def test_too_many_alerts(client, monkeypatch):
+def test_too_many_alerts_counts_pending(client, mailbox, monkeypatch):
     monkeypatch.setattr(settings, "max_creations_per_ip_per_hour", 100)
+    monkeypatch.setattr(settings, "email_codes_per_hour", 100)
     for _ in range(5):
-        assert client.post("/alerts", json=body()).status_code == 201
+        create(client)
     r = client.post("/alerts", json=body())
     assert r.status_code == 409 and r.json()["detail"] == "too_many_alerts"
-    assert client.post("/alerts", json=body(email="other@example.com")).status_code == 201
+    create(client, email="other@example.com")
 
 
-def test_rate_limit_per_ip(client, monkeypatch):
+def test_rate_limit_per_ip(client, mailbox, monkeypatch):
     monkeypatch.setattr(settings, "max_creations_per_ip_per_hour", 2)
     h = {"X-Forwarded-For": "1.2.3.4, 10.0.0.1"}
     assert client.post("/alerts", json=body(email="a@x.com"), headers=h).status_code == 201
@@ -126,12 +253,23 @@ def test_rate_limit_per_ip(client, monkeypatch):
     assert client.post("/alerts", json=body(email="d@x.com"), headers={"X-Forwarded-For": "5.6.7.8"}).status_code == 201
 
 
-def test_resubscribe_removes_suppression(client, db):
+def test_suppressed_email_needs_code_to_resubscribe(client, db, mailbox, prices, clock):
+    """Отписавшийся адрес нельзя снова подписать, просто вписав его в форму: нужен код из его ящика."""
+    from app import tasks
+
     db.add(models.SuppressedEmail(email="user@example.com"))
     db.commit()
-    assert client.post("/alerts", json=body()).status_code == 201
+    d = create(client)
     db.expire_all()
-    assert db.get(models.SuppressedEmail, "user@example.com") is None
+    assert db.get(models.SuppressedEmail, "user@example.com") is not None      # блокировка на месте
+    prices.price = 10
+    tasks.check_all_alerts()
+    assert len(mailbox.sent) == 1                                              # только код, оповещений нет
+    client.post("/api/alerts/verify-email", json={"token": d["setup_token"], "code": code_from(mailbox)})
+    db.expire_all()
+    assert db.get(models.SuppressedEmail, "user@example.com") is None          # снял сам владелец
+    tasks.check_all_alerts()
+    assert len(mailbox.sent) == 2 and "$10" in mailbox.sent[-1]["Subject"]
 
 
 def test_whatsapp_unavailable(client):
@@ -139,7 +277,7 @@ def test_whatsapp_unavailable(client):
     assert r.status_code == 409 and r.json()["detail"] == "wa_unavailable"
 
 
-def test_whatsapp_flow_endpoints(client, wa_on, db):
+def test_whatsapp_flow_endpoints(client, wa_on, db, mailbox):
     assert client.get("/api/channels").json() == {"whatsapp": True}
     r = client.post("/alerts", json=body(notify_whatsapp=True, whatsapp_phone="+60 12 345 6789", lang="ms"))
     d = r.json()
@@ -153,6 +291,27 @@ def test_whatsapp_flow_endpoints(client, wa_on, db):
     assert client.get("/api/whatsapp/qr/TF-NOPE0000.svg").status_code == 404
     a = db.get(models.Alert, d["id"])
     assert a.whatsapp_phone == "60123456789" and a.notify_whatsapp is True and a.whatsapp_to is None
+    assert a.status == "pending"
+
+
+def test_whatsapp_only_alert(client, wa_on, db, mailbox, monkeypatch):
+    """Только WhatsApp: письма с кодом нет, поиск начинается после сообщения в WhatsApp."""
+    from app import whatsapp as wa
+
+    monkeypatch.setattr(wa, "_post", lambda payload: {})
+    d = create(client, email=None, notify_email=False, notify_whatsapp=True, whatsapp_phone="+60123456789")
+    assert d["email"] is None and d["email_code_sent"] is False and mailbox.sent == []
+    msg = {"entry": [{"changes": [{"value": {"messages": [
+        {"from": "60123456789", "id": "w1", "type": "text", "text": {"body": d["whatsapp_code"]}}]}}]}]}
+    wa.handle_payload(db, msg)
+    st = client.get(f"/api/alerts/status/{d['setup_token']}").json()
+    assert st == {"status": "active", "email_verified": False, "whatsapp_linked": True}
+    assert client.post("/api/alerts/verify-email", json={"token": d["setup_token"], "code": "1"}).status_code == 404
+
+
+def test_email_ignored_when_email_channel_off(client, wa_on, mailbox):
+    d = create(client, notify_email=False, notify_whatsapp=True, whatsapp_phone="+60123456789")
+    assert d["email"] is None and mailbox.sent == []
 
 
 def test_channels_off(client):

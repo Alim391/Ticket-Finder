@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -17,19 +18,22 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
-from app import models, whatsapp
+from app import models, verify, whatsapp
 from app.checker import check_alert
 from app.config import settings
 from app.database import get_db
 from app.i18n import DEFAULT_LANG, LANGS, RTL_LANGS, t
 from app.legal import pick_lang, render as render_legal
 from app.migrate import ensure_schema
-from app.schemas import AlertCreate, AlertCreated, AlertOut
+from app.mailer import send_code_email
+from app.schemas import AlertCreate, AlertCreated, AlertOut, CodeIn, SetupStatus, TokenIn
 
 STATIC_DIR = Path(__file__).parent / "static"
 PLACES_URL = "https://autocomplete.travelpayouts.com/places2"
 # языки, для которых автокомплит Travelpayouts отдаёт названия; для остальных — английский
 PLACES_LOCALES = {"en", "ru", "de", "es", "fr"}
+
+log = logging.getLogger(__name__)
 
 _redis = redis.Redis.from_url(settings.redis_url, socket_timeout=1, socket_connect_timeout=1)
 
@@ -251,30 +255,62 @@ def go(token: str, request: Request, c: str | None = None, db: Session = Depends
     )
 
 
+def _limit_codes_per_email(email: str) -> None:
+    """Не больше EMAIL_CODES_PER_HOUR писем с кодом на один адрес в час: сайт нельзя использовать, чтобы засыпать чужой ящик."""
+    key = f"rl:code:{email}"
+    try:
+        count = _redis.incr(key)
+        if count == 1:
+            _redis.expire(key, 3600)
+    except redis.RedisError:
+        return
+    if count > settings.email_codes_per_hour:
+        raise HTTPException(status_code=429, detail="too_many_codes")
+
+
+def _send_code(db: Session, alert: models.Alert) -> None:
+    code = verify.issue_email_code(alert)
+    db.commit()
+    try:
+        send_code_email(alert, code)
+    except Exception:
+        log.exception("Письмо с кодом для алерта %s не отправлено", alert.id)
+        raise HTTPException(status_code=502, detail="email_send_failed")
+
+
+def _created(alert: models.Alert, wa_code: str | None, code_sent: bool) -> AlertCreated:
+    out = AlertCreated.model_validate(alert)
+    out.email_code_sent = code_sent
+    if wa_code:
+        out.whatsapp_link = whatsapp.link(wa_code, alert.lang)
+        out.whatsapp_code = wa_code
+    return out
+
+
 @app.post("/alerts", response_model=AlertCreated, status_code=201)
 def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_db)):
+    """Алерт создаётся в статусе pending. Поиск начинается после подтверждения хотя бы одного канала:
+    почты — кодом из письма (/api/alerts/verify-email), WhatsApp — сообщением с кодом привязки.
+
+    Отписавшийся от всех писем адрес снова начинает получать письма только после ввода кода:
+    так подписаться может лишь владелец ящика, а не кто угодно, вписавший чужой адрес.
+    """
     _rate_limit(request)
 
     if data.notify_whatsapp and not whatsapp.enabled():
         raise HTTPException(status_code=409, detail="wa_unavailable")
-    # Адрес мог отписаться от всех писем. Новая заявка с галочками «адрес верный» и «согласен» — это его
-    # осознанное решение подписаться снова, поэтому снимаем блокировку (отписаться можно в любом письме).
-    suppressed = db.get(models.SuppressedEmail, data.email)
-    if suppressed is not None:
-        db.delete(suppressed)
-        db.flush()
 
-    active = db.scalar(
-        select(func.count()).select_from(models.Alert).where(
-            models.Alert.email == data.email, models.Alert.status == "active"
+    if data.email:
+        busy = db.scalar(
+            select(func.count()).select_from(models.Alert).where(
+                models.Alert.email == data.email, models.Alert.status.in_(("active", "pending"))
+            )
         )
-    )
-    if active >= settings.max_alerts_per_email:
-        raise HTTPException(status_code=409, detail="too_many_alerts")
+        if busy >= settings.max_alerts_per_email:
+            raise HTTPException(status_code=409, detail="too_many_alerts")
+        _limit_codes_per_email(data.email)
 
-    values = data.model_dump(
-        mode="json", exclude={"depart_date", "return_date", "consent", "email_confirmed"}
-    )
+    values = data.model_dump(mode="json", exclude={"depart_date", "return_date", "consent"})
     wa_code = whatsapp.new_code() if data.notify_whatsapp else None
     alert = models.Alert(
         **values,
@@ -282,16 +318,97 @@ def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_
         return_date=data.return_date,
         consent_at=datetime.now(timezone.utc),
         whatsapp_token=wa_code,
-        status="active",  # почта обязательна, поиск стартует сразу; WhatsApp подключится после подтверждения номера
+        setup_token=verify.new_setup_token(),
+        status="pending",
     )
     db.add(alert)
     db.commit()
     db.refresh(alert)
-    out = AlertCreated.model_validate(alert)
-    if wa_code:
-        out.whatsapp_link = whatsapp.link(wa_code, alert.lang)
-        out.whatsapp_code = wa_code
-    return out
+
+    if data.notify_email:
+        try:
+            _send_code(db, alert)
+        except HTTPException:
+            db.delete(alert)       # письмо не ушло — алерт без шанса на подтверждение не оставляем
+            db.commit()
+            raise
+    return _created(alert, wa_code, data.notify_email)
+
+
+def _by_setup_token(db: Session, token: str) -> models.Alert:
+    alert = db.scalar(select(models.Alert).where(models.Alert.setup_token == token))
+    if alert is None or alert.status not in ("pending", "active"):
+        raise HTTPException(status_code=404, detail="not_found")
+    return alert
+
+
+@app.post("/api/alerts/verify-email", response_model=SetupStatus)
+def verify_email(data: CodeIn, db: Session = Depends(get_db)):
+    alert = _by_setup_token(db, data.token)
+    if not alert.notify_email or not alert.email:
+        raise HTTPException(status_code=404, detail="not_found")
+    if alert.email_verified_at is None:
+        # попытку «занимаем» атомарно: параллельными запросами лимит не обойти
+        claimed = db.execute(
+            update(models.Alert)
+            .where(models.Alert.id == alert.id, models.Alert.email_code_attempts < settings.email_code_max_attempts)
+            .values(email_code_attempts=models.Alert.email_code_attempts + 1)
+            .execution_options(synchronize_session=False)
+        ).rowcount
+        db.commit()
+        db.refresh(alert)
+        if not claimed:
+            raise HTTPException(status_code=429, detail="too_many_attempts")
+        if verify.code_expired(alert):
+            raise HTTPException(status_code=400, detail="code_expired")
+        if not verify.code_matches(alert, re.sub(r"\D", "", data.code)):
+            if alert.email_code_attempts >= settings.email_code_max_attempts:
+                raise HTTPException(status_code=429, detail="too_many_attempts")
+            raise HTTPException(status_code=400, detail="bad_code")
+
+        busy = db.scalar(
+            select(func.count()).select_from(models.Alert).where(
+                models.Alert.email == alert.email, models.Alert.status == "active", models.Alert.id != alert.id
+            )
+        )
+        if alert.status == "pending" and busy >= settings.max_alerts_per_email:
+            raise HTTPException(status_code=409, detail="too_many_alerts")
+
+        alert.email_verified_at = datetime.now(timezone.utc)
+        alert.email_code_hash = None
+        # владелец ящика подтвердил, что хочет письма, — снимаем отписку «от всех писем»
+        suppressed = db.get(models.SuppressedEmail, alert.email)
+        if suppressed is not None:
+            db.delete(suppressed)
+        verify.activate(alert)
+        db.commit()
+    return SetupStatus(status=alert.status, email_verified=True, whatsapp_linked=alert.whatsapp_linked)
+
+
+@app.post("/api/alerts/resend-code", response_model=SetupStatus)
+def resend_code(data: TokenIn, db: Session = Depends(get_db)):
+    alert = _by_setup_token(db, data.token)
+    if not alert.notify_email or not alert.email:
+        raise HTTPException(status_code=404, detail="not_found")
+    if alert.email_verified_at is None:
+        sent = alert.email_code_sent_at
+        if sent is not None and sent.tzinfo is None:
+            sent = sent.replace(tzinfo=timezone.utc)
+        if sent and (datetime.now(timezone.utc) - sent).total_seconds() < settings.email_code_resend_seconds:
+            raise HTTPException(status_code=429, detail="resend_too_soon")
+        if (alert.email_code_sends or 0) >= settings.email_code_max_sends:
+            raise HTTPException(status_code=429, detail="too_many_codes")
+        _limit_codes_per_email(alert.email)
+        _send_code(db, alert)
+    return SetupStatus(status=alert.status, email_verified=alert.email_verified, whatsapp_linked=alert.whatsapp_linked)
+
+
+@app.get("/api/alerts/status/{token}", response_model=SetupStatus)
+def setup_status(token: str, db: Session = Depends(get_db)):
+    alert = db.scalar(select(models.Alert).where(models.Alert.setup_token == token))
+    if alert is None:
+        raise HTTPException(status_code=404, detail="not_found")
+    return SetupStatus(status=alert.status, email_verified=alert.email_verified, whatsapp_linked=alert.whatsapp_linked)
 
 
 # ---------- отписка ----------
@@ -359,12 +476,14 @@ def unsubscribe(token: str, scope: str = Query(default="one"), db: Session = Dep
     lang = alert.lang if alert.lang in LANGS else DEFAULT_LANG
     now = datetime.now(timezone.utc)
 
-    if scope == "all":
-        db.execute(
-            update(models.Alert)
-            .where(models.Alert.email == alert.email, models.Alert.status.in_(("active", "pending")))
-            .values(status="stopped", closed_at=now)
-        )
+    if scope == "all" and alert.email:
+        # письма отключаем у всех алертов адреса; алерты с подтверждённым WhatsApp продолжают работать там
+        for a in db.scalars(select(models.Alert).where(
+            models.Alert.email == alert.email, models.Alert.status.in_(("active", "pending"))
+        )):
+            a.notify_email = False
+            a.email_verified_at = None
+            verify.close_if_no_channel(a, now)
         db.execute(
             pg_insert(models.SuppressedEmail)
             .values(email=alert.email, created_at=now)

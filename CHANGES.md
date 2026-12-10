@@ -28,3 +28,31 @@
 Новые: app/whatsapp.py, app/whatsapp_templates.py, app/bookings.py, WHATSAPP_SETUP.md
 Изменены: app/main.py, models.py, schemas.py, migrate.py, config.py, tasks.py, mailer.py, celery_app.py, static/index.html, static/i18n/*.json, static/legal/*.json, requirements.txt (segno)
 Новые таблицы создаются автоматически: link_clicks, bookings; новые поля alerts: whatsapp_phone, purchased_at.
+
+## Обновление 5 (10 декабря 2026): подтверждение почты кодом, выбор каналов, безопасность
+Новые: app/verify.py, tests/test_verification.py
+Изменены: app/main.py, models.py, schemas.py, migrate.py, config.py, tasks.py, mailer.py, whatsapp.py,
+  static/index.html, static/i18n/*.json, static/legal/*.json, Caddyfile, Dockerfile, docker-compose.yml, tests/*
+
+Как работает:
+  * В форме можно выбрать почту, WhatsApp или оба (выбор каналов виден, только если WhatsApp включён на сервере).
+  * Алерт создаётся в статусе pending и ничего не ищет, пока не подтверждён хотя бы один канал:
+    почта — 6-значным кодом из письма (поле ввода появляется под кнопкой «Начать поиск»),
+    WhatsApp — сообщением с кодом привязки, как раньше.
+  * Письма о ценах уходят только на подтверждённый адрес, WhatsApp — только на подтверждённый номер.
+  * Неподтверждённые алерты удаляются через 48 часов (cleanup_old_data).
+  * Отписка «от всех писем» снимается только после ввода кода из этого ящика (раньше любой мог снова подписать чужой адрес).
+  * Код: 15 минут, 5 попыток, повторная отправка не чаще раза в минуту и не больше 5 раз, не больше 5 писем с кодом на адрес в час.
+  * Галочка «Подтверждаю, что email указан верно» убрана: адрес подтверждается кодом.
+
+Миграция автоматическая при старте api/worker. Все существующие алерты с почтой считаются подтверждёнными
+  и продолжают работать без кода.
+
+Новые переменные .env (необязательные, значения по умолчанию):
+  EMAIL_CODE_TTL_MINUTES=15  EMAIL_CODE_MAX_ATTEMPTS=5  EMAIL_CODE_RESEND_SECONDS=60
+  EMAIL_CODE_MAX_SENDS=5     EMAIL_CODES_PER_HOUR=5     PENDING_TTL_HOURS=48
+
+Безопасность:
+  * Caddyfile: заголовки HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy; лимит тела запроса 1 МБ.
+  * Dockerfile: приложение работает от пользователя app, не root.
+  * docker-compose.yml (локальный): порты Postgres/Redis/Mailpit только на 127.0.0.1.

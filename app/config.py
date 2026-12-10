@@ -27,6 +27,14 @@ class Settings(BaseSettings):
     # Сколько дней хранить остановленные/истёкшие оповещения (как в политике конфиденциальности)
     data_retention_days: int = 30
 
+    # Подтверждение почты кодом из письма
+    email_code_ttl_minutes: int = 15          # сколько живёт код
+    email_code_max_attempts: int = 5          # неверных вводов на один код
+    email_code_resend_seconds: int = 60       # пауза между повторными отправками
+    email_code_max_sends: int = 5             # писем с кодом на один алерт
+    email_codes_per_hour: int = 5             # писем с кодом на один адрес в час (защита от спама чужим адресам)
+    pending_ttl_hours: int = 48               # неподтверждённые алерты удаляются через столько часов
+
     travelpayouts_token: str = ""
     travelpayouts_marker: str = ""
     aviasales_market: str = ""   # пусто = Aviasales выберет сам

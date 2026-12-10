@@ -33,6 +33,25 @@ STATEMENTS = [
     "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS whatsapp_window_until TIMESTAMPTZ",
     "CREATE UNIQUE INDEX IF NOT EXISTS ix_alerts_whatsapp_token ON alerts (whatsapp_token) WHERE whatsapp_token IS NOT NULL",
     "CREATE INDEX IF NOT EXISTS ix_alerts_whatsapp_to ON alerts (whatsapp_to) WHERE whatsapp_to IS NOT NULL",
+    # Подтверждение почты кодом. Почта стала необязательной (можно выбрать только WhatsApp).
+    "ALTER TABLE alerts ALTER COLUMN email DROP NOT NULL",
+    # Колонка появляется один раз; в тот же момент все алерты, созданные до подтверждения кодом,
+    # считаем подтверждёнными (иначе они перестали бы получать письма). Повторный запуск ничего не меняет.
+    """DO $$
+    BEGIN
+        IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                       WHERE table_name = 'alerts' AND column_name = 'email_verified_at') THEN
+            ALTER TABLE alerts ADD COLUMN email_verified_at TIMESTAMPTZ;
+            UPDATE alerts SET email_verified_at = COALESCE(consent_at, created_at) WHERE email IS NOT NULL;
+        END IF;
+    END $$""",
+    "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS setup_token VARCHAR(64)",
+    "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS email_code_hash VARCHAR(64)",
+    "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS email_code_expires_at TIMESTAMPTZ",
+    "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS email_code_sent_at TIMESTAMPTZ",
+    "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS email_code_sends INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE alerts ADD COLUMN IF NOT EXISTS email_code_attempts INTEGER NOT NULL DEFAULT 0",
+    "CREATE UNIQUE INDEX IF NOT EXISTS ix_alerts_setup_token ON alerts (setup_token) WHERE setup_token IS NOT NULL",
     "UPDATE alerts SET status = 'stopped' WHERE status = 'triggered'",
     "UPDATE alerts SET closed_at = now() WHERE status IN ('stopped', 'expired') AND closed_at IS NULL",
 ]
