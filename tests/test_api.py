@@ -447,3 +447,77 @@ def test_debug_endpoints(client, make_alert, prices):
     prices.price = None
     assert client.post(f"/alerts/{a.id}/check").json() == {"found": False}
     assert client.post("/alerts/999999/check").status_code == 404
+
+
+# ---------------- повторные трекинги: код только один раз ----------------
+
+def verify_first(client, mailbox, **kw):
+    d = create(client, **kw)
+    r = client.post("/api/alerts/verify-email", json={"token": d["setup_token"], "code": code_from(mailbox)})
+    assert r.status_code == 200
+    return d
+
+
+def test_second_alert_no_code_when_email_verified(client, mailbox, prices, clock):
+    from app import tasks
+
+    verify_first(client, mailbox)
+    sent_before = len(mailbox.sent)
+    for dest in ("SIN", "BKK", "DXB"):                       # 2-й, 3-й, 4-й трекинг
+        d = create(client, destination=dest)
+        assert d["status"] == "active" and d["email_verified"] is True and d["email_code_sent"] is False
+    assert len(mailbox.sent) == sent_before                    # ни одного нового письма с кодом
+    prices.price = 10
+    tasks.check_all_alerts()
+    assert len(mailbox.sent) == sent_before + 4                # оповещения по всем четырём
+
+
+def test_email_case_and_spaces_same_address(client, mailbox):
+    verify_first(client, mailbox)
+    d = create(client, email="  USER@Example.com ", destination="SIN")
+    assert d["status"] == "active" and d["email_code_sent"] is False
+
+
+def test_unverified_first_alert_does_not_count(client, mailbox):
+    create(client)                                             # код не введён
+    d = create(client, destination="SIN")
+    assert d["status"] == "pending" and d["email_code_sent"] is True
+
+
+def test_stop_one_search_keeps_verification(client, db, mailbox):
+    d = verify_first(client, mailbox)
+    a = db.get(models.Alert, d["id"])
+    client.post(f"/unsubscribe/{a.unsubscribe_token}?scope=one")
+    d2 = create(client, destination="SIN")
+    assert d2["status"] == "active" and d2["email_code_sent"] is False
+
+
+def test_unsubscribe_all_requires_code_again(client, db, mailbox):
+    d = verify_first(client, mailbox)
+    a = db.get(models.Alert, d["id"])
+    client.post(f"/unsubscribe/{a.unsubscribe_token}?scope=all")
+    d2 = create(client, destination="SIN")
+    assert d2["status"] == "pending" and d2["email_code_sent"] is True
+    # после нового кода — снова без кода
+    client.post("/api/alerts/verify-email", json={"token": d2["setup_token"], "code": code_from(mailbox)})
+    d3 = create(client, destination="BKK")
+    assert d3["status"] == "active" and d3["email_code_sent"] is False
+
+
+def test_other_email_still_needs_code(client, mailbox):
+    verify_first(client, mailbox)
+    d = create(client, email="someone.else@example.com")
+    assert d["status"] == "pending" and d["email_code_sent"] is True
+
+
+def test_preverified_does_not_use_code_limit(client, mailbox, monkeypatch):
+    monkeypatch.setattr(settings, "email_codes_per_hour", 1)
+    verify_first(client, mailbox)
+    for dest in ("SIN", "BKK"):
+        assert create(client, destination=dest)["status"] == "active"
+
+
+def test_preverified_plus_whatsapp(client, wa_on, mailbox):
+    verify_first(client, mailbox)
+    d = create(client, destination="SIN", notify_whatsapp=True, whatsapp_phone="+60123456789")
+    assert d["status"] == "active" and d["whatsapp_link"] and d["whatsapp_linked"] is False

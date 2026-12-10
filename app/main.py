@@ -268,6 +268,24 @@ def _limit_codes_per_email(email: str) -> None:
         raise HTTPException(status_code=429, detail="too_many_codes")
 
 
+def _email_already_verified(db: Session, email: str) -> bool:
+    """Адрес уже подтверждён кодом в другом трекинге и не отписан от всех писем — повторный код не нужен.
+
+    Остановка одного поиска подтверждение не сбрасывает; отписка «от всех писем» сбрасывает (адрес попадает
+    в suppressed_emails, а у его алертов снимается email_verified_at). Признак берётся из самих алертов,
+    поэтому живёт не дольше их (см. срок хранения в политике конфиденциальности).
+    """
+    if db.get(models.SuppressedEmail, email) is not None:
+        return False
+    return db.scalar(
+        select(func.count()).select_from(models.Alert).where(
+            models.Alert.email == email,
+            models.Alert.notify_email.is_(True),
+            models.Alert.email_verified_at.is_not(None),
+        )
+    ) > 0
+
+
 def _send_code(db: Session, alert: models.Alert) -> None:
     code = verify.issue_email_code(alert)
     db.commit()
@@ -292,6 +310,7 @@ def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_
     """Алерт создаётся в статусе pending. Поиск начинается после подтверждения хотя бы одного канала:
     почты — кодом из письма (/api/alerts/verify-email), WhatsApp — сообщением с кодом привязки.
 
+    Если адрес уже подтверждён в другом трекинге и не отписан от всех писем, код не запрашивается.
     Отписавшийся от всех писем адрес снова начинает получать письма только после ввода кода:
     так подписаться может лишь владелец ящика, а не кто угодно, вписавший чужой адрес.
     """
@@ -308,6 +327,9 @@ def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_
         )
         if busy >= settings.max_alerts_per_email:
             raise HTTPException(status_code=409, detail="too_many_alerts")
+
+    pre_verified = bool(data.notify_email and data.email and _email_already_verified(db, data.email))
+    if data.notify_email and not pre_verified:
         _limit_codes_per_email(data.email)
 
     values = data.model_dump(mode="json", exclude={"depart_date", "return_date", "consent"})
@@ -320,19 +342,21 @@ def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_
         whatsapp_token=wa_code,
         setup_token=verify.new_setup_token(),
         status="pending",
+        email_verified_at=datetime.now(timezone.utc) if pre_verified else None,
     )
+    verify.activate(alert)          # почта уже подтверждена раньше → поиск стартует сразу
     db.add(alert)
     db.commit()
     db.refresh(alert)
 
-    if data.notify_email:
+    if data.notify_email and not pre_verified:
         try:
             _send_code(db, alert)
         except HTTPException:
             db.delete(alert)       # письмо не ушло — алерт без шанса на подтверждение не оставляем
             db.commit()
             raise
-    return _created(alert, wa_code, data.notify_email)
+    return _created(alert, wa_code, data.notify_email and not pre_verified)
 
 
 def _by_setup_token(db: Session, token: str) -> models.Alert:

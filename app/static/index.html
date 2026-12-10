@@ -510,7 +510,7 @@ function applyI18n(){
 async function setLang(code, remember){
   let data;
   try {
-    const res = await fetch(`/static/i18n/${code}.json`, {cache: "no-cache"});
+    const res = await fetch(`/static/i18n/${code}.json`, {cache: "no-cache"});   // после обновления переводов не брать старые из кэша
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
   } catch (e) {
@@ -855,7 +855,8 @@ $("form").addEventListener("submit", async e => {
       if (data.flex_days) dates += " (± " + data.flex_days + ")";
       SETUP = {token: data.setup_token, email: data.email, route: `${data.origin} → ${data.destination}`, dates,
                price: data.target_price_usd, emailOk: false, wa: false};
-      showMsg(tr("msg.pending", {route: SETUP.route, dates, price: SETUP.price}), true);
+      if (data.email_verified) { SETUP.emailOk = true; showActive(); }      // адрес уже подтверждён раньше — код не нужен
+      else showMsg(tr("msg.pending", {route: SETUP.route, dates, price: SETUP.price}), true);
       if (data.email_code_sent) startEmailConfirm();
       if (data.whatsapp_link) {
         let opened = false;
