@@ -164,6 +164,8 @@
  "wa.nothing": "Tiada amaran aktif yang disambungkan ke nombor ini.",
  "ui.wa_check": "Maklumkan saya juga melalui WhatsApp (pilihan)",
  "ui.wa_number": "Nombor WhatsApp anda",
+ "ui.wa_fmt": "Pilih negara anda, kemudian taip nombor tanpa kod negara. Sifar di hadapan tidak diperlukan. Contoh: 12 345 6789. Anda juga boleh tampal nombor penuh bermula dengan +.",
+ "ui.wa_ph": "Contoh: 12 345 6789",
  "ui.wa_title": "Sahkan WhatsApp",
  "ui.wa_s3": "Hantar dari nombor yang sama seperti yang anda masukkan di atas.",
  "err.need_phone": "Sila masukkan nombor WhatsApp anda.",

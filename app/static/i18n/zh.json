@@ -164,6 +164,8 @@
  "wa.nothing": "该号码没有已连接的有效提醒。",
  "ui.wa_check": "同时通过 WhatsApp 通知我（可选）",
  "ui.wa_number": "您的 WhatsApp 号码",
+ "ui.wa_fmt": "请先选择国家，再输入不含国家区号的号码，开头的 0 不用填。示例：131 2345 6789。也可以直接粘贴以 + 开头的完整号码。",
+ "ui.wa_ph": "示例：131 2345 6789",
  "ui.wa_title": "确认 WhatsApp",
  "ui.wa_s3": "请使用上面填写的同一号码发送。",
  "err.need_phone": "请输入您的 WhatsApp 号码。",

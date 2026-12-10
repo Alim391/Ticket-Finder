@@ -209,7 +209,7 @@ html[dir=rtl] .list li{direction:rtl}
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/static/logo.png" alt="" width="36" height="36"><span>Ticket<b>Finder</b><i>24</i></span></a>
+    <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="36" height="36"><span>Ticket<b>Finder</b><i>24</i></span></a>
     <nav>
       <a href="#how" data-i="ui.nav_how">How it works</a>
       <a href="/privacy" data-legal="/privacy" data-i="ui.nav_privacy">Privacy</a>
@@ -320,8 +320,9 @@ html[dir=rtl] .list li{direction:rtl}
         <label for="wa_number" data-i="ui.wa_number">Your WhatsApp number</label>
         <div class="wa-phone">
           <select id="wa_country" aria-label="Country code"></select>
-          <input id="wa_number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="123 456 789">
+          <input id="wa_number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="123 456 789" data-ip="ui.wa_ph">
         </div>
+        <div class="hint" data-i="ui.wa_fmt">Choose your country, then type your number without the country code. A leading 0 is not needed. Example: 12 345 6789. You can also paste the full number starting with +.</div>
         <div class="hint" data-i="ui.wa_hint">Email stays on. After you create the alert, you confirm this number by sending us one ready-made message in WhatsApp (free).</div>
       </div>
     </div>

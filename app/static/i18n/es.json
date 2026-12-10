@@ -164,6 +164,8 @@
  "wa.nothing": "No tienes alertas activas conectadas a este número.",
  "ui.wa_check": "Avisarme también por WhatsApp (opcional)",
  "ui.wa_number": "Tu número de WhatsApp",
+ "ui.wa_fmt": "Elige tu país y escribe el número sin el prefijo del país. No hace falta el 0 inicial. Ejemplo: 612 345 678. También puedes pegar el número completo que empiece por +.",
+ "ui.wa_ph": "Ejemplo: 612 345 678",
  "ui.wa_title": "Confirma WhatsApp",
  "ui.wa_s3": "Envíalo desde el mismo número que indicaste arriba.",
  "err.need_phone": "Introduce tu número de WhatsApp.",
