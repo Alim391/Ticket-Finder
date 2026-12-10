@@ -19,7 +19,7 @@ EXAMPLE = ["KUL → IST", "$250", "$300", "Jan 10, 2027"]
 
 TEMPLATES = {
     "en": {
-        "body": "Price alert: {{1}} is now {{2}} for all passengers (your target: {{3}}). Departure: {{4}}. Prices may change before you book.",
+        "body": "✈️ *Price alert*\n\n🛫 Route: {{1}}\n💰 Price: {{2}} (all passengers)\n🎯 Your target: {{3}}\n📅 Dates: {{4}}\n\nPrices may change before you book.",
         "footer": "Reply STOP to unsubscribe",
         "view": "View details",
         "cta": "View ticket",
@@ -27,7 +27,7 @@ TEMPLATES = {
         "stop_all": "Stop WhatsApp",
     },
     "ru": {
-        "body": "Оповещение о цене: {{1}} сейчас {{2}} за всех пассажиров (ваша цель: {{3}}). Вылет: {{4}}. Цена может измениться до покупки.",
+        "body": "✈️ *Оповещение о цене*\n\n🛫 Маршрут: {{1}}\n💰 Цена: {{2}} (за всех пассажиров)\n🎯 Ваша цель: {{3}}\n📅 Даты: {{4}}\n\nЦена может измениться до покупки.",
         "footer": "Ответьте СТОП, чтобы отписаться",
         "view": "Посмотреть детали",
         "cta": "Посмотреть билет",
@@ -35,7 +35,7 @@ TEMPLATES = {
         "stop_all": "Отключить WhatsApp",
     },
     "es": {
-        "body": "Alerta de precio: {{1}} está ahora a {{2}} para todos los pasajeros (tu objetivo: {{3}}). Salida: {{4}}. Los precios pueden cambiar antes de que compres.",
+        "body": "✈️ *Alerta de precio*\n\n🛫 Ruta: {{1}}\n💰 Precio: {{2}} (todos los pasajeros)\n🎯 Tu objetivo: {{3}}\n📅 Fechas: {{4}}\n\nLos precios pueden cambiar antes de que compres.",
         "footer": "Responde STOP para darte de baja",
         "view": "Ver detalles",
         "cta": "Ver billete",
@@ -43,7 +43,7 @@ TEMPLATES = {
         "stop_all": "Parar WhatsApp",
     },
     "de": {
-        "body": "Preisalarm: {{1}} kostet jetzt {{2}} für alle Reisenden (dein Wunschpreis: {{3}}). Abflug: {{4}}. Die Preise können sich vor der Buchung ändern.",
+        "body": "✈️ *Preisalarm*\n\n🛫 Strecke: {{1}}\n💰 Preis: {{2}} (alle Reisenden)\n🎯 Dein Wunschpreis: {{3}}\n📅 Daten: {{4}}\n\nDie Preise können sich vor der Buchung ändern.",
         "footer": "Antworte STOP zum Abbestellen",
         "view": "Details ansehen",
         "cta": "Ticket ansehen",
@@ -51,7 +51,7 @@ TEMPLATES = {
         "stop_all": "WhatsApp beenden",
     },
     "fr": {
-        "body": "Alerte de prix : {{1}} est maintenant à {{2}} pour tous les passagers (votre cible : {{3}}). Départ : {{4}}. Les prix peuvent changer avant la réservation.",
+        "body": "✈️ *Alerte de prix*\n\n🛫 Trajet : {{1}}\n💰 Prix : {{2}} (tous les passagers)\n🎯 Votre cible : {{3}}\n📅 Dates : {{4}}\n\nLes prix peuvent changer avant la réservation.",
         "footer": "Répondez STOP pour vous désabonner",
         "view": "Voir les détails",
         "cta": "Voir le billet",
@@ -59,7 +59,7 @@ TEMPLATES = {
         "stop_all": "Arrêter WhatsApp",
     },
     "pt": {
-        "body": "Alerta de preço: {{1}} está agora a {{2}} para todos os passageiros (o seu objetivo: {{3}}). Partida: {{4}}. Os preços podem mudar antes de reservar.",
+        "body": "✈️ *Alerta de preço*\n\n🛫 Rota: {{1}}\n💰 Preço: {{2}} (todos os passageiros)\n🎯 O seu objetivo: {{3}}\n📅 Datas: {{4}}\n\nOs preços podem mudar antes de reservar.",
         "footer": "Responda STOP para cancelar",
         "view": "Ver detalhes",
         "cta": "Ver bilhete",
@@ -67,7 +67,7 @@ TEMPLATES = {
         "stop_all": "Parar WhatsApp",
     },
     "tr": {
-        "body": "Fiyat uyarısı: {{1}} şu anda tüm yolcular için {{2}} (hedefiniz: {{3}}). Kalkış: {{4}}. Fiyatlar rezervasyondan önce değişebilir.",
+        "body": "✈️ *Fiyat uyarısı*\n\n🛫 Güzergâh: {{1}}\n💰 Fiyat: {{2}} (tüm yolcular)\n🎯 Hedefiniz: {{3}}\n📅 Tarihler: {{4}}\n\nFiyatlar rezervasyondan önce değişebilir.",
         "footer": "Çıkmak için STOP yazın",
         "view": "Ayrıntıları gör",
         "cta": "Bileti görüntüle",
@@ -75,7 +75,7 @@ TEMPLATES = {
         "stop_all": "WhatsApp'ı durdur",
     },
     "ar": {
-        "body": "تنبيه سعر: {{1}} بسعر {{2}} الآن لجميع الركاب (هدفك: {{3}}). المغادرة: {{4}}. قد تتغير الأسعار قبل الحجز.",
+        "body": "✈️ *تنبيه سعر*\n\n🛫 المسار: {{1}}\n💰 السعر: {{2}} (لجميع الركاب)\n🎯 هدفك: {{3}}\n📅 التواريخ: {{4}}\n\nقد تتغير الأسعار قبل الحجز.",
         "footer": "أرسل STOP لإلغاء الاشتراك",
         "view": "عرض التفاصيل",
         "cta": "عرض التذكرة",
@@ -83,7 +83,7 @@ TEMPLATES = {
         "stop_all": "إيقاف واتساب",
     },
     "zh": {
-        "body": "价格提醒：{{1}} 现价 {{2}}（全部乘客合计，您的目标价：{{3}}）。出发日期：{{4}}。预订前价格可能变动。",
+        "body": "✈️ *价格提醒*\n\n🛫 航线：{{1}}\n💰 价格：{{2}}（全部乘客合计）\n🎯 您的目标价：{{3}}\n📅 日期：{{4}}\n\n预订前价格可能变动。",
         "footer": "回复 STOP 即可退订",
         "view": "查看详情",
         "cta": "查看机票",
@@ -91,7 +91,7 @@ TEMPLATES = {
         "stop_all": "停止 WhatsApp",
     },
     "ms": {
-        "body": "Amaran harga: {{1}} kini {{2}} untuk semua penumpang (sasaran anda: {{3}}). Berlepas: {{4}}. Harga mungkin berubah sebelum anda menempah.",
+        "body": "✈️ *Amaran harga*\n\n🛫 Laluan: {{1}}\n💰 Harga: {{2}} (semua penumpang)\n🎯 Sasaran anda: {{3}}\n📅 Tarikh: {{4}}\n\nHarga mungkin berubah sebelum anda menempah.",
         "footer": "Balas STOP untuk berhenti melanggan",
         "view": "Lihat butiran",
         "cta": "Lihat tiket",
