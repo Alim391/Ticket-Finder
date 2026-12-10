@@ -320,7 +320,7 @@ html[dir=rtl] .list li{direction:rtl}
         <label for="wa_number" data-i="ui.wa_number">Your WhatsApp number</label>
         <div class="wa-phone">
           <select id="wa_country" aria-label="Country code"></select>
-          <input id="wa_number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="123 456 789" data-ip="ui.wa_ph">
+          <input id="wa_number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="123 456 789">
         </div>
         <div class="hint" data-i="ui.wa_fmt">Choose your country, then type your number without the country code. A leading 0 is not needed. Example: 12 345 6789. You can also paste the full number starting with +.</div>
         <div class="hint" data-i="ui.wa_hint">Email stays on. After you create the alert, you confirm this number by sending us one ready-made message in WhatsApp (free).</div>
@@ -373,7 +373,7 @@ html[dir=rtl] .list li{direction:rtl}
         <strong>Klook</strong><p data-i="ui.p_klook">Tours, tickets and activities at your destination.</p>
       </a>
       <a class="pcard" href="https://compensair.tpx.gr/5zbmW4sI" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="plogo"><img src="/static/partners/compensair.png" alt="" height="34" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
+        <span class="plogo"><img src="/static/partners/compensair.svg" alt="" height="34" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
         <strong>Compensair</strong><p data-i="ui.p_compensair">Flight delayed or cancelled? Check if you can claim compensation.</p>
       </a>
     </div>
@@ -463,9 +463,9 @@ function applyI18n(){
   document.title = tr("ui.title");
   const md = document.querySelector('meta[name="description"]');
   if (md) md.content = tr("ui.desc");
-  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = tr(el.dataset.i); });
+  document.querySelectorAll("[data-i]").forEach(el => { if (T[el.dataset.i] !== undefined) el.textContent = T[el.dataset.i]; });  // нет ключа: остаётся текст из разметки
   document.querySelectorAll("[data-ih]").forEach(el => { el.innerHTML = tr(el.dataset.ih); });
-  document.querySelectorAll("[data-ip]").forEach(el => { el.placeholder = tr(el.dataset.ip); });
+  document.querySelectorAll("[data-ip]").forEach(el => { if (T[el.dataset.ip] !== undefined) el.placeholder = T[el.dataset.ip]; });
   document.querySelectorAll("[data-ia]").forEach(el => { const v = tr(el.dataset.ia); el.setAttribute("aria-label", v); if (el.id === "swap") el.title = v; });
   document.querySelectorAll("a[data-legal]").forEach(a => { a.href = a.dataset.legal + "?lang=" + LANG; });
   buildSelects();

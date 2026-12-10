@@ -81,12 +81,14 @@ def render(doc: str, lang: str) -> str:
 <title>{escape(title)}</title>
 <link rel="canonical" href="{base}/{doc}?lang={lang}">
 {alternates}
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
 <link rel="icon" type="image/png" href="/static/logo.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="stylesheet" href="/static/legal.css">
 </head>
 <body>
 <div class="wrap">
-<a class="brand" href="/?lang={lang}"><img src="/static/logo.png" alt="" width="32" height="32"> Ticket Finder 24</a>
+<a class="brand" href="/?lang={lang}"><img src="/static/logo.svg" alt="" width="32" height="32"> Ticket Finder 24</a>
 <p class="muted langs" aria-label="{escape(meta['lang'])}">{langs_nav}</p>
 <article>
 <h1>{escape(page['title'])}</h1>

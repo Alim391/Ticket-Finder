@@ -165,7 +165,6 @@
  "ui.wa_check": "Zusätzlich per WhatsApp benachrichtigen (optional)",
  "ui.wa_number": "Deine WhatsApp-Nummer",
  "ui.wa_fmt": "Wähle dein Land und gib die Nummer ohne Landesvorwahl ein. Eine führende 0 ist nicht nötig. Beispiel: 151 2345 6789. Du kannst auch die vollständige Nummer mit + einfügen.",
- "ui.wa_ph": "Beispiel: 151 2345 6789",
  "ui.wa_title": "WhatsApp bestätigen",
  "ui.wa_s3": "Sende sie von derselben Nummer, die du oben angegeben hast.",
  "err.need_phone": "Bitte gib deine WhatsApp-Nummer ein.",

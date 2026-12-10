@@ -165,7 +165,6 @@
  "ui.wa_check": "Me prévenir aussi sur WhatsApp (facultatif)",
  "ui.wa_number": "Votre numéro WhatsApp",
  "ui.wa_fmt": "Choisissez votre pays, puis saisissez le numéro sans l'indicatif du pays. Le 0 initial n'est pas nécessaire. Exemple : 6 12 34 56 78. Vous pouvez aussi coller le numéro complet commençant par +.",
- "ui.wa_ph": "Exemple : 6 12 34 56 78",
  "ui.wa_title": "Confirmer WhatsApp",
  "ui.wa_s3": "Envoyez-le depuis le même numéro que celui saisi ci-dessus.",
  "err.need_phone": "Veuillez saisir votre numéro WhatsApp.",
