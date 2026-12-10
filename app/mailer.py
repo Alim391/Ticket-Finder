@@ -1,12 +1,19 @@
+import hashlib
 import smtplib
 from datetime import date
 from email.message import EmailMessage
 from html import escape
+from pathlib import Path
 
 from app.config import settings
 from app.i18n import RTL_LANGS, t
 from app.models import Alert
 from app.providers.base import Offer
+
+# Версия логотипа в адресе картинки: при замене logo.png адрес меняется, и Gmail загружает новую картинку,
+# а не берёт старую из своего кэша.
+_LOGO_FILE = Path(__file__).parent / "static" / "logo.png"
+LOGO_VERSION = hashlib.sha256(_LOGO_FILE.read_bytes()).hexdigest()[:8] if _LOGO_FILE.exists() else "1"
 
 DATE_FORMATS = {"en": "%b %d, %Y", "zh": "%Y-%m-%d"}
 PROVIDER_LABELS = {"aviasales": "Aviasales", "kiwi": "Kiwi.com", "fake": "Test"}
@@ -110,7 +117,7 @@ def render_email(alert: Alert, offer: Offer) -> tuple[str, str, str]:
             f'<p class="mu" style="margin:4px 0 0;color:#94a3b8;font-size:11px;line-height:1.5;">{escape(t(lang, "mail.aff"))}</p>'
             '</td></tr></table>'
         )
-    logo = f"{settings.base_url}/static/logo.png"
+    logo = f"{settings.base_url.rstrip('/')}/static/logo.png?v={LOGO_VERSION}"
     html = f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{direction}">
 <head>

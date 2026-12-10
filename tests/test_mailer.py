@@ -85,3 +85,12 @@ def test_send_with_tls_and_login(make_alert, mailbox, monkeypatch):
     monkeypatch.setattr(settings, "smtp_user", "u")
     mailer.send_alert_email(make_alert(), offer())
     assert ("starttls",) in mailbox.log and ("login", "u") in mailbox.log
+
+
+def test_logo_url_has_version(make_alert):
+    """Адрес логотипа меняется вместе с файлом, чтобы Gmail не показывал старую картинку из кэша."""
+    import hashlib
+
+    expected = hashlib.sha256(mailer._LOGO_FILE.read_bytes()).hexdigest()[:8]
+    _, _, html = mailer.render_email(make_alert(), offer())
+    assert f"https://ticketfinder24.com/static/logo.png?v={expected}" in html
