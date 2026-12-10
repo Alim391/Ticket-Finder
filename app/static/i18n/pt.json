@@ -166,6 +166,7 @@
  "ui.wa_number": "O seu número de WhatsApp",
  "ui.wa_fmt": "Escolha o seu país e escreva o número sem o indicativo do país. O 0 inicial não é necessário. Exemplo: 912 345 678. Também pode colar o número completo começado por +.",
  "ui.wa_title": "Confirmar o WhatsApp",
+ "ui.wa_go": "O WhatsApp abre com a mensagem pronta. Basta tocar em Enviar e o seu número fica confirmado.",
  "ui.wa_s3": "Envie-a a partir do mesmo número que indicou acima.",
  "err.need_phone": "Introduza o seu número de WhatsApp.",
  "err.bad_phone": "O número de WhatsApp parece incorreto. Verifique o país e o número.",

@@ -166,6 +166,7 @@
  "ui.wa_number": "Your WhatsApp number",
  "ui.wa_fmt": "Choose your country, then type your number without the country code. A leading 0 is not needed. Example: 12 345 6789. You can also paste the full number starting with +.",
  "ui.wa_title": "Confirm WhatsApp",
+ "ui.wa_go": "WhatsApp is opening with a ready message. Just tap Send there, and your number is confirmed.",
  "ui.wa_s3": "Send it from the same number you entered above.",
  "err.need_phone": "Please enter your WhatsApp number.",
  "err.bad_phone": "The WhatsApp number looks wrong. Check the country and the number.",

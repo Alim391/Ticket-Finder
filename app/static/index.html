@@ -191,6 +191,9 @@ input:disabled{opacity:.45;cursor:not-allowed}
 .wa-confirm img{width:150px;height:150px;border-radius:10px;background:#fff;padding:6px;margin-top:6px}
 .wa-confirm .wait{color:var(--muted);font-size:13px;margin-top:8px}
 .wa-confirm.done{border-color:var(--ok);color:var(--ok)}
+.wa-confirm .wa-go{margin:6px 0 10px;color:var(--muted);font-size:14px}
+.wa-confirm:not(.compact) .wa-go{display:none}
+.wa-confirm.compact .wa-alt{display:none}
 html[dir=rtl] .list li{direction:rtl}
 .partners{margin-bottom:40px}
 .partners h2{font-size:22px;margin:0 0 4px}
@@ -336,14 +339,15 @@ html[dir=rtl] .list li{direction:rtl}
     <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
     <div class="wa-confirm" id="wa_confirm" hidden>
       <h3 data-i="ui.wa_title">Confirm WhatsApp</h3>
-      <ol>
+      <p class="wa-go" data-i="ui.wa_go">WhatsApp is opening with a ready message. Just tap Send there, and your number is confirmed.</p>
+      <ol class="wa-alt">
         <li data-i="ui.wa_s1">Tap the button (or scan the code with your phone).</li>
         <li data-i="ui.wa_s2">WhatsApp opens with a ready message. Send it without changing it.</li>
         <li><span data-i="ui.wa_s3">Send it from the same number you entered above.</span></li>
       </ol>
       <a class="wa-btn" id="wa_open" href="#" target="_blank" rel="noopener" data-i="ui.wa_open">Open WhatsApp</a>
-      <div><img id="wa_qr" alt="" hidden></div>
-      <div class="hint" data-i="ui.wa_qr">On a computer? Scan this code with your phone.</div>
+      <div class="wa-alt"><img id="wa_qr" alt="" hidden></div>
+      <div class="hint wa-alt" data-i="ui.wa_qr">On a computer? Scan this code with your phone.</div>
       <div class="wait" id="wa_wait" data-i="ui.wa_wait">Waiting for your message in WhatsApp…</div>
     </div>
   </form>
@@ -656,13 +660,14 @@ async function initChannels(){
 }
 $("wa_on").addEventListener("change", () => { WA_ON = $("wa_on").checked; $("wa_box").hidden = !WA_ON; });
 
-function startWaConfirm(link, code){
+function startWaConfirm(link, code, compact){
   const box = $("wa_confirm");
   $("wa_open").href = link;
   const qr = $("wa_qr");
   qr.src = `/api/whatsapp/qr/${encodeURIComponent(code)}.svg`; qr.hidden = false;
   qr.onerror = () => { qr.hidden = true; };
-  box.className = "wa-confirm"; box.hidden = false;
+  box.className = "wa-confirm" + (compact ? " compact" : ""); box.hidden = false;
+  box.scrollIntoView({behavior: "smooth", block: "center"});
   $("wa_wait").textContent = tr("ui.wa_wait");
   clearInterval(waPoll);
   const started = Date.now();
@@ -707,6 +712,12 @@ $("form").addEventListener("submit", async e => {
   if (WA_ON && !phone.replace(/^\d{1,3}/, "")) return showMsg(tr("err.need_phone"), false);
   if (WA_ON && (phone.length < 8 || phone.length > 15)) return showMsg(tr("err.bad_phone"), false);
 
+  // Вкладку открываем сразу, пока действует нажатие кнопки (иначе браузер заблокирует всплывающее окно);
+  // ссылку на WhatsApp подставим, когда сервер её вернёт.
+  let waWin = null;
+  if (WA_ON) { try { waWin = window.open("", "_blank"); } catch (e) { waWin = null; } }
+  const closeWa = () => { try { if (waWin) waWin.close(); } catch (e) {} waWin = null; };
+
   const stops = $("max_stops").value;
   const body = {
     email: $("email").value.trim(),
@@ -742,14 +753,23 @@ $("form").addEventListener("submit", async e => {
       let dates = data.depart_date + (data.return_date ? " – " + data.return_date : "");
       if (data.flex_days) dates += " (± " + data.flex_days + ")";
       showMsg(tr("msg.saved", {route: `${data.origin} → ${data.destination}`, dates, price: data.target_price_usd, email: data.email}), true);
-      if (data.whatsapp_link) startWaConfirm(data.whatsapp_link, data.whatsapp_code);
+      if (data.whatsapp_link) {
+        let opened = false;
+        if (waWin && !waWin.closed) {
+          try { waWin.opener = null; waWin.location.href = data.whatsapp_link; opened = true; } catch (e) { opened = false; }
+        }
+        startWaConfirm(data.whatsapp_link, data.whatsapp_code, opened);   // не открылось: показываем кнопку и QR
+      } else closeWa();
     } else if (Array.isArray(data.detail)) {
+      closeWa();
       const codes = data.detail.map(d => String(d.msg || "").replace("Value error, ", ""));
       showMsg([...new Set(codes.map(errText))].join(" "), false);
     } else {
+      closeWa();
       showMsg(errText(String(data.detail || "")), false);
     }
   } catch (err) {
+    closeWa();
     showMsg(tr("msg.network"), false);
   } finally {
     busy = false; btn.disabled = false; btn.textContent = tr("ui.btn");

@@ -166,6 +166,7 @@
  "ui.wa_number": "WhatsApp numaranız",
  "ui.wa_fmt": "Ülkenizi seçin, ardından numarayı ülke kodu olmadan yazın. Baştaki 0 gerekmez. Örnek: 532 123 45 67. + ile başlayan tam numarayı da yapıştırabilirsiniz.",
  "ui.wa_title": "WhatsApp'ı onaylayın",
+ "ui.wa_go": "WhatsApp hazır bir mesajla açılıyor. Orada Gönder'e dokunun, numaranız onaylanacak.",
  "ui.wa_s3": "Yukarıda girdiğiniz numaradan gönderin.",
  "err.need_phone": "Lütfen WhatsApp numaranızı girin.",
  "err.bad_phone": "WhatsApp numarası hatalı görünüyor. Ülkeyi ve numarayı kontrol edin.",

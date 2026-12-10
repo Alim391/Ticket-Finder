@@ -166,6 +166,7 @@
  "ui.wa_number": "您的 WhatsApp 号码",
  "ui.wa_fmt": "请先选择国家，再输入不含国家区号的号码，开头的 0 不用填。示例：131 2345 6789。也可以直接粘贴以 + 开头的完整号码。",
  "ui.wa_title": "确认 WhatsApp",
+ "ui.wa_go": "WhatsApp 正在打开并已填好消息。只需点击发送，您的号码即可确认。",
  "ui.wa_s3": "请使用上面填写的同一号码发送。",
  "err.need_phone": "请输入您的 WhatsApp 号码。",
  "err.bad_phone": "WhatsApp 号码似乎不正确，请检查国家和号码。",
