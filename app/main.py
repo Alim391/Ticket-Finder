@@ -257,8 +257,12 @@ def create_alert(data: AlertCreate, request: Request, db: Session = Depends(get_
 
     if data.notify_whatsapp and not whatsapp.enabled():
         raise HTTPException(status_code=409, detail="wa_unavailable")
-    if db.get(models.SuppressedEmail, data.email) is not None:
-        raise HTTPException(status_code=409, detail="suppressed")
+    # Адрес мог отписаться от всех писем. Новая заявка с галочками «адрес верный» и «согласен» — это его
+    # осознанное решение подписаться снова, поэтому снимаем блокировку (отписаться можно в любом письме).
+    suppressed = db.get(models.SuppressedEmail, data.email)
+    if suppressed is not None:
+        db.delete(suppressed)
+        db.flush()
 
     active = db.scalar(
         select(func.count()).select_from(models.Alert).where(
