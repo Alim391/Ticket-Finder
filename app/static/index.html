@@ -510,7 +510,7 @@ function applyI18n(){
 async function setLang(code, remember){
   let data;
   try {
-    const res = await fetch(`/static/i18n/${code}.json`);
+    const res = await fetch(`/static/i18n/${code}.json`, {cache: "no-cache"});
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
   } catch (e) {
